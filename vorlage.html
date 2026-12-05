@@ -6,35 +6,67 @@
 <title>Hub-Karte Hamm – Find the Hub (Makeathon „Mach mal! Hamm“, Challenge 1)</title>
 <!--__LEAFLET_CSS__-->
 <style>
+/* Farblogik: Blau gehört NUR den Hub-Vorschlägen, Orange NUR den bestehenden Paketstationen, Grau den Innenstadt-Umrissen, Grün den Flächen
+   (hell = geeignet, kräftig = Netzkandidat, Gelbgrün = Brachen, Punkte rotgrau = ausgeschlossen), Rot nur K.O.
+   Weitere Ebenen (eingeklappt): Grau (Parken), Pflaume (Fußgängerzone), Petrol (Orte), Violett (Kandidaten), Braun (Depots). */
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2733}
 #map{position:absolute;inset:0;background:#e8ecef}
 #panel{position:absolute;z-index:1000;top:10px;left:10px;width:372px;max-height:calc(100% - 20px);display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.35);overflow:hidden}
-#panel .ph{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#14365d;color:#fff}
+#panel .ph{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#30343b;color:#fff;flex:none}
 #panel .ph b{font-size:15px}
 #panel .ph small{opacity:.85;flex:1}
 #panel .ph button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:4px;padding:2px 9px;cursor:pointer;font-size:16px}
-#pbody{overflow:auto;padding:8px 12px 10px}
+#legende{flex:none;padding:7px 12px 6px;background:#fafbfc;border-bottom:1px solid #e2e7ec;font-size:11.5px}
+.lg-row{display:flex;flex-wrap:wrap;gap:3px 10px}
+.lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lg-rank{width:18px;height:18px;border-radius:50%;background:#0072b2;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);font:700 10px/14px system-ui,sans-serif;text-align:center;font-style:normal;flex:none}
+.lg-st{width:10px;height:10px;border-radius:50%;background:#e08a00;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);flex:none}
+.lg-ln{width:20px;height:0;border-top:3px solid #444;flex:none}
+.lg-ln.d{border-top-style:dashed;border-top-color:#666}
+.lg-ln.p{border-top-style:dotted;border-top-color:#808080;border-top-width:4px}
+.lg-ln.t{border-top-width:2px;border-top-style:dashed;border-top-color:#999}
+.lg-sq{width:14px;height:12px;border-radius:2px;flex:none;border:1px solid rgba(0,0,0,.3)}
+.lg-pt{width:9px;height:9px;border-radius:50%;flex:none;border:1px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.lg-note{display:flex;align-items:center;gap:6px;margin-top:4px;color:#34475b}
+.lg-ring{width:14px;height:14px;border-radius:50%;border:2px dashed #0072b2;background:rgba(0,114,178,.12);flex:none}
+.lg-ring.o{border-color:#e08a00;background:rgba(224,138,0,.12)}
+#pbody{overflow:auto;padding:4px 12px 10px}
 #panel.zu #pbody{display:none}
 h3{margin:12px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5a6b7d;border-bottom:1px solid #e2e7ec;padding-bottom:2px}
-.intro{margin:4px 0;color:#34475b;font-size:12px}
-.regeln{margin:6px 0;padding:6px 8px;background:#f3f6f9;border-left:3px solid #14365d;font-size:12px}
-.leg{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;margin:6px 0 2px;font-size:12px}
-.leg span{display:flex;align-items:center;gap:6px}
-.dot{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid rgba(0,0,0,.35);flex:none}
+.intro{margin:6px 0 4px;color:#34475b;font-size:12.5px}
+.hint{margin:4px 0;color:#5a6b7d;font-size:11.5px}
+.rl{width:100%;border-collapse:collapse;font-size:12px}
+.rl th{font-size:10.5px;color:#5a6b7d;text-align:left;font-weight:600;padding:2px 3px;border-bottom:1px solid #d9e0e7;vertical-align:bottom}
+.rl td{padding:6px 3px;border-bottom:1px solid #edf0f3;vertical-align:middle}
+.rl tr[data-v]{cursor:pointer}
+.rl tr[data-v]:hover,.rl tr[data-v]:focus,.rl tr.sel{background:#e8f2fa;outline:none}
+.r{text-align:right;white-space:nowrap}
+.rk{display:inline-block;width:22px;height:22px;border-radius:50%;background:#0072b2;color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center}
+.regeln{margin:8px 0 2px;padding:4px 8px;background:#f3f6f9;border-left:3px solid #30343b;font-size:12px}
+.regeln summary{cursor:pointer;font-weight:600}
+.regeln table{border-collapse:collapse;margin:4px 0}
+.regeln td{padding:1px 8px 1px 0;vertical-align:top}
+details.weitere{margin:12px 0 0;border:1px solid #d9e0e7;border-radius:6px;background:#fff}
+details.weitere>summary{cursor:pointer;padding:7px 10px;font-weight:600;background:#f3f6f9;border-radius:6px}
+details.weitere[open]>summary{border-bottom:1px solid #d9e0e7;border-radius:6px 6px 0 0}
+details.weitere .wb{padding:2px 10px 10px}
 .lr{display:flex;align-items:center;gap:6px;padding:3px 0}
 .lr label{flex:1;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0}
 .lr .nm{flex:1;min-width:0}
 .lr .cnt{color:#6b7a8c;font-size:11px;min-width:22px;text-align:right}
+.lr .nm small{display:block;color:#5a6b7d;font-size:11px;line-height:1.3}
+.grp2{margin:8px 0 2px;font-size:11px;color:#5a6b7d;font-weight:600}
 .sw{width:14px;height:14px;border-radius:3px;border:2px solid rgba(0,0,0,.3);flex:none}
-.chip{font-size:10px;padding:1px 6px;border-radius:9px;color:#fff;white-space:nowrap;flex:none}
-.chip-amtlich{background:#1f5fa8}
-.chip-betreiber{background:#7a4fb5}
-.chip-hinweis{background:#e07b13}
-.chip-annahme{background:#6a3d9a}
-.chip-offen{background:#7f8c8d}
+.chip{font-size:10px;padding:1px 6px;border-radius:9px;color:#fff;white-space:nowrap;flex:none;background:#6b7785;border:1px solid transparent}
+.chip-amtlich{background:#2e3b4a}
+.chip-betreiber{background:#6b7785}
+.chip-hinweis{background:#fff;color:#4a4a4a;border:1px dashed #777}
+.chip-annahme{background:#fff;color:#4a4a4a;border:1px dotted #777}
+.chip-offen{background:#9aa4af}
 .chip-verfuegbar{background:#1a9850}
-.chip-projekt{background:#14365d}
+.chip-projekt{background:#5b3f8c}
+.chip-gemischt{background:#4a5766}
 .chip-ko{background:#d73027}
 .inf{border:1px solid #b9c4d0;background:#fff;border-radius:50%;width:18px;height:18px;line-height:15px;padding:0;font-size:11px;font-style:italic;cursor:pointer;color:#34475b;flex:none}
 .det{display:none;margin:0 0 4px 22px;padding:5px 7px;background:#f7f9fb;border:1px solid #e2e7ec;border-radius:4px;font-size:11.5px;color:#34475b}
@@ -43,12 +75,36 @@ h3{margin:12px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercas
 .sub{margin-left:22px;font-size:12px;color:#34475b}
 .sub label{display:flex;align-items:center;gap:6px;padding:1px 0}
 .leer{color:#a94442}
-.banner{margin:6px 0;padding:6px 8px;background:#fff4e5;border-left:3px solid #e07b13;font-size:12px}
-.btns{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
-.btns button,.btn{border:1px solid #14365d;background:#fff;color:#14365d;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:12px}
-.btns button:hover{background:#14365d;color:#fff}
+.banner{margin:6px 0;padding:6px 8px;background:#f6f1e0;border-left:3px solid #b7950b;font-size:12px}
+.btns{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
+.btns button,.btn{border:1px solid #30343b;background:#fff;color:#30343b;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:12px}
+.btns button:hover,.btn:hover{background:#30343b;color:#fff}
 .fuss{margin-top:8px;color:#6b7a8c;font-size:11px}
 .base label{display:flex;align-items:center;gap:6px;padding:1px 0;cursor:pointer}
+/* Trichter, Vergleich */
+.tr{width:100%;border-collapse:collapse;font-size:12px}
+.tr td{padding:2px 4px 2px 0;vertical-align:middle}
+.tr .n{text-align:right;font-weight:700;width:34px}
+.tr .b{width:64px}
+.tr .b span{display:block;height:8px;border-radius:2px;background:#aeb6bf}
+.tr .d{color:#7a8088;font-size:11px;text-align:right;white-space:nowrap}
+.tr tr.go{cursor:pointer}
+.tr tr.go:hover,.tr tr.go:focus{background:#f0f3f6;outline:none}
+.tr tr.go td:nth-child(3){text-decoration:underline dotted #888;text-underline-offset:2px}
+.tr tr.go-gef .b span{background:#8fd3a6}.tr tr.go-nk .b span{background:#1b8a3c}.tr tr.go-vor .b span{background:#0072b2}
+.ausgbtn{margin:6px 0 0;border:1px solid #a1706b;background:#fff;color:#7d4a45;border-radius:4px;padding:3px 9px;cursor:pointer;font-size:12px}
+.ausgbtn:hover{background:#a1706b;color:#fff}
+.seg{display:flex;border:1px solid #30343b;border-radius:4px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;color:#30343b;padding:5px 6px;cursor:pointer;font-size:12px}
+.seg button+button{border-left:1px solid #30343b}
+.seg button.on[data-cmp="heute"]{background:#e08a00;color:#fff;font-weight:600}
+.seg button.on[data-cmp="netz"]{background:#0072b2;color:#fff;font-weight:600}
+.cmpt{width:100%;border-collapse:collapse;margin-top:6px;font-size:12px}
+.cmpt th{font-size:11px;color:#5a6b7d;font-weight:600}
+.cmpt td,.cmpt th{padding:2px 6px;text-align:right}
+.cmpt td:first-child{text-align:left}
+.cmpt .c-heute.on{color:#a35f00;font-weight:700}.cmpt .c-netz.on{color:#0072b2;font-weight:700}
+.innlabel{width:120px;height:16px;text-align:center;font:600 11px/16px system-ui,sans-serif;color:#333;letter-spacing:.02em;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
 /* Popups */
 .leaflet-popup-content{margin:10px 12px;font-size:12.5px;line-height:1.38}
 .pu{max-height:min(460px,calc(100vh - 120px));overflow:auto;padding-right:4px}
@@ -61,26 +117,68 @@ h3{margin:12px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercas
 .pu .an{margin:2px 0 7px;padding:6px 8px;border-radius:5px;background:#f3f6f9;border-left:4px solid #7f8c8d}
 .pu .an.ko{background:#fdeceb;border-left-color:#d73027}
 .pu .an.ok{background:#eaf6ee;border-left-color:#1a9850}
-.pu .an.mid{background:#fff4e5;border-left-color:#e07b13}
+.pu .an.mid{background:#f6f1e0;border-left-color:#b7950b}
 .pu .an b.k{color:#d73027}
-.pill{transform:translate(-50%,-50%);background:#14365d;color:#fff;border:2px solid #fff;border-radius:11px;font:600 11px/17px system-ui,sans-serif;padding:0 6px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap}
-.rank{transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#0072b2;color:#fff;border:3px solid #fff;font:700 14px/22px system-ui,sans-serif;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.6)}
+.pill{transform:translate(-50%,-50%);background:#5b3f8c;color:#fff;border:2px solid #fff;border-radius:11px;font:600 11px/17px system-ui,sans-serif;padding:0 6px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap}
+.rank{transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#0072b2;color:#fff;border:3px solid #fff;font:700 15px/24px system-ui,sans-serif;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.6);cursor:pointer}
+.rank.sel{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 0 0 5px rgba(0,114,178,.35),0 1px 5px rgba(0,0,0,.6)}
 .ftag{background:#fff;border:1px solid #888;border-radius:3px;padding:0 4px;font:600 11px system-ui;color:#1d2733;box-shadow:none}
+/* Bewertungskarte */
+#karte{position:absolute;z-index:1100;top:10px;right:10px;width:384px;max-height:calc(100% - 150px);display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.4);overflow:hidden}
+#karte[hidden]{display:none!important}
+#karte .kh{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;background:#0072b2;color:#fff;flex:none}
+#karte .kh .rk{background:#fff;color:#0072b2;flex:none;width:28px;height:28px;font-size:15px;line-height:28px}
+#karte .kn{font-weight:700;font-size:14px;line-height:1.25}
+#karte .ks{font-size:11.5px;opacity:.95;margin-top:2px}
+#karte .kx{margin-left:auto;flex:none;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:4px;width:30px;height:30px;font-size:20px;line-height:26px;cursor:pointer}
+#karte .kx:hover{background:rgba(255,255,255,.4)}
+#karte .kb{overflow:auto;padding:2px 12px 12px}
+#karte h4{margin:12px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5a6b7d;border-bottom:1px solid #e2e7ec;padding-bottom:2px}
+#karte h4 small{text-transform:none;letter-spacing:0;font-weight:400;font-size:11.5px;margin-left:4px}
+.kz{border-collapse:collapse;width:100%}
+.kz td{vertical-align:top;padding:3px 4px 3px 0;border-top:1px solid #edf0f3}
+.kz tr:first-child td{border-top:0}
+.kz td:first-child{color:#5a6b7d;width:34%;padding-right:8px}
+.kz small,.kr,.qs{color:#5a6b7d;font-size:11.5px}
+.bnd{display:inline-block;padding:0 7px;border-radius:9px;font-size:11.5px;font-weight:600;color:#fff;background:#7f8c8d}
+.bnd.ok{background:#1a7f4b}.bnd.mid{background:#a07800}.bnd.ko{background:#d73027}
+.kl{list-style:none;margin:0;padding:0}
+.kl>li{display:flex;gap:8px;padding:4px 0;border-top:1px solid #edf0f3}
+.kl>li:first-child{border-top:0}
+.ic{flex:none;width:18px;font-weight:700;color:#1a7f4b;text-align:center}
+.k-nein .ic{color:#d73027}.k-offen .ic{color:#7f8c8d}
+.hw{margin-top:2px;color:#8a5a00;font-size:11.5px}
+.pl{margin:0;padding:0;list-style:none}
+.pl>li{padding:4px 0;border-top:1px solid #edf0f3}
+.pl>li:first-child{border-top:0}
+.pl ul{margin:2px 0 0 16px;padding:0}
+#karte details{margin-top:8px;font-size:11.5px}
+#karte details summary{cursor:pointer;color:#34475b}
+#karte details table{border-collapse:collapse;width:100%;margin-top:4px}
+#karte details td{vertical-align:top;padding:2px 4px 2px 0;border-top:1px solid #edf0f3}
+#karte details td:first-child{color:#5a6b7d;width:36%}
+.kfuss{margin-top:8px;color:#6b7a8c;font-size:11px}
 #modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.45)}
 #modal .box{position:absolute;inset:4% 6%;background:#fff;border-radius:8px;overflow:auto;padding:14px 18px}
 #modal table{border-collapse:collapse;width:100%;font-size:12px}
 #modal th,#modal td{border:1px solid #d9e0e7;padding:4px 6px;vertical-align:top;text-align:left}
 #modal th{background:#f3f6f9}
 #modal .x{float:right}
-@media (max-width:640px){#panel{width:calc(100% - 20px)}}
+@media (max-width:700px){
+  #panel{width:calc(100% - 20px);max-height:56%}
+  #legende{padding:5px 10px 4px;font-size:11.5px}
+  #karte{top:auto;left:0;right:0;bottom:0;width:auto;max-height:54%;border-radius:12px 12px 0 0}
+}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="panel">
-  <div class="ph"><b>Hub-Karte Hamm</b><small>Find the Hub · Challenge 1</small><button id="bzu" title="Panel ein-/ausklappen">–</button></div>
+  <div class="ph"><b>Hub-Karte Hamm</b><small>Find the Hub · Challenge 1</small><button id="bzu" title="Panel ein-/ausklappen" aria-label="Panel ein- oder ausklappen">–</button></div>
+  <div id="legende"></div>
   <div id="pbody"></div>
 </div>
+<aside id="karte" hidden role="dialog" aria-label="Bewertung des Standorts" tabindex="-1"></aside>
 <div id="modal"><div class="box"><button class="btn x" id="mzu">Schließen</button><div id="mbody"></div></div></div>
 
 <!--__LEAFLET_JS__-->
@@ -91,12 +189,14 @@ var D = /*__DATEN__*/null;
 (function () {
 'use strict';
 var R_EINZUG = 400, R_KO = 200;
-var CHIPTXT = {amtlich: 'amtlich', betreiber: 'Betreiber/Anbieter', hinweis: 'Hinweis (nicht amtlich)', annahme: 'Annahme',
+var FARBE = {station: '#e08a00', vorschlag: '#0072b2', innenstadt: '#444444', ko: '#d73027', ausg: '#a1706b'};
+var CHIPTXT = {amtlich: 'amtlich', gemischt: 'amtlich + Hinweis', betreiber: 'Betreiber/Anbieter', hinweis: 'Hinweis (nicht amtlich)', annahme: 'Annahme',
   offen: 'offen', verfuegbar: 'verfügbar belegt', projekt: 'Projektdaten', ko: 'K.O.'};
+var HUBFORMAT = {S: 6, M: 12, L: 25};
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
 function fmtN(n, d) { return (Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toLocaleString('de-DE', {maximumFractionDigits: d || 0}); }
-function chip(k) { return '<span class="chip chip-' + k + '">' + esc(CHIPTXT[k] || k) + '</span>'; }
+function chip(k, txt) { return '<span class="chip chip-' + k + '">' + esc(txt || CHIPTXT[k] || k) + '</span>'; }
 function linkify(v) {
   var s = String(v == null ? '' : v);
   if (/^https?:\/\/\S+$/.test(s)) { return '<a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s.length > 70 ? s.slice(0, 67) + '…' : s) + '</a>'; }
@@ -104,6 +204,7 @@ function linkify(v) {
   if (s.indexOf(' | ') > 0) { return s.split(' | ').map(function (t) { return '• ' + esc(t); }).join('<br>'); }
   return esc(s);
 }
+function mobil() { return window.innerWidth <= 700; }
 
 /* ---------- Geometrie ---------- */
 function hav(lat1, lon1, lat2, lon2) {
@@ -138,15 +239,28 @@ function overlapPct(d, R) {
   var A = 2 * R * R * Math.acos(d / (2 * R)) - (d / 2) * Math.sqrt(4 * R * R - d * d);
   return A / (Math.PI * R * R) * 100;
 }
+/* Abstandsbaender zur naechsten Station bei R = 400 m (ganze Meter): 'bis' ist die erste Entfernung des naechsten Bandes.
+   600–693 m = lueckenlos im Sechseckgitter (Kreise mit R = 400 m ueberdecken die Flaeche bis Abstand R·√3 ≈ 693 m). */
+var BANDS = [
+  {bis: 200, k: 'ko', n: 'K.O.', css: 'ko'},
+  {bis: 320, k: 'bad', n: 'sehr schlecht', css: 'ko'},
+  {bis: 420, k: 'weak', n: 'schwach', css: 'mid'},
+  {bis: 520, k: 'mid', n: 'mittel', css: 'mid'},
+  {bis: 600, k: 'good', n: 'gut', css: 'ok'},
+  {bis: 694, k: 'opt', n: 'optimal (lückenlos im Sechseckgitter)', css: 'ok'},
+  {bis: 801, k: 'gap1', n: 'gut bis mittel (kleine Lücken)', css: 'mid'},
+  {bis: Infinity, k: 'gap2', n: 'Versorgungslücke', css: 'ko'}
+];
+function bandText(i) {
+  if (i === 0) return '< 200 m';
+  if (BANDS[i].bis === Infinity) return '> 800 m';
+  return BANDS[i - 1].bis + '–' + (BANDS[i].bis - 1) + ' m';
+}
 function bewertung(d) {
-  if (d < 200) return {k: 'ko', t: 'K.O. (Überlappung > 68 %)', css: 'ko'};
-  if (d < 320) return {k: 'bad', t: 'sehr schlecht (Überlappung 50–68 %)', css: 'ko'};
-  if (d < 420) return {k: 'weak', t: 'schwach (Überlappung 35–49 %)', css: 'mid'};
-  if (d < 520) return {k: 'mid', t: 'mittel (Überlappung 22–34 %)', css: 'mid'};
-  if (d < 650) return {k: 'good', t: 'gut (Überlappung 10–21 %)', css: 'ok'};
-  if (d <= 850) return {k: 'opt', t: 'sehr gut / optimal (Überlappung 0–9 %)', css: 'ok'};
-  if (d <= 1000) return {k: 'gap1', t: 'ohne Überlappung, kleine Randlücke', css: 'ok'};
-  return {k: 'gap2', t: 'ohne Überlappung, im dichten Zentrum eine Versorgungslücke (> 1.000 m)', css: 'mid'};
+  var m = Math.round(d);
+  for (var i = 0; i < BANDS.length; i++) {
+    if (m < BANDS[i].bis) return {k: BANDS[i].k, name: BANDS[i].n, band: bandText(i), css: BANDS[i].css, t: BANDS[i].n + ' (Abstandsband ' + bandText(i) + ')'};
+  }
 }
 
 /* ---------- Daten ---------- */
@@ -156,8 +270,10 @@ var STAT = (LD.stationen.features || []).map(function (f) {
   return {lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], name: f.properties.titel, betreiber: f.properties.betreiber || '', qt: f.properties.qt};
 });
 var VORS = (LD.vorschlag.features || []).map(function (f) {
-  return {lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], name: f.properties.titel, rang: f.properties.rang};
+  return {lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], name: f.properties.titel, rang: f.properties.rang, vid: f.properties.vid, felder: f.properties.felder || []};
 });
+var VB = (D.vorschlaege_bewertung || []).slice(), VBID = {};
+VB.forEach(function (v) { VBID[v.id] = v; });
 var ISEK = null;
 (LD.innenstadt.features || []).forEach(function (f) { if (f.properties.cls === 'isek') ISEK = f.geometry; });
 
@@ -182,14 +298,42 @@ function naechste(lat, lon, liste) {
 });
 
 /* ---------- Karte ---------- */
+var panelEl = document.getElementById('panel'), karteEl = document.getElementById('karte');
 var map = L.map('map', {zoomControl: false, maxZoom: 20, minZoom: 10});
-var PANELB = (window.innerWidth > 700 ? 392 : 0);
-function ansicht(z) { map.setView([D.markt[1], D.markt[0]], z, {animate: false}); if (PANELB) map.panBy([-PANELB / 2, 0], {animate: false}); }
-ansicht(15);
-L.control.zoom({position: 'topright'}).addTo(map);
+map.setView([D.markt[1], D.markt[0]], 15, {animate: false});
+L.control.zoom({position: 'bottomright'}).addTo(map);
 L.control.scale({metric: true, imperial: false, position: 'bottomright'}).addTo(map);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-[['pgebiet', 410], ['ppoly', 420], ['pkreis', 430], ['ppunkt', 450]].forEach(function (p) { map.createPane(p[0]); map.getPane(p[0]).style.zIndex = p[1]; });
+[['pgebiet', 410], ['pbrache', 415], ['ppoly', 420], ['pkreis', 430], ['pgrenze', 440], ['ppunkt', 450]].forEach(function (p) { map.createPane(p[0]); map.getPane(p[0]).style.zIndex = p[1]; });
+
+/* Freier Kartenausschnitt (ohne Panel und Bewertungskarte) */
+function frei() {
+  var sz = map.getSize(), r = {l: 0, t: 0, r: sz.x, b: sz.y};
+  var p = panelEl.getBoundingClientRect(), k = karteEl.hidden ? null : karteEl.getBoundingClientRect();
+  if (mobil()) { r.t = p.bottom; if (k) r.b = k.top; }
+  else { if (!panelEl.classList.contains('zu')) r.l = p.right; if (k) r.r = k.left; }
+  if (r.r - r.l < 120) { r.l = 0; r.r = sz.x; }
+  if (r.b - r.t < 100) { r.t = 0; r.b = sz.y; }
+  return r;
+}
+function fokus(ll, z, animate) {
+  var r = frei(), sz = map.getSize();
+  var cx = (r.l + r.r) / 2, cy = (r.t + r.b) / 2;
+  var ziel = map.project(ll, z).subtract([cx - sz.x / 2, cy - sz.y / 2]);
+  map.setView(map.unproject(ziel, z), z, {animate: animate !== false});
+}
+function fitFrei(bounds, maxZ, animate) {
+  var r = frei(), sz = map.getSize();
+  map.fitBounds(bounds, {paddingTopLeft: [r.l + 12, r.t + 12], paddingBottomRight: [sz.x - r.r + 12, sz.y - r.b + 12], maxZoom: maxZ || 17, animate: animate !== false});
+}
+function zoomFuerKreis(lat, r) {
+  var f = frei(), kl = Math.min(f.r - f.l, f.b - f.t) - 36;
+  for (var z = 17; z > 13; z--) {
+    var mpp = 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, z);
+    if (2 * r / mpp <= kl) return z;
+  }
+  return 14;
+}
 
 var BASE = {
   grau: {n: 'basemap.de Web Raster Grau (amtlich, Bund/Länder)', l: L.tileLayer('https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_grau/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png', {maxNativeZoom: 19, maxZoom: 20, attribution: '© GeoBasis-DE / BKG (2026) CC BY 4.0 – basemap.de'})},
@@ -216,28 +360,46 @@ function popupHtml(p, latlng, opts) {
     h += '</table>';
   }
   if (p.steckbrief) h += '<div style="margin-top:4px"><a href="' + esc(p.steckbrief) + '" target="_blank">Steckbrief öffnen</a> (Pfad: ' + esc(p.steckbrief.replace('../../', '')) + ')</div>';
+  if (p.vid && p.cls === 'gef' && VBID[p.vid]) h += '<div style="margin-top:4px"><a href="#" data-karte="' + esc(p.vid) + '">Bewertungskarte öffnen (Rang ' + esc(VBID[p.vid].rang) + ')</a></div>';
   if (p._dmin !== undefined && isFinite(p._dmin)) {
     h += '<div style="margin-top:4px;color:#34475b">Abstand der Fläche zur nächsten Bestandsstation: ' + fmtN(p._dmin) + ' bis ' + fmtN(p._dmax) + ' m (' + (p._dmax < R_KO ? '<b class="k">ganz im 200-m-K.O.-Bereich</b>' : p._dmin < R_KO ? '<b class="k">teilweise im 200-m-K.O.-Bereich</b>' : 'außerhalb der 200-m-K.O.-Zone') + ').</div>';
   }
-  h += '<div class="q">Quelle: ' + linkify(p.quelle || '–') + '<br>Lizenz: ' + esc(p.lizenz || '–') + ' · Datenstand: ' + esc(p.stand || '–') + '</div>';
+  var qd = ((opts && META[opts.lid]) || {}).quellen_detail || [];
+  if (p.qid) { var qe = qd.filter(function (q) { return q.id === p.qid; }); if (qe.length) qd = qe; } /* nur die eigene Quelle, nicht alle der Ebene */
+  var qtxt = p.quelle || qd.map(function (q) { return q.id + ' ' + q.titel; }).join('; ') || '–';
+  var lic = p.lizenz || qd.map(function (q) { return q.lizenz; }).join(' | ') || '–';
+  var stand = p.stand || qd.map(function (q) { return q.stand; }).join(' | ') || '–';
+  h += '<div class="q">Quelle: ' + linkify(qtxt) + '<br>Lizenz: ' + esc(lic) + ' · Datenstand: ' + esc(stand) + '</div>';
   return h + '</div>';
+}
+/* Popup der ausgeschlossenen Flaechen: Kriterium und Grund */
+function popupAusg(p) {
+  var k = (D.kriterien || [])[p.krit - 1] || null, st = (D.schritte || {})[p.schritt] || null;
+  var h = '<div class="pu"><h4>' + esc(p.nm || (p.art + ' ' + p.id)) + '</h4><div class="bd">' + chip(p.qt) + '<span>Ausgeschlossen · Filterschritt ' + esc(p.schritt) + '</span></div>';
+  h += '<div class="an ko"><b>Warum nicht hier?</b><br>Ausgeschlossen bei Kriterium ' + esc(p.krit) + (k ? ' „' + esc(k.titel) + '“' : '') + '.<br><b>Grund:</b> ' + esc(p.grund) + '</div>';
+  if (/unbelegt/.test(p.grund)) h += '<div class="hw" style="margin:-3px 0 6px">⚠ Der „filip“-Locker (Allee-Center) ist ein unbestätigter Eintrag aus dem Team-Dossier, nicht in OSM belegt und zählt nach aktuellem Teamstand nicht als Abstand. Steht er allein als Grund, ist der Ausschluss neu zu prüfen.</div>';
+  var rows = [['ID', p.id], ['Name', p.nm], ['Art', p.art], ['Fläche', p.fl != null ? fmtN(p.fl) + ' m²' : null], ['Abstand zur Innenstadt', p.ai != null ? fmtN(p.ai) + ' m' : null],
+    ['Regel (Kriterium ' + p.krit + ')', k ? k.regel : null], ['Filterschritt', st ? p.schritt + ': ' + st.text : p.schritt], ['Quelltyp der Fläche', p.qtyp]];
+  h += '<table>';
+  rows.forEach(function (r) { if (r[1] !== null && r[1] !== undefined && r[1] !== '') h += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
+  h += '</table><div class="q">Quelle: Filterergebnis des Teams (recherche/hub_vorschlaege/kandidaten_filterstatus.csv, Q24). Eigentum und Verfügbarkeit sind nicht geklärt.</div></div>';
+  return h;
 }
 function analyseHtml(lat, lon, p) {
   var n = naechste(lat, lon, STAT);
   var h = '';
   if (!n) return '<div class="an">Keine Bestandsstationen geladen.</div>';
-  var d = n.d, ov = overlapPct(d, R_EINZUG), b = bewertung(d);
   var selbst = p && p.cls === 'dhl' || p && (p.cls === 'amazon' || p.cls === 'myflex' || p.cls === 'sonst');
   if (selbst) {
     // Bei einer Bestandsstation: naechste ANDERE Station
     var rest = STAT.filter(function (s) { return !(Math.abs(s.lat - lat) < 1e-6 && Math.abs(s.lon - lon) < 1e-6); });
-    n = naechste(lat, lon, rest); d = n.d; ov = overlapPct(d, R_EINZUG); b = bewertung(d);
+    n = naechste(lat, lon, rest);
   }
-  var ko = d < R_KO;
+  var d = Math.round(n.d), ov = overlapPct(d, R_EINZUG), b = bewertung(d), ko = d < R_KO;
   h += '<div class="an ' + b.css + '"><b>Abstandsprüfung ' + (selbst ? '(nächste andere Station)' : 'an dieser Stelle') + '</b><br>';
   h += 'Nächste bestehende Station: ' + esc(n.s.name) + ' · <b>' + fmtN(d) + ' m</b> Luftlinie<br>';
   h += '200-m-K.O.-Regel: ' + (ko ? '<b class="k">AUSGELÖST (&lt; 200 m)</b>' : 'nicht ausgelöst') + '<br>';
-  h += 'Überlappung der 400-m-Einzugskreise: ca. ' + fmtN(ov, 0) + ' % → ' + esc(b.t);
+  h += 'Überlappung der 400-m-Einzugskreise: ca. ' + fmtN(ov, 0) + ' % → Bewertung: <b>' + esc(b.name) + '</b> (Abstandsband ' + esc(b.band) + ')';
   if (VORS.length) {
     var v = naechste(lat, lon, VORS.filter(function (s) { return !(Math.abs(s.lat - lat) < 1e-6 && Math.abs(s.lon - lon) < 1e-6); }));
     if (v) h += '<br>Nächster Netzvorschlag: ' + esc(v.s.name) + ' · ' + fmtN(v.d) + ' m';
@@ -245,83 +407,127 @@ function analyseHtml(lat, lon, p) {
   var mk = hav(lat, lon, D.markt[1], D.markt[0]);
   h += '<br>Entfernung zum Marktplatz: ' + fmtN(mk) + ' m' + (mk <= D.r_such ? ' (im Suchraum 2 km, Annahme)' : ' (außerhalb des Suchraums)');
   if (ISEK) h += '; ' + (pipGeom(lon, lat, ISEK) ? 'innerhalb des ISEK-Programmgebiets (rekonstruiert)' : 'außerhalb des ISEK-Programmgebiets (rekonstruiert)');
-  h += '<br><span style="color:#5a6b7d;font-size:11px">Luftlinie, Regeln laut Team-Dossier „Abstand und Überschneidung“ (R = 400 m, K.O. &lt; 200 m, optimal 650–850 m). Station laut ' + (D.stationen_quelle === 'osm' ? 'OpenStreetMap (Hinweis, nicht amtlich)' : 'Datei des Teams (hub_vorschlaege)') + '; Bestand kann unvollständig sein.</span></div>';
+  h += '<br><span style="color:#5a6b7d;font-size:11px">Luftlinie, Regeln laut Team-Dossier „Abstand und Überschneidung“ (R = 400 m, K.O. &lt; 200 m, optimal 600–693 m, ab 800 m Versorgungslücke). Station laut ' + (D.stationen_quelle === 'osm' ? 'OpenStreetMap (Hinweis, nicht amtlich)' : 'Datei des Teams (hub_vorschlaege)') + '; Bestand kann unvollständig sein.</span></div>';
   return h;
 }
 
 /* ---------- Layer ---------- */
-var LAY = {}, tmp = L.layerGroup().addTo(map);
-function polyStyle(f) {
-  var c = f.properties.cls, p = f.properties, s;
+var LAY = {}, tmp = L.layerGroup().addTo(map), RANKM = {}, RANKC = {};
+/* Farben der Zusatzebenen je Ebene (eingeklappt, Standard aus) */
+var HINW = {frei: '#1a9850', osmpark: '#777777', orte: '#00897b'};
+function polyStyle(f, lid) {
+  var c = f.properties.cls, p = f.properties, s, hc = HINW[lid] || '#777777';
   switch (c) {
-    case 'isek': s = {color: '#1f4e9c', weight: 3, fillColor: '#1f4e9c', fillOpacity: 0.05}; break;
-    case 'ring': s = {color: '#1f4e9c', weight: 2, dashArray: '7 5', fillOpacity: 0}; break;
-    case 'wall': s = {color: '#1f4e9c', weight: 2, dashArray: '2 5', fillOpacity: 0}; break;
-    case 'bezirk': s = {color: '#555', weight: 1.5, dashArray: '10 6', fillOpacity: 0}; break;
-    case 'suchraum': s = {color: '#6a3d9a', weight: 2.5, dashArray: '12 7', fillColor: '#6a3d9a', fillOpacity: 0.02}; break;
-    case 'fgz': s = {color: '#0b8f8c', weight: 1, fillColor: '#0b8f8c', fillOpacity: 0.6}; break;
-    case 'park_amtlich': s = {color: '#2f4d73', weight: 1.2, fillColor: '#6b7a8f', fillOpacity: 0.55}; break;
-    case 'tiefgarage': s = {color: '#7e93b0', weight: 1, dashArray: '3 3', fillColor: '#b7c3d4', fillOpacity: 0.35}; break;
-    case 'hinweis': s = {color: '#c96a0d', weight: 1.4, fillColor: '#f28e2b', fillOpacity: 0.5}; break;
-    case 'offen': s = {color: '#7f8c8d', weight: 1.5, dashArray: '4 4', fillColor: '#7f8c8d', fillOpacity: 0.25}; break;
-    default: s = {color: '#555', weight: 1, fillOpacity: 0.2};
+    case 'isek': s = {color: FARBE.innenstadt, weight: 3, fill: false}; break;
+    case 'ring': s = {color: '#666666', weight: 2.5, dashArray: '10 7', fill: false}; break;
+    case 'wall': s = {color: '#808080', weight: 3, dashArray: '1 7', lineCap: 'round', fill: false}; break;
+    case 'gef': s = p.nk ? {color: '#14632d', weight: 1.6, fillColor: '#1b8a3c', fillOpacity: 0.6} : {color: '#4f9d6b', weight: 1, fillColor: '#8fd3a6', fillOpacity: 0.4}; break;
+    case 'fnk': s = {color: '#7a8f1f', weight: 1, dashArray: '3 3', fillColor: '#c3d35a', fillOpacity: 0.35}; break;
+    case 'bezirk': s = {color: '#888888', weight: 1.5, dashArray: '10 6', fillOpacity: 0}; break;
+    case 'suchraum': s = {color: '#777777', weight: 2, dashArray: '12 7', fillOpacity: 0}; break;
+    case 'fgz': s = {color: '#a23b72', weight: 1, fillColor: '#a23b72', fillOpacity: 0.45}; break;
+    case 'park_amtlich': s = lid === 'ph' ? {color: '#3f3f3f', weight: 1.2, fillColor: '#5c5c5c', fillOpacity: 0.6} : {color: '#555555', weight: 1.2, fillColor: '#8a8a8a', fillOpacity: 0.55}; break;
+    case 'tiefgarage': s = {color: '#aaaaaa', weight: 1, dashArray: '3 3', fillColor: '#d0d0d0', fillOpacity: 0.35}; break;
+    case 'hinweis': s = {color: hc, weight: 1.4, dashArray: '4 3', fillColor: hc, fillOpacity: lid === 'osmpark' ? 0.25 : 0.3}; break;
+    case 'offen': s = {color: '#8c8c8c', weight: 1.5, dashArray: '4 4', fillColor: '#8c8c8c', fillOpacity: 0.25}; break;
+    default: s = {color: '#555555', weight: 1, fillOpacity: 0.2};
   }
   if (p._dmax !== undefined && isFinite(p._dmax)) {
-    if (p._dmax < R_KO) { s.color = '#d73027'; s.weight = 3; s.fillColor = '#d73027'; s.fillOpacity = 0.35; }
-    else if (p._dmin < R_KO) { s.color = '#d73027'; s.weight = 2.5; s.dashArray = '6 4'; }
+    if (p._dmax < R_KO) { s.color = FARBE.ko; s.weight = 3; s.fillColor = FARBE.ko; s.fillOpacity = 0.35; }
+    else if (p._dmin < R_KO) { s.color = FARBE.ko; s.weight = 2.5; s.dashArray = '6 4'; }
   }
   return s;
 }
-var BETR = {dhl: ['#ffcc00', '#d40511'], amazon: ['#232f3e', '#ff9900'], myflex: ['#8e44ad', '#ffffff'], sonst: ['#999999', '#444444']};
-var DEPOT = {hub: '#8c564b', hafen: '#1f77b4', kep_depot: '#9467bd', autobahn: '#7f7f7f'};
-function punkt(f, ll) {
+var BETR = {dhl: 1, amazon: 1, myflex: 1, sonst: 1};
+var DEPOT = {hub: '#6d4030', hafen: '#8c564b', kep_depot: '#b07a5f', autobahn: '#a89a92'};
+function rankIcon(rang, sel) { return L.divIcon({className: '', html: '<div class="rank' + (sel ? ' sel' : '') + '">' + esc(rang == null ? '?' : rang) + '</div>', iconSize: [0, 0]}); }
+function punkt(f, ll, lid) {
   var p = f.properties, c = p.cls, o = {pane: 'ppunkt', bubblingMouseEvents: false};
   if (c === 'kand') return L.marker(ll, {icon: L.divIcon({className: '', html: '<div class="pill">' + esc(p.id) + '</div>', iconSize: [0, 0]}), zIndexOffset: 500});
-  if (c === 'vorschlag') return L.marker(ll, {icon: L.divIcon({className: '', html: '<div class="rank">' + esc(p.rang == null ? '?' : p.rang) + '</div>', iconSize: [0, 0]}), zIndexOffset: 800});
-  if (c === 'verfuegbar' || (c === 'hinweis')) {
-    var g = c === 'verfuegbar';
-    return L.circleMarker(ll, Object.assign(o, {radius: 11, color: '#fff', weight: 3, fillColor: g ? '#1a9850' : '#f28e2b', fillOpacity: 1}));
+  if (c === 'vorschlag') {
+    var mk = L.marker(ll, {icon: rankIcon(p.rang, false), zIndexOffset: 800, title: p.titel, alt: p.titel});
+    if (p.vid) RANKM[p.vid] = {m: mk, rang: p.rang};
+    return mk;
   }
-  if (BETR[c]) return L.circleMarker(ll, Object.assign(o, {radius: 6, color: BETR[c][1], weight: 2, fillColor: BETR[c][0], fillOpacity: 1}));
+  if (c === 'ausg') return L.circleMarker(ll, Object.assign(o, {radius: 4, color: '#fff', weight: 1, fillColor: FARBE.ausg, fillOpacity: 0.95}));
+  if (c === 'verfuegbar') return L.circleMarker(ll, Object.assign(o, {radius: 11, color: '#fff', weight: 3, fillColor: '#1a9850', fillOpacity: 1}));
+  if (c === 'hinweis') {
+    var hc = HINW[lid] || '#777777';
+    return L.circleMarker(ll, Object.assign(o, {radius: 10, color: hc, weight: 3, dashArray: '3 3', fillColor: '#fff', fillOpacity: 0.9}));
+  }
+  /* Bestehende Paketstationen: kleine orange Punkte; hohl = Eintrag aus dem Team-Dossier, nicht bestaetigt */
+  if (BETR[c]) {
+    if (p.qt === 'annahme') return L.circleMarker(ll, Object.assign(o, {radius: 6, color: FARBE.station, weight: 2.5, fillColor: '#fff', fillOpacity: 1}));
+    return L.circleMarker(ll, Object.assign(o, {radius: 6, color: '#fff', weight: 1.5, fillColor: FARBE.station, fillOpacity: 1}));
+  }
   if (c && c.indexOf('depot_') === 0) return L.circleMarker(ll, Object.assign(o, {radius: 7, color: '#fff', weight: 1.5, fillColor: DEPOT[c.slice(6)] || '#8c564b', fillOpacity: 1}));
-  if (c === 'ort_offen') return L.circleMarker(ll, Object.assign(o, {radius: 8, color: '#fff', weight: 2, fillColor: '#7f8c8d', fillOpacity: 1}));
+  if (c === 'ort_offen') return L.circleMarker(ll, Object.assign(o, {radius: 8, color: '#fff', weight: 2, fillColor: '#00897b', fillOpacity: 1}));
   return L.circleMarker(ll, Object.assign(o, {radius: 6, color: '#333', weight: 1, fillColor: '#999', fillOpacity: 1}));
 }
+/* Ort fuer die Beschriftung "Innenstadt (ISEK)": Punkt im ISEK-Gebiet mit dem groessten Abstand zu den Vorschlags-Markern */
+function labelPunkt() {
+  if (!ISEK) return null;
+  var b = L.geoJSON({type: 'Feature', geometry: ISEK}).getBounds(), best = null, N = 28;
+  for (var i = 1; i < N; i++) for (var j = 1; j < N; j++) {
+    var lat = b.getSouth() + (b.getNorth() - b.getSouth()) * i / N, lon = b.getWest() + (b.getEast() - b.getWest()) * j / N;
+    if (!pipGeom(lon, lat, ISEK)) continue;
+    var dmin = Infinity;
+    VORS.forEach(function (v) { dmin = Math.min(dmin, hav(lat, lon, v.lat, v.lon)); });
+    if (!best || dmin > best.d) best = {d: dmin, ll: [lat, lon]};
+  }
+  return best ? best.ll : null;
+}
 function bauLayer(m) {
-  var data = LD[m.id];
-  var gj = L.geoJSON(data, {
-    pane: m.id === 'innenstadt' || m.id === 'suchraum' ? 'pgebiet' : 'ppoly',
-    style: polyStyle,
-    pointToLayer: punkt,
-    onEachFeature: function (f, layer) {
-      var p = f.properties;
-      var kurz = p.titel.length > 90 ? p.titel.slice(0, 87) + '…' : p.titel;
-      layer.bindTooltip(esc(kurz), {sticky: true, direction: 'top'});
-      layer.on('click', function (e) {
-        L.DomEvent.stopPropagation(e);
-        var ll = e.latlng || layer.getLatLng();
-        if (f.geometry.type === 'Point') ll = L.latLng(f.geometry.coordinates[1], f.geometry.coordinates[0]);
-        zeigePopup(ll, popupHtml(p, ll, {ohneAnalyse: m.id === 'suchraum' || m.id === 'innenstadt' && false}), f.geometry.type === 'Point' ? 400 : 0);
-      });
-    }
-  });
-  var grp = L.layerGroup([gj]);
-  // zusaetzliche Kreise
-  var extra = {};
+  var data = LD[m.id], extra = {};
+  function geo(d) {
+    return L.geoJSON(d, {
+      pane: m.id === 'innenstadt' ? 'pgrenze' : m.id === 'suchraum' ? 'pgebiet' : m.id === 'fnk' ? 'pbrache' : 'ppoly',
+      style: function (f) { return f.geometry.type === 'Point' ? {} : polyStyle(f, m.id); }, /* Punkte behalten den Stil aus pointToLayer */
+      pointToLayer: function (f, ll) { return punkt(f, ll, m.id); },
+      onEachFeature: function (f, layer) {
+        var p = f.properties;
+        var kurz = p.titel.length > 90 ? p.titel.slice(0, 87) + '…' : p.titel;
+        layer.bindTooltip(esc(kurz), {sticky: true, direction: 'top'});
+        layer.on('click', function (e) {
+          L.DomEvent.stopPropagation(e);
+          if (p.cls === 'vorschlag' && p.vid && VBID[p.vid]) { oeffneKarte(p.vid); return; }
+          var ll = e.latlng || layer.getLatLng();
+          if (f.geometry.type === 'Point') ll = L.latLng(f.geometry.coordinates[1], f.geometry.coordinates[0]);
+          if (p.cls === 'ausg') { zeigePopup(ll, popupAusg(p)); return; }
+          zeigePopup(ll, popupHtml(p, ll, {ohneAnalyse: m.id === 'suchraum' || m.id === 'gef', lid: m.id}));
+        });
+      }
+    });
+  }
+  var haupt = data;
+  if (m.id === 'innenstadt') {
+    /* ISEK-Gebiet immer mit der Ebene; Ring, Wall und Stadtbezirk sind einzeln schaltbar */
+    var teile = {isek: [], ring: [], wall: [], bezirk: []};
+    (data.features || []).forEach(function (f) { (teile[f.properties.cls] || teile.isek).push(f); });
+    haupt = {type: 'FeatureCollection', features: teile.isek};
+    ['ring', 'wall', 'bezirk'].forEach(function (k) { extra[k] = L.layerGroup([geo({type: 'FeatureCollection', features: teile[k]})]); });
+  }
+  var grp = L.layerGroup([geo(haupt)]);
+  if (m.id === 'innenstadt') {
+    var lp = labelPunkt();
+    if (lp) grp.addLayer(L.marker(lp, {icon: L.divIcon({className: '', html: '<div class="innlabel">Innenstadt (ISEK)</div>', iconSize: [120, 16], iconAnchor: [60, 8]}), interactive: false, keyboard: false, zIndexOffset: -100}));
+  }
   if (m.id === 'stationen') {
     extra.k400 = L.layerGroup(); extra.k200 = L.layerGroup();
     STAT.forEach(function (s) {
-      L.circle([s.lat, s.lon], {pane: 'pkreis', radius: R_EINZUG, color: '#2c7fb8', weight: 1, fillColor: '#2c7fb8', fillOpacity: 0.05, interactive: false}).addTo(extra.k400);
-      L.circle([s.lat, s.lon], {pane: 'pkreis', radius: R_KO, color: '#d73027', weight: 1.5, fillColor: '#d73027', fillOpacity: 0.14, interactive: false}).addTo(extra.k200);
+      L.circle([s.lat, s.lon], {pane: 'pkreis', radius: R_EINZUG, color: FARBE.station, weight: 1, fillColor: FARBE.station, fillOpacity: 0.06, interactive: false}).addTo(extra.k400);
+      L.circle([s.lat, s.lon], {pane: 'pkreis', radius: R_KO, color: FARBE.ko, weight: 1.5, fillColor: FARBE.ko, fillOpacity: 0.14, interactive: false}).addTo(extra.k200);
     });
   }
   if (m.id === 'vorschlag') {
     extra.k400 = L.layerGroup();
-    VORS.forEach(function (s) { L.circle([s.lat, s.lon], {pane: 'pkreis', radius: R_EINZUG, color: '#0072b2', weight: 2, dashArray: '6 4', fillColor: '#0072b2', fillOpacity: 0.10, interactive: false}).addTo(extra.k400); });
+    VORS.forEach(function (s) {
+      var c = L.circle([s.lat, s.lon], {pane: 'pkreis', radius: R_EINZUG, color: FARBE.vorschlag, weight: 2, dashArray: '6 4', fillColor: FARBE.vorschlag, fillOpacity: 0.10, interactive: false}).addTo(extra.k400);
+      if (s.vid) RANKC[s.vid] = c;
+    });
   }
   return {grp: grp, extra: extra};
 }
-var popupZeit = null;
 function zeigePopup(ll, html) {
   L.popup({maxWidth: 440, minWidth: 300, autoPanPadding: [30, 30]}).setLatLng(ll).setContent(html).openOn(map);
 }
@@ -334,9 +540,9 @@ D.ebenen.forEach(function (m) {
 /* Klick auf leere Karte: Standortpruefung */
 map.on('click', function (e) {
   tmp.clearLayers();
-  L.circle(e.latlng, {pane: 'pkreis', radius: R_EINZUG, color: '#14365d', weight: 2, dashArray: '6 4', fillOpacity: 0.04, interactive: false}).addTo(tmp);
-  L.circle(e.latlng, {pane: 'pkreis', radius: R_KO, color: '#14365d', weight: 1, fillOpacity: 0, interactive: false}).addTo(tmp);
-  L.circleMarker(e.latlng, {pane: 'ppunkt', radius: 4, color: '#fff', weight: 2, fillColor: '#14365d', fillOpacity: 1, interactive: false}).addTo(tmp);
+  L.circle(e.latlng, {pane: 'pkreis', radius: R_EINZUG, color: '#333333', weight: 2, dashArray: '6 4', fillOpacity: 0.04, interactive: false}).addTo(tmp);
+  L.circle(e.latlng, {pane: 'pkreis', radius: R_KO, color: '#333333', weight: 1, fillOpacity: 0, interactive: false}).addTo(tmp);
+  L.circleMarker(e.latlng, {pane: 'ppunkt', radius: 4, color: '#fff', weight: 2, fillColor: '#333333', fillOpacity: 1, interactive: false}).addTo(tmp);
   var h = '<div class="pu"><h4>Standortprüfung (Klickpunkt)</h4><div class="bd"><span>' + e.latlng.lat.toFixed(5) + ' N, ' + e.latlng.lng.toFixed(5) + ' E</span></div>' + analyseHtml(e.latlng.lat, e.latlng.lng, null);
   // liegt der Punkt in einer geladenen Flaeche?
   var treffer = [];
@@ -350,32 +556,238 @@ map.on('click', function (e) {
 });
 map.on('popupclose', function () { tmp.clearLayers(); });
 
+/* ---------- Bewertungskarte ---------- */
+var aktuell = null;
+function markiere(vid) {
+  Object.keys(RANKM).forEach(function (k) { RANKM[k].m.setIcon(rankIcon(RANKM[k].rang, k === vid)); });
+  Object.keys(RANKC).forEach(function (k) { RANKC[k].setStyle({weight: k === vid ? 3.5 : 2, fillOpacity: k === vid ? 0.2 : 0.10}); });
+  Array.prototype.forEach.call(document.querySelectorAll('.rl tr[data-v]'), function (tr) { tr.classList.toggle('sel', tr.getAttribute('data-v') === vid); });
+}
+function kriterienHtml(v) {
+  var n = v.kriterien.length, nok = 0, nhw = 0;
+  v.kriterien.forEach(function (k) { if (k.status === 'ok' || k.status === 'hinweis') nok++; if (k.status === 'hinweis') nhw++; });
+  var h = '<h4>Erfüllte Kriterien <small>' + nok + ' von ' + n + (nhw ? ', davon ' + nhw + ' mit Planungshinweis' : '') + '</small></h4><ul class="kl">';
+  v.kriterien.forEach(function (k) {
+    var ic = k.status === 'nein' ? '✗' : k.status === 'offen' ? '○' : '✓';
+    h += '<li class="k-' + esc(k.status) + '"><span class="ic">' + ic + '</span><div><div><b>' + esc(k.kurz) + ':</b> ' + esc(k.wert) + '</div>';
+    if (k.hinweis) h += '<div class="hw">⚠ ' + esc(k.hinweis) + '</div>';
+    h += '<div class="kr">Kriterium ' + k.nr + ' (' + esc(k.titel) + '): ' + esc(k.regel) + '. Danach ' + fmtN(k.uebrig) + ' von ' + fmtN(D.kriterien_start) + ' Flächen übrig.</div></div></li>';
+  });
+  return h + '</ul>';
+}
+function karteHtml(v) {
+  var b = v.abstand_station_m != null ? bewertung(v.abstand_station_m) : null;
+  var amt = v.quelle_amtlich;
+  var h = '<div class="kh"><span class="rk">' + esc(v.rang) + '</span><div><div class="kn">' + esc(v.name) + '</div><div class="ks">Rang ' + esc(v.rang) + ' von ' + VB.length + ' · ' + esc(v.art) + '</div></div>' +
+    '<button class="kx" id="kx" title="Schließen (Esc)" aria-label="Bewertungskarte schließen">×</button></div><div class="kb">';
+  /* Kennzahlen */
+  h += '<h4>Kennzahlen</h4><table class="kz">';
+  h += '<tr><td>Fläche</td><td><b>' + fmtN(v.flaeche_m2) + ' m²</b><br><small>Micro-Depot (≥ 600 m², Hauptstraße ≤ 200 m): ' + (v.micro_depot ? 'denkbar, Lkw-Freigabe offen' : 'nein') + '</small></td></tr>';
+  h += '<tr><td>Hub-Format</td><td><b>' + esc(v.hub_format || '–') + '</b>' + (HUBFORMAT[v.hub_format] ? ' <small>(ca. ' + HUBFORMAT[v.hub_format] + ' m² inkl. Bedienraum)</small>' : '') + '</td></tr>';
+  h += '<tr><td>Einwohner im 400-m-Umkreis</td><td><b>' + fmtN(v.einwohner_400m) + '</b> <small>(Zensus 2022, Näherung)</small></td></tr>';
+  if (b) {
+    var unb = /unbelegt|nicht best/i.test(v.naechste_station || '');
+    h += '<tr><td>Abstand zur nächsten Bestandsstation</td><td><b>' + fmtN(v.abstand_station_m) + ' m</b> → <span class="bnd ' + b.css + '">' + esc(b.name) + '</span><br><small>Abstandsband ' + esc(b.band) + ' · ' + esc(v.naechste_station || 'Station unbekannt') + (unb ? ' (Eintrag aus dem Team-Dossier, nicht bestätigt)' : '') + '</small></td></tr>';
+  }
+  h += '<tr><td>Nächster Netz-Vorschlag</td><td>' + (v.nachbar_id ? '<b>' + esc(v.nachbar_id) + '</b> ' + esc(v.nachbar_name) + (v.nachbar_rang != null ? ' (Rang ' + esc(v.nachbar_rang) + ')' : '') + '<br><small>' + (v.nachbar_abstand_m != null ? fmtN(v.nachbar_abstand_m) + ' m entfernt · ' : '') + 'Überlappung ' + (v.ueberlappung_pct != null ? fmtN(v.ueberlappung_pct, 1) + ' %' : 'offen') + '</small>' : '–') + '</td></tr>';
+  h += '<tr><td>Abdeckungsbeitrag</td><td>' + (v.abdeckung_pp != null ? '<b>' + fmtN(v.abdeckung_pp, 1) + ' Prozentpunkte</b><br><small>Wegfall-Test: Ohne diesen Standort sinkt die Abdeckung (60 % Fläche, 40 % Einwohner) um diesen Wert.</small>' : 'offen') + '</td></tr>';
+  h += '<tr><td>Kandidat-ID</td><td><b>' + esc(v.kandidat_id || '–') + '</b> <small>(' + esc(v.id) + ' im Netzvorschlag)</small></td></tr></table>';
+  h += '<div id="ki-urteil" hidden></div>';
+  /* Kriterien */
+  h += kriterienHtml(v);
+  /* Offene Pruefpunkte */
+  h += '<h4>Offene Prüfpunkte</h4><ul class="pl">';
+  h += '<li><b>Eigentum:</b> ' + esc(v.eigentum_status || 'offen') + (v.eigentum_beleg ? ' – ' + esc(v.eigentum_beleg) : '') + '</li>';
+  h += '<li><b>Baurecht / FNP:</b> B-Plan-Übersicht: ' + esc(v.bplan || '–') + '<br>Flächennutzungsplan: ' + esc(v.fnp || '–') + ' <small>(nicht parzellenscharf)</small>' + (v.fnp_hinweis ? '<div class="hw">⚠ ' + esc(v.fnp_hinweis) + '</div>' : '') + '</li>';
+  h += '<li><b>24/7-Zugang:</b> ' + (v.zugang_24_7 === 'ja' ? 'ja, aber nur als OSM-Hinweis (opening_hours=24/7), nicht amtlich bestätigt' : v.zugang_24_7 === 'offen' || !v.zugang_24_7 ? 'offen (keine Angabe vorhanden)' : esc(v.zugang_24_7)) + '</li>';
+  h += '<li><b>Verfügbarkeit:</b> ' + esc(v.verfuegbarkeit || 'offen') + '</li>';
+  if (v.schritte && v.schritte.length) h += '<li><b>Nächster Prüfschritt:</b><ul>' + v.schritte.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></li>';
+  if (v.ersatzflaechen && v.ersatzflaechen.length) h += '<li><b>Ersatzflächen ≤ 250 m</b> <small>(Fläche, Abstand)</small><ul>' + v.ersatzflaechen.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></li>';
+  h += '</ul>';
+  /* Quelle */
+  h += '<h4>Quelle</h4><div>' + (amt ? chip('amtlich') + ' <b>amtlich</b>: Fläche und Lage aus ALKIS, Stadt Hamm' : chip('hinweis') + ' <b>Hinweis (nicht amtlich)</b>') + '</div>';
+  if (v.quelle_teile && v.quelle_teile.length) h += '<ul class="pl qs">' + v.quelle_teile.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+  /* Alle Rohfelder der Team-Datei (frueherer Popup-Inhalt) */
+  var vs = null;
+  VORS.forEach(function (x) { if (x.vid === v.id) vs = x; });
+  if (vs && vs.felder.length) {
+    h += '<details><summary>Alle Angaben der Team-Datei (vorschlaege.geojson)</summary><table>';
+    vs.felder.forEach(function (r) { if (r[1] !== null && r[1] !== '' && r[1] !== undefined) h += '<tr><td>' + esc(r[0]) + '</td><td>' + linkify(r[1]) + '</td></tr>'; });
+    h += '</table></details>';
+  }
+  h += '<div class="kfuss">Luftlinie, keine Gehwege. Eigentum, Verfügbarkeit und Baurecht sind nicht geklärt; das ist der nächste Schritt für die Stadt.</div></div>';
+  return h;
+}
+function layerAn(id) {
+  var cb = P.querySelector('[data-l="' + id + '"]');
+  if (cb && !cb.checked) { cb.checked = true; schalte(id, true); }
+}
+function oeffneKarte(vid) {
+  var v = VBID[vid];
+  if (!v) return;
+  map.closePopup(); tmp.clearLayers();
+  layerAn('vorschlag');
+  aktuell = vid;
+  markiere(vid);
+  karteEl.setAttribute('data-vid', vid);
+  karteEl.innerHTML = karteHtml(v);
+  karteEl.hidden = false;
+  if (mobil()) panelEl.classList.add('zu');
+  document.getElementById('kx').addEventListener('click', schliesseKarte);
+  var ll = L.latLng(v.lat, v.lon);
+  fokus(ll, zoomFuerKreis(v.lat, R_EINZUG));
+}
+function schliesseKarte() {
+  karteEl.hidden = true; karteEl.innerHTML = ''; karteEl.removeAttribute('data-vid');
+  aktuell = null; markiere(null);
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !karteEl.hidden) schliesseKarte(); });
+
+/* ---------- Legende (zeigt nur, was gerade eingeschaltet ist) ---------- */
+function legendeAktualisieren() {
+  function an(id) { return LAY[id] && map.hasLayer(LAY[id].grp); }
+  function ex(id, k) { return an(id) && LAY[id].extra[k] && map.hasLayer(LAY[id].extra[k]); }
+  var e = [];
+  if (an('vorschlag')) e.push('<span class="lg" title="Vorgeschlagener Hub-Standort, nummeriert nach Rang"><i class="lg-rank">1</i>Hub-Vorschlag</span>');
+  if (an('stationen')) e.push('<span class="lg" title="Bestehende Paketstation (heute)"><i class="lg-st"></i>Paketstation heute (' + STAT.length + ')</span>');
+  if (an('innenstadt')) {
+    e.push('<span class="lg" title="ISEK-Programmgebiet Innenstadt (rekonstruiert, nicht amtlich)"><i class="lg-ln"></i>Innenstadt (ISEK)</span>');
+    if (ex('innenstadt', 'ring')) e.push('<span class="lg" title="Innenstadtring / Ringanlagen (rekonstruiert)"><i class="lg-ln d"></i>Innenstadtring</span>');
+    if (ex('innenstadt', 'wall')) e.push('<span class="lg" title="Historischer Wallring / Altstadtkern (rekonstruiert)"><i class="lg-ln p"></i>Wallring</span>');
+    if (ex('innenstadt', 'bezirk')) e.push('<span class="lg" title="Stadtbezirk Hamm-Mitte (amtlich)"><i class="lg-ln t"></i>Stadtbezirk Mitte</span>');
+  }
+  if (an('gef')) {
+    e.push('<span class="lg" title="Fläche hat alle Filterschritte 1 bis 7 bestanden"><i class="lg-sq" style="background:rgba(143,211,166,.7)"></i>Geeignete Fläche</span>');
+    e.push('<span class="lg" title="Geeignete Fläche, die zusätzlich den Nachfrage-Schritt bestanden hat"><i class="lg-sq" style="background:#1b8a3c"></i>Netzkandidat (' + fmtN(D.n_netzkandidaten || 0) + ')</span>');
+  }
+  if (an('fnk')) e.push('<span class="lg" title="RVR-Flächennutzungskartierung 2025, Klasse nicht genutzt"><i class="lg-sq" style="background:rgba(195,211,90,.8)"></i>Brache (RVR-FNK)</span>');
+  if (an('frei')) e.push('<span class="lg" title="Fläche mit Angebotsbeleg"><i class="lg-pt" style="background:#1a9850"></i>Fläche mit Angebot</span>');
+  if (an('ausg')) e.push('<span class="lg" title="Von einem Filterschritt ausgeschlossen; Klick zeigt den Grund"><i class="lg-pt" style="background:' + FARBE.ausg + '"></i>Ausgeschlossen (' + fmtN(D.n_ausgeschlossen || 0) + ')</span>');
+  if (an('suchraum')) e.push('<span class="lg" title="Suchraum 2 km um den Marktplatz (Annahme)"><i class="lg-ln t"></i>Suchraum 2 km</span>');
+  if (an('fgz')) e.push('<span class="lg" title="Fußgängerzone (ALKIS)"><i class="lg-sq" style="background:rgba(162,59,114,.6)"></i>Fußgängerzone</span>');
+  var h = '<div class="lg-row">' + e.join('') + '</div>';
+  h += '<div class="lg-note"><i class="lg-ring"></i>Blauer Kreis = 400 m Einzugsgebiet (ca. 5 Min. zu Fuß)</div>';
+  if (ex('stationen', 'k400')) h += '<div class="lg-note"><i class="lg-ring o"></i>Oranger Kreis = 400 m um eine bestehende Station</div>';
+  document.getElementById('legende').innerHTML = h;
+}
+
 /* ---------- Panel ---------- */
 var P = document.getElementById('pbody'), html = '';
-html += '<p class="intro"><b>Wohin gehört der Hub?</b> Karte der Hammer Innenstadt mit Flächen, Bestandsstationen, Kandidaten und Netzvorschlag. <b>Klick auf die Karte</b> prüft live den Abstand zur nächsten bestehenden Paketstation.</p>';
-html += '<div class="regeln"><b>Hub-Format (Team):</b> anbieteroffene Paketstation / Smart-Micro-Hub, S ≈ 6 m², M ≈ 12 m², L ≈ 25 m² inkl. Bedienraum, Halteplatz ≤ 25 m, möglichst 24/7. Älteres Micro-Depot (Lkw → Lastenrad): ≥ 600 m².<br><b>Netzregeln:</b> Einzugsradius 400 m, &lt; 200 m zu Bestandsstation = K.O., optimal 650–850 m Abstand.</div>';
-html += '<div class="leg"><span><i class="dot" style="background:#1a9850"></i>verfügbar belegt</span><span><i class="dot" style="background:#7f8c8d"></i>offen (nicht belegt)</span><span><i class="dot" style="background:#f28e2b"></i>Hinweis, nicht amtlich</span><span><i class="dot" style="background:#d73027"></i>K.O. (&lt; 200 m)</span></div>';
+/* Oben im Panel ("Flaechen anzeigen"): diese Ebenen; alle uebrigen stehen unter "Weitere Ebenen (Details)" */
+var TOP = ['gef', 'fnk', 'frei', 'ausg'], TOPG = ['suchraum', 'fgz'], OBEN = TOP.concat(TOPG);
+var SUBS = {
+  innenstadt: [['ring', 'Innenstadtring (gestrichelt)', true], ['wall', 'Historischer Wallring (gepunktet)', true], ['bezirk', 'Stadtbezirk Mitte (amtlich, deutlich größer)', false]],
+  stationen: [['k400', '400-m-Einzugskreis (orange)', false], ['k200', '200-m-K.O.-Zone (rot)', false]],
+  vorschlag: [['k400', '400-m-Einzugskreis der Vorschläge (blau)', true]]
+};
+var ZUSATZ = {
+  gef: '<small>davon <b>' + fmtN(D.n_netzkandidaten || 0) + ' Netzkandidaten</b> (kräftig grün)</small>',
+  fnk: '<small>im 2-km-Suchraum, Eignung offen</small>',
+  frei: '<small>mit Angebotsbeleg (Anbieter, Inserat)</small>',
+  ausg: '<small>Kriterium und Grund im Popup</small>'
+};
+var CHIPLBL = {fnk: 'amtlich (RVR)'};
+function layerZeile(m) {
+  var leer = m.anzahl === 0;
+  var sw = m.id === 'gef' ? '<span class="sw" style="background:linear-gradient(90deg,#8fd3a6 50%,#1b8a3c 50%)"></span>' : '<span class="sw" style="background:' + m.farbe + '"></span>';
+  var h = '<div class="lr"><label><input type="checkbox" data-l="' + m.id + '"' + (m.an ? ' checked' : '') + '>' + sw + '<span class="nm">' + esc(m.name) + (ZUSATZ[m.id] || '') + '</span></label><span class="cnt' + (leer ? ' leer' : '') + '">' + fmtN(m.anzahl) + '</span>' + chip(m.chip, CHIPLBL[m.id]) + '<button class="inf" data-i="' + m.id + '" title="Quelle, Lizenz, Datenstand">i</button></div>';
+  if (SUBS[m.id]) {
+    h += '<div class="sub">';
+    SUBS[m.id].forEach(function (s) { h += '<label><input type="checkbox" data-x="' + m.id + '.' + s[0] + '"' + (s[2] ? ' checked' : '') + '>' + esc(s[1]) + '</label>'; });
+    h += '</div>';
+  }
+  h += '<div class="det" id="det-' + m.id + '">' + esc(m.text) + (leer && m.leer ? '<br><span class="leer">' + esc(m.leer) + '</span>' : '') + '<div class="q"><b>Quelle:</b> ' +
+    m.quellen_detail.map(function (q) { return esc(q.id) + ' ' + esc(q.titel) + ' [' + (q.amtlich === 'ja' ? 'amtlich' : q.amtlich === 'nein' ? 'nicht amtlich' : 'gemischt') + ']'; }).join('; ') +
+    '<br><b>Lizenz:</b> ' + m.quellen_detail.map(function (q) { return esc(q.lizenz); }).join(' | ') +
+    '<br><b>Datenstand:</b> ' + m.quellen_detail.map(function (q) { return esc(q.stand); }).join(' | ') + '</div></div>';
+  return h;
+}
 if (!D.vorschlaege_da) html += '<div class="banner"><b>Netzvorschlag noch nicht eingebunden.</b> Die Datei recherche/hub_vorschlaege/vorschlaege.geojson lag beim Bauen nicht vor. Danach: <code>python -X utf8 recherche/hub_karte/build.py</code></div>';
-if (D.stationen_quelle === 'osm') html += '<div class="banner" style="background:#eef3f8;border-left-color:#1f5fa8">Bestehende Paketstationen derzeit nur aus <b>OpenStreetMap</b> (Hinweis, nicht amtlich); Betreiber-Standortfinder noch nicht abgeglichen.</div>';
-html += '<div class="btns"><button data-z="innen">Innenstadt</button><button data-z="such">Suchraum 2 km</button><button data-z="alle">Ganz Hamm</button><button id="bquell">Quellen &amp; Lizenzen</button></div>';
+if (D.stationen_quelle === 'osm') html += '<div class="banner" style="background:#eef1f4;border-left-color:#777">Bestehende Paketstationen derzeit nur aus <b>OpenStreetMap</b> (Hinweis, nicht amtlich); Betreiber-Standortfinder noch nicht abgeglichen.</div>';
+
+/* 1. Flaechen anzeigen */
+html += '<h3>Flächen anzeigen</h3>';
+TOP.forEach(function (id) { if (META[id]) html += layerZeile(META[id]); });
+html += '<div class="grp2">Gebiet (Hilfsebenen)</div>';
+TOPG.forEach(function (id) { if (META[id]) html += layerZeile(META[id]); });
+
+/* 2. Rangliste */
+if (VB.length) {
+  html += '<h3>Rangliste der ' + VB.length + ' Standorte</h3><p class="intro">Der Netzvorschlag des Teams: ' + VB.length + ' Standorte für anbieteroffene Paketstationen in der Hammer Innenstadt.</p>';
+  html += '<table class="rl"><thead><tr><th>Rang</th><th>Standort</th><th class="r">Fläche</th><th class="r" title="Einwohner im 400-m-Umkreis">Einw. 400 m</th><th class="r" title="Abdeckungsbeitrag in Prozentpunkten (Wegfall-Test)">Beitrag</th></tr></thead><tbody>';
+  VB.forEach(function (v) {
+    html += '<tr tabindex="0" role="button" data-v="' + esc(v.id) + '" title="Klick: auf Standort zoomen und Bewertung öffnen"><td><span class="rk">' + esc(v.rang) + '</span></td><td>' + esc(v.name) + '</td><td class="r">' + fmtN(v.flaeche_m2) + ' m²</td><td class="r">' + fmtN(v.einwohner_400m) + '</td><td class="r">' + (v.abdeckung_pp != null ? '+' + fmtN(v.abdeckung_pp, 1) + ' pp' : '–') + '</td></tr>';
+  });
+  html += '</tbody></table><p class="hint">Klick auf eine Zeile oder eine Nummer auf der Karte öffnet die Bewertung. Beitrag = Abdeckungsbeitrag in Prozentpunkten (Wegfall-Test). Klick auf die leere Karte prüft live den Abstand zur nächsten Paketstation.</p>';
+}
+
+/* 3. Abdeckung heute / mit Netz */
+var AB = D.abdeckung;
+if (AB && VB.length) {
+  html += '<h3>Abdeckung heute / mit Netz</h3><div class="seg"><button data-cmp="heute" title="400-m-Kreise der bestehenden Paketstationen (orange)">Heute (Bestand)</button><button data-cmp="netz" title="400-m-Kreise der ' + VB.length + ' Vorschläge (blau)">Mit Netz (' + VB.length + ' Standorte)</button></div>';
+  html += '<table class="cmpt"><tr><th></th><th class="c-heute">heute</th><th class="c-netz">mit Netz</th></tr>' +
+    '<tr><td>Innenstadt-Fläche</td><td class="c-heute">' + fmtN(AB.bestand_flaeche) + ' %</td><td class="c-netz">' + fmtN(AB.neu_flaeche) + ' %</td></tr>' +
+    '<tr><td>Einwohner</td><td class="c-heute">' + fmtN(AB.bestand_einwohner) + ' %</td><td class="c-netz">' + fmtN(AB.neu_einwohner) + ' %</td></tr></table>' +
+    '<p class="hint">Anteil der Innenstadt (ISEK-Gebiet, rekonstruiert), der in 400 m Luftlinie von einer Station liegt; Einwohner nach Zensus 2022. Bestand laut OSM-Hinweis. Quelle: ' + esc(AB.quelle) + '.</p>';
+}
+
+/* 4. Trichter */
+var TR = D.trichter || [];
+if (TR.length) {
+  html += '<h3>So kommen die ' + (VB.length || TR[TR.length - 1].uebrig) + ' Standorte zustande</h3><table class="tr">';
+  TR.forEach(function (t) {
+    var go = t.nr === 7 ? 'gef' : t.nr === 8 ? 'nk' : t.nr === 9 ? 'vor' : '';
+    var w = Math.max(2, Math.round(t.uebrig / TR[0].uebrig * 100));
+    html += '<tr' + (go ? ' class="go go-' + go + '" tabindex="0" role="button" data-go="' + go + '" title="Klick: auf der Karte zeigen"' : '') + '><td class="n">' + fmtN(t.uebrig) + '</td><td class="b"><span style="width:' + w + '%"></span></td><td>' + (t.nr ? t.nr + ' ' : '') + esc(t.name) + '</td><td class="d">' + (t.minus ? '−' + fmtN(t.minus) : '') + '</td></tr>';
+  });
+  html += '</table>';
+  if (D.n_ausgeschlossen) html += '<button class="ausgbtn" data-go="ausg">' + fmtN(D.n_ausgeschlossen) + ' ausgeschlossen: mit Grund auf der Karte zeigen</button>';
+  html += '<p class="hint">Zahl = Flächen, die nach dem Schritt übrig sind. Klick auf 234, 53 oder 5 zeigt sie auf der Karte.</p>';
+}
+
+html += '<div class="btns"><button data-z="innen">Innenstadt</button><button data-z="vor">Alle Standorte</button><button data-z="such">Suchraum 2 km</button><button data-z="alle">Ganz Hamm</button></div>';
+html += '<details class="regeln"><summary>Regeln: Hub-Format und Abstände</summary><div><b>Hub-Format (Team):</b> anbieteroffene Paketstation / Smart-Micro-Hub, S ≈ 6 m², M ≈ 12 m², L ≈ 25 m² inkl. Bedienraum, Halteplatz ≤ 25 m, möglichst 24/7. Älteres Micro-Depot (Lkw → Lastenrad): ≥ 600 m².<br><b>Netzregeln:</b> Einzugsradius 400 m. Bewertung des Abstands zur nächsten Station:<table>';
+BANDS.forEach(function (b, i) { html += '<tr><td>' + esc(bandText(i)) + '</td><td>' + (i === 0 ? '<b>K.O.</b>' : esc(b.n)) + '</td></tr>'; });
+html += '</table></div></details>';
+
+/* Weitere Ebenen: alles Uebrige, eingeklappt */
+html += '<details class="weitere" id="weitere"><summary>Weitere Ebenen (Details)</summary><div class="wb">';
+html += '<p class="hint">Gruppen sind nur Anzeige-Kategorien, keine Bedingungen. Flächen-Ebenen und Gebiet-Schalter stehen oben unter „Flächen anzeigen“.</p>';
 html += '<h3>Hintergrundkarte</h3><div class="base">';
 Object.keys(BASE).forEach(function (k) { html += '<label><input type="radio" name="bg" value="' + k + '"' + (k === baseAkt ? ' checked' : '') + '>' + esc(BASE[k].n) + '</label>'; });
 html += '</div>';
 var gr = '';
 D.ebenen.forEach(function (m) {
+  if (OBEN.indexOf(m.id) >= 0) return;
   if (m.gruppe !== gr) { gr = m.gruppe; html += '<h3>' + esc(gr) + '</h3>'; }
-  var leer = m.anzahl === 0;
-  html += '<div class="lr"><label><input type="checkbox" data-l="' + m.id + '"' + (m.an ? ' checked' : '') + '><span class="sw" style="background:' + m.farbe + '"></span><span class="nm">' + esc(m.name) + '</span></label><span class="cnt' + (leer ? ' leer' : '') + '">' + m.anzahl + '</span>' + chip(m.chip) + '<button class="inf" data-i="' + m.id + '" title="Quelle, Lizenz, Datenstand">i</button></div>';
-  if (m.id === 'stationen') html += '<div class="sub"><label><input type="checkbox" data-x="stationen.k400" checked>400-m-Einzugskreis</label><label><input type="checkbox" data-x="stationen.k200" checked>200-m-K.O.-Zone</label></div>';
-  if (m.id === 'vorschlag') html += '<div class="sub"><label><input type="checkbox" data-x="vorschlag.k400" checked>400-m-Einzugskreis der Vorschläge</label></div>';
-  html += '<div class="det" id="det-' + m.id + '">' + esc(m.text) + (leer && m.leer ? '<br><span class="leer">' + esc(m.leer) + '</span>' : '') + '<div class="q"><b>Quelle:</b> ' +
-    m.quellen_detail.map(function (q) { return esc(q.id) + ' ' + esc(q.titel) + ' [' + (q.amtlich === 'ja' ? 'amtlich' : q.amtlich === 'nein' ? 'nicht amtlich' : 'gemischt') + ']'; }).join('; ') +
-    '<br><b>Lizenz:</b> ' + m.quellen_detail.map(function (q) { return esc(q.lizenz); }).join(' | ') +
-    '<br><b>Datenstand:</b> ' + m.quellen_detail.map(function (q) { return esc(q.stand); }).join(' | ') + '</div></div>';
+  html += layerZeile(m);
 });
-html += '<div class="fuss">Datenstand der Abrufe: 05.12.2026 · gebaut ' + esc(D.gebaut) + '. Nichts erfunden: Unbelegtes steht als „offen“. FNK-Flächen ohne Verfügbarkeitsbeleg werden nicht gezeigt. Luftlinien-Abstände sind keine Gehwege.</div>';
+html += '<div class="btns"><button id="bquell">Quellen &amp; Lizenzen</button></div>';
+html += '<div class="fuss">Datenstand der Abrufe: 05.12.2026 · gebaut ' + esc(D.gebaut) + '. Nichts erfunden: Unbelegtes steht als „offen“. FNK-Flächen ohne Verfügbarkeitsbeleg werden nicht als verfügbar gezeigt. Luftlinien-Abstände sind keine Gehwege.</div>';
+html += '</div></details>';
 P.innerHTML = html;
 
+function vergleichModus() {
+  var a = map.hasLayer(LAY.stationen.grp) && map.hasLayer(LAY.stationen.extra.k400);
+  var b = map.hasLayer(LAY.vorschlag.grp) && map.hasLayer(LAY.vorschlag.extra.k400);
+  return a && !b ? 'heute' : b && !a ? 'netz' : '';
+}
+function syncVergleich() {
+  var m = vergleichModus();
+  Array.prototype.forEach.call(P.querySelectorAll('[data-cmp]'), function (x) { x.classList.toggle('on', x.getAttribute('data-cmp') === m); });
+  Array.prototype.forEach.call(P.querySelectorAll('.cmpt .c-heute'), function (x) { x.classList.toggle('on', m === 'heute'); });
+  Array.prototype.forEach.call(P.querySelectorAll('.cmpt .c-netz'), function (x) { x.classList.toggle('on', m === 'netz'); });
+}
+function setzeExtra(id, k, an) {
+  var cb = P.querySelector('[data-x="' + id + '.' + k + '"]'), main = P.querySelector('[data-l="' + id + '"]');
+  if (cb) cb.checked = an;
+  if (an && main.checked) LAY[id].extra[k].addTo(map); else map.removeLayer(LAY[id].extra[k]);
+}
+function vergleich(modus) {
+  if (modus === 'heute') { layerAn('stationen'); setzeExtra('stationen', 'k400', true); setzeExtra('vorschlag', 'k400', false); }
+  else { layerAn('vorschlag'); setzeExtra('vorschlag', 'k400', true); setzeExtra('stationen', 'k400', false); }
+  legendeAktualisieren(); syncVergleich();
+}
 function schalte(id, an) {
   var l = LAY[id];
   if (an) { l.grp.addTo(map); } else { map.removeLayer(l.grp); }
@@ -384,6 +796,7 @@ function schalte(id, an) {
     var on = an && (!cb || cb.checked);
     if (on) l.extra[k].addTo(map); else map.removeLayer(l.extra[k]);
   });
+  legendeAktualisieren(); syncVergleich();
 }
 Array.prototype.forEach.call(P.querySelectorAll('[data-l]'), function (cb) {
   cb.addEventListener('change', function () { schalte(cb.getAttribute('data-l'), cb.checked); });
@@ -393,22 +806,64 @@ Array.prototype.forEach.call(P.querySelectorAll('[data-x]'), function (cb) {
   cb.addEventListener('change', function () {
     var pr = cb.getAttribute('data-x').split('.'), l = LAY[pr[0]], main = P.querySelector('[data-l="' + pr[0] + '"]');
     if (cb.checked && main.checked) l.extra[pr[1]].addTo(map); else map.removeLayer(l.extra[pr[1]]);
+    legendeAktualisieren(); syncVergleich();
   });
 });
 Array.prototype.forEach.call(P.querySelectorAll('[data-i]'), function (b) {
   b.addEventListener('click', function () { document.getElementById('det-' + b.getAttribute('data-i')).classList.toggle('an'); });
 });
 Array.prototype.forEach.call(P.querySelectorAll('input[name=bg]'), function (r) { r.addEventListener('change', function () { setzeBasis(r.value); }); });
+Array.prototype.forEach.call(P.querySelectorAll('.rl tr[data-v]'), function (tr) {
+  tr.addEventListener('click', function () { oeffneKarte(tr.getAttribute('data-v')); });
+  tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); oeffneKarte(tr.getAttribute('data-v')); } });
+});
+Array.prototype.forEach.call(P.querySelectorAll('[data-cmp]'), function (b) {
+  b.addEventListener('click', function () { vergleich(b.getAttribute('data-cmp')); });
+});
+/* Trichter: einschalten und hinzoomen */
+function geheZu(go) {
+  var feats, b;
+  if (mobil()) panelEl.classList.add('zu'); /* Handy: Panel einklappen, damit die Karte sichtbar wird */
+  if (go === 'gef' || go === 'nk') {
+    layerAn('gef');
+    feats = (LD.gef.features || []).filter(function (f) { return go === 'gef' || f.properties.nk; });
+    b = L.geoJSON({type: 'FeatureCollection', features: feats}).getBounds();
+    if (b.isValid()) fitFrei(b.pad(0.05), 17);
+  } else if (go === 'vor') {
+    layerAn('vorschlag');
+    b = L.latLngBounds(VORS.map(function (s) { return [s.lat, s.lon]; }));
+    if (b.isValid()) fitFrei(b.pad(0.35), 17);
+  } else if (go === 'ausg') {
+    layerAn('ausg');
+    b = L.geoJSON(LD.ausg).getBounds();
+    if (b.isValid()) fitFrei(b.pad(0.05), 17);
+  }
+}
+Array.prototype.forEach.call(P.querySelectorAll('[data-go]'), function (el) {
+  el.addEventListener('click', function () { geheZu(el.getAttribute('data-go')); });
+  el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); geheZu(el.getAttribute('data-go')); } });
+});
+function innenBounds() {
+  var b = ISEK ? L.geoJSON({type: 'Feature', geometry: ISEK}).getBounds() : L.latLngBounds([[D.markt[1], D.markt[0]]]);
+  VORS.forEach(function (s) { b.extend([s.lat, s.lon]); });
+  return b;
+}
 Array.prototype.forEach.call(P.querySelectorAll('[data-z]'), function (b) {
   b.addEventListener('click', function () {
     var z = b.getAttribute('data-z');
-    if (z === 'innen') ansicht(16);
-    else if (z === 'such') map.fitBounds(L.circle([D.markt[1], D.markt[0]], {radius: D.r_such}).getBounds(), {paddingTopLeft: [PANELB, 10], paddingBottomRight: [10, 10]});
-    else { map.setView([51.67, 7.82], 12, {animate: false}); if (PANELB) map.panBy([-PANELB / 2, 0], {animate: false}); }
+    if (z === 'innen') fitFrei(innenBounds(), 17);
+    else if (z === 'vor') { var pts = VORS.map(function (s) { return [s.lat, s.lon]; }); if (pts.length) fitFrei(L.latLngBounds(pts).pad(0.35), 17); }
+    else if (z === 'such') fitFrei(L.circle([D.markt[1], D.markt[0]], {radius: D.r_such}).getBounds(), 17);
+    else fokus(L.latLng(51.67, 7.82), 12);
   });
 });
-window.__hubkarte = {map: map, LAY: LAY, STAT: STAT, VORS: VORS};
-document.getElementById('bzu').addEventListener('click', function () { document.getElementById('panel').classList.toggle('zu'); });
+map.on('popupopen', function (e) {
+  var el = e.popup.getElement && e.popup.getElement(), a = el && el.querySelector('[data-karte]');
+  if (a) a.addEventListener('click', function (ev) { ev.preventDefault(); oeffneKarte(a.getAttribute('data-karte')); });
+});
+legendeAktualisieren(); syncVergleich();
+window.__hubkarte = {map: map, LAY: LAY, STAT: STAT, VORS: VORS, VB: VB, bewertung: bewertung, oeffneKarte: oeffneKarte, schliesseKarte: schliesseKarte, geheZu: geheZu, vergleich: vergleich};
+document.getElementById('bzu').addEventListener('click', function () { panelEl.classList.toggle('zu'); });
 
 /* Quellen-Modal */
 function zeigeQuellen() {
@@ -422,6 +877,9 @@ function zeigeQuellen() {
 document.getElementById('bquell').addEventListener('click', zeigeQuellen);
 document.getElementById('mzu').addEventListener('click', function () { document.getElementById('modal').style.display = 'none'; });
 document.getElementById('modal').addEventListener('click', function (e) { if (e.target.id === 'modal') e.target.style.display = 'none'; });
+
+/* Startansicht: Innenstadt mit allen Standorten */
+fitFrei(innenBounds(), 16, false);
 })();
 </script>
 </body>

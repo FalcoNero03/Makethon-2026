@@ -108,7 +108,7 @@ rohdaten/          heruntergeladene Rohdaten (Stadt Hamm, OSM, Leaflet, Capabili
 - `build.py` meldet Koordinaten außerhalb des Raums Hamm (Breite 51,6 bis 51,75, Länge 7,7 bis 8,0). Beim letzten Lauf lagen alle innerhalb.
 - Leaflet wird nur eingebettet, wenn die Datei in `rohdaten/lib/` die offizielle SRI-Prüfsumme hat; sonst setzt `build.py` ein CDN-Tag mit derselben Prüfsumme.
 - Alle `ebenen/*.geojson` sind gültiges GeoJSON; der Skriptteil der HTML-Datei und die eingebetteten Daten wurden mit `node --check` beziehungsweise `json.loads` geprüft.
-- Die Abstandsregeln folgen `recherche/team_dossiers/Abstand-und-Ueberschneidung.md` (Einzugsradius 400 m, unter 200 m K.O., 650 bis 850 m optimal). Die Karte rechnet die Überlappungsformel nach, bewertet aber nicht neu.
+- Die Abstandsregeln folgen `recherche/team_dossiers/Abstand-und-Ueberschneidung.md` (Einzugsradius 400 m, unter 200 m K.O., 600 bis 693 m optimal). Die Karte rechnet die Überlappungsformel nach, bewertet aber nicht neu.
 
 ## Annahmen und Grenzen
 

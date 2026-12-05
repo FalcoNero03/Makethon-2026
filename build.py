@@ -261,6 +261,13 @@ QUELLEN = [
      "material/Literatur/LKW_Routenplan_06_2013-1.pdf", "keine Lizenz angegeben; nur PDF, keine Geometrie", "06/2013", "Lkw-Vorrangrouten (nicht als Geometrie verfügbar)", "ja"),
     ("Q22", "Referenzpunkt Marktplatz Hamm (51.681581, 7.819367)", "Projektteam (A3a)",
      "recherche/A3_lkw-routen/A3a_depots/zusammenfassung.md", "Projektannahme", "2026-12-04", "Suchraum (Mittelpunkt)", "nein"),
+    ("Q23", "Flächennutzungskartierung RVR 2025, Klasse „nicht genutzt“ (1.017 Flächen in Hamm)", "Regionalverband Ruhr (RVR)",
+     "https://geodaten.metropoleruhr.de/fnk/fnk", "Lizenz im Datensatz nicht angegeben (nicht geprüft)", "Kartierungsstand 2025; Datei vom 2026-12-04 (recherche/freie_bauflaechen_hamm)",
+     "Ungenutzte Flächen / Brachen; Teil der Filter-Ausgangsmenge", "ja"),
+    ("Q24", "Filterergebnis des Teams: geeignete und ausgeschlossene Flächen (kandidaten_gefiltert.geojson, kandidaten_filterstatus.csv)", "Projektteam (hub_vorschlaege)",
+     "recherche/hub_vorschlaege/kandidaten_gefiltert.geojson; recherche/hub_vorschlaege/kandidaten_filterstatus.csv",
+     "Projektdaten; Geometrie je Fläche aus ALKIS Stadt Hamm (dl-de/by-2.0), RVR-FNK 2025 oder OSM (ODbL), siehe Popup", "2026-12-05 (Filterprotokoll)",
+     "Geeignete Flächen nach Filter; Ausgeschlossene Flächen; Filter-Trichter", "gemischt"),
 ]
 Q = {q[0]: q for q in QUELLEN}
 
@@ -821,11 +828,345 @@ def ebene_vorschlaege():
         p = it["p"]
         felder = [x for x in it["felder"] if x[0] not in (label("rang"),)]
         feats.append(feat(it["geom"], {
-            "titel": f"Rang {p.get('rang', '?')}: {it['titel']}", "cls": "vorschlag", "qt": it["qt"], "rang": p.get("rang"),
+            "titel": f"Rang {p.get('rang', '?')}: {it['titel']}", "cls": "vorschlag", "qt": it["qt"], "rang": p.get("rang"), "vid": p.get("id"),
             "status": f"Netzvorschlag Rang {p.get('rang', '?')}", "felder": felder,
             "quelle": it["quelle"] or "recherche/hub_vorschlaege/vorschlaege.geojson", "lizenz": "Projektdaten", "stand": "siehe hub_vorschlaege", "qid": "Q20"}))
     feats.sort(key=lambda f: (f["properties"].get("rang") is None, f["properties"].get("rang") or 0))
     return feats, True, warn
+
+
+# ------------------------------------------------------------------ Bewertungskarte (Kriterien laut KRITERIEN-JURY.md)
+# Wortlaut und Zahlen "uebrig" stammen aus KRITERIEN-JURY.md (Tabelle "Die Kriterien, die wir angewendet haben").
+# Ausgangsbestand (Nr. 0) = 849 Flaechen; Nr. 1 bis 9 sind die angewendeten Kriterien.
+KRITERIEN_START = 849
+KRITERIEN = [
+    (1, "Lage zum Versorgungsgebiet", "Höchstens 2 km Luftlinie bis zur Innenstadtgrenze", "Höchstens 2 km zur Innenstadtgrenze", 692),
+    (2, "Geeigneter Flächentyp", "Parkplatz, Parkhaus (Erdgeschoss oder außen), Platz, Brache. Nicht: Parken am Straßenrand, Tiefgarage, Dachdeck, private Parkplätze",
+     "Geeigneter Flächentyp", 487),
+    (3, "Mindestgröße", "Mindestens 12 m² für die Station, in der Praxis mindestens 50 m² mit Halteplatz für den Zusteller", "Mindestgröße (12 m², praktisch 50 m²)", 462),
+    (4, "Keine Wohn- oder Grünflächen", "Nicht in Wohnbaufläche, Wald, Park, Friedhof, Gewässer, Landwirtschaft. Bei Brachen und OSM-Flächen zusätzlich nicht im Grün des Flächennutzungsplans",
+     "Keine Wohn- oder Grünfläche", 292),
+    (5, "Nicht in der Fußgängerzone", "Keine Fläche ohne ganztägige Lieferzufahrt", "Nicht in der Fußgängerzone", 289),
+    (6, "Keine bekannten Konflikte", "TRIMET-Betriebsgelände (früher S-03) und Bau des Wertstoffhofs (früher S-05) ausgeschlossen", "Keine bekannten Konflikte", 288),
+    (7, "Abstand zu bestehenden Paketstationen", "Mindestens 200 m, sonst Ausschluss (Kannibalisierung)", "Mindestabstand 200 m zur Bestandsstation", 234),
+    (8, "Nachfrage", "Mindestens 500 Einwohner im Umkreis von 400 m", "Mindestens 500 Einwohner im 400-m-Umkreis", 53),
+    (9, "Abdeckung und Überschneidung",
+     "Netz mit der besten Abdeckung: 60 % Gewicht auf Fläche, 40 % auf Einwohner, Abzug für Überschneidung. Je zwei Hubs mindestens 200 m auseinander. Amtliche Parkplätze werden bevorzugt",
+     "Abdeckung und Überschneidung (Hubs mindestens 200 m auseinander)", 5),
+]
+# Ergebnis laut KRITERIEN-JURY.md ("5 Standorte decken 98 % der Innenstadtfläche und 97 % der Einwohner ab; heutige Stationen ca. 42 % der Fläche")
+ERGEBNIS = {"standorte": 5, "flaeche_pct": 98, "einwohner_pct": 97, "bestand_flaeche_pct": 42, "quelle": "KRITERIEN-JURY.md"}
+
+
+def lese_zusatz():
+    pfad = VOR_DIR / "vorschlaege_zusatz.csv"
+    if not pfad.exists():
+        return {}
+    with open(pfad, encoding="utf-8-sig", newline="") as fh:
+        return {r["id"]: r for r in csv.DictReader(fh, delimiter=";")}
+
+
+def dist_punkt_geom(lonlat, geom):
+    """Abstand (m) eines Punkts zu einer Flaeche (0 = innerhalb), UTM-Naeherung."""
+    if pip_geom(lonlat, geom):
+        return 0.0
+    px, py = ll2utm(lonlat[1], lonlat[0])
+    best = float("inf")
+    for poly in polys_of(geom):
+        for ring in poly:
+            pts = [ll2utm(q[1], q[0]) for q in ring]
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+                dx, dy = x2 - x1, y2 - y1
+                l2 = dx * dx + dy * dy
+                t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / l2))
+                best = min(best, math.hypot(px - (x1 + t * dx), py - (y1 + t * dy)))
+    return best
+
+
+def de(x):
+    """Zahl mit Dezimalkomma (deutsche Anzeige)."""
+    return str(x).replace(".", ",")
+
+
+def dn(x):
+    """Ganzzahl mit Tausenderpunkt (deutsche Anzeige)."""
+    return f"{int(x):,}".replace(",", ".")
+
+
+def _zahl(v):
+    try:
+        return float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def vorschlaege_bewertung(f_fgz):
+    """Daten fuer Rangliste und Bewertungskarte: je Vorschlag Kennzahlen, 9 Kriterien, offene Pruefpunkte, Quelle.
+    Quellen: vorschlaege.geojson (Eigenschaften) und vorschlaege_zusatz.csv (B-Plan, FNP, Hinweise, Abdeckungsbeitrag, Eigentumsbeleg, Ersatzflaechen)."""
+    pfad = VOR_DIR / "vorschlaege.geojson"
+    if not pfad.exists():
+        return [], []
+    zus = lese_zusatz()
+    warn = []
+    feats = [f for f in load(pfad)["features"] if f.get("geometry") and f["geometry"]["type"] == "Point" and (f.get("properties") or {}).get("id")]
+    pos = {f["properties"]["id"]: f["geometry"]["coordinates"][:2] for f in feats}
+    meta = {f["properties"]["id"]: f["properties"] for f in feats}
+    out = []
+    for f in feats:
+        p = f["properties"]
+        vid = p["id"]
+        z = zus.get(vid) or {}
+        if not z:
+            warn.append(f"{vid}: kein Eintrag in vorschlaege_zusatz.csv (B-Plan, FNP, Abdeckungsbeitrag bleiben leer)")
+        lonlat = pos[vid]
+        nid = p.get("naechster_nachbar_id") or ""
+        nb = meta.get(nid) or {}
+        # Abstand zum Nachbar-Hub: bevorzugt der Wert der Team-Datei (Begruendung), sonst eigene Luftlinie
+        m_nb = re.search(r"Netz-Nachbar\s+\S+\s+in\s+(\d+)\s*m", str(p.get("begruendung") or ""))
+        nb_abstand = int(m_nb.group(1)) if m_nb else (round(dist_m(lonlat, pos[nid])) if nid in pos else None)
+        pp = _zahl(z.get("abdeckungsbeitrag_pp"))
+        if pp is None:
+            m = re.search(r"um ([\d.,]+) Prozentpunkte", str(p.get("begruendung") or ""))
+            pp = _zahl(m.group(1)) if m else None
+        alkis = z.get("alkis_klasse") or ""
+        fnp = (z.get("fnp") or "").strip()
+        fnp_txt = fnp + "…" if len(fnp) >= 50 else fnp   # Quelldatei kuerzt den FNP-Text auf 50 Zeichen
+        bplan = (z.get("bplan") or "").strip()
+        hinweise = (z.get("hinweise") or "").strip()
+        beleg = (z.get("eigentum_beleg") or "").strip()
+        fgz_abs = None
+        if f_fgz:
+            fgz_abs = min(dist_punkt_geom(lonlat, g["geometry"]) for g in f_fgz)
+        d_st = p.get("abstand_naechste_station_m")
+        einw = p.get("einwohner_400m")
+        flaeche = p.get("flaeche_m2")
+
+        krit = []
+
+        def add(nr, status, wert, hinweis=""):
+            k = KRITERIEN[nr - 1]
+            krit.append({"nr": nr, "titel": k[1], "regel": k[2], "kurz": k[3], "uebrig": k[4], "status": status, "wert": wert, "hinweis": hinweis})
+        a_in = p.get("abstand_innenstadt_m")
+        add(1, "ok" if a_in is not None and a_in <= 2000 else "nein",
+            ("0 m (liegt in der Innenstadt)" if a_in == 0 else f"{a_in} m zur Innenstadtgrenze") if a_in is not None else "offen")
+        add(2, "ok" if re.search(r"Parkplatz|Platz|Parkhaus|Brache", str(p.get("art") or "")) else "nein", str(p.get("art") or "offen"))
+        add(3, "ok" if flaeche is not None and flaeche >= 50 else "nein", f"{dn(flaeche)} m²" if flaeche is not None else "offen")
+        gruen = "grün" in fnp.lower()
+        add(4, "hinweis" if gruen else "ok",
+            ("ALKIS-Nutzung " + alkis + " (Parkplatz/Platz, keine Wohn- oder Grünfläche)" if alkis else "offen") + ("; FNP: " + fnp_txt if fnp_txt else ""),
+            hinweise if gruen and hinweise else "")
+        fgz_wert = "ALKIS-Nutzung am Punkt " + alkis + " (Fußgängerzone wäre 42001:5130)" if alkis else "offen"
+        if fgz_abs is not None:
+            fgz_wert += "; nächste Fußgängerzone " + (f"{round(fgz_abs)} m entfernt" if fgz_abs > 0 else "0 m (innerhalb)")
+        add(5, "ok" if alkis != "42001:5130" and (fgz_abs is None or fgz_abs > 0) else "nein", fgz_wert)
+        add(6, "ok", "Filterschritt bestanden: nicht auf dem TRIMET-Gelände und nicht auf der Wertstoffhof-Fläche (B-Plan 01.163)")
+        add(7, "ok" if d_st is not None and d_st >= 200 else "nein",
+            f"{dn(d_st)} m" if d_st is not None else "offen")
+        add(8, "ok" if einw is not None and einw >= 500 else "nein", f"{dn(einw)} Einwohner" if einw is not None else "offen")
+        w9 = (f"+{de(format(pp, 'g'))} Prozentpunkte Abdeckung (Wegfall-Test)" if pp is not None else "Abdeckungsbeitrag offen")
+        if nb_abstand is not None:
+            w9 += f"; nächster Hub {nid} in {nb_abstand} m, Überlappung {de(p.get('ueberlappung_pct'))} %"
+        add(9, "ok" if pp is not None and (nb_abstand is None or nb_abstand >= 200) else "nein", w9)
+
+        schritte = []
+        for s in str(p.get("naechster_pruefschritt") or "").split(" | "):
+            s = s.strip()
+            if not s or s.startswith(("Planungsrecht", "FNP", "Ersatzflächen")):
+                continue                                  # steht in "Baurecht / FNP" bzw. "Ersatzflächen"
+            if beleg and s.endswith(beleg):
+                s = s[: -len(beleg)].rstrip("; ")        # Eigentumsbeleg steht schon im Punkt "Eigentum"
+            if s:
+                schritte.append(s)
+        ers = [e.strip() for e in (z.get("ersatzflaechen") or "").split("; ") if e.strip()]
+        teile = [t.strip() for t in str(p.get("quelle") or "").split(" | ") if t.strip()]
+        out.append({
+            "id": vid, "rang": p.get("rang"), "name": p.get("name"), "kandidat_id": z.get("kandidat_id") or "",
+            "lon": lonlat[0], "lat": lonlat[1], "art": p.get("art"),
+            "flaeche_m2": flaeche, "hub_format": p.get("hub_format"), "micro_depot": bool(p.get("micro_depot_geeignet")),
+            "einwohner_400m": einw, "abstand_innenstadt_m": a_in,
+            "abstand_station_m": d_st, "naechste_station": z.get("naechste_station") or "",
+            "nachbar_id": nid, "nachbar_name": nb.get("name") or "", "nachbar_rang": nb.get("rang"),
+            "nachbar_abstand_m": nb_abstand, "ueberlappung_pct": p.get("ueberlappung_pct"),
+            "abdeckung_pp": pp, "eigentum_status": p.get("eigentum_status"), "eigentum_beleg": beleg,
+            "zugang_24_7": p.get("zugang_24_7"), "verfuegbarkeit": p.get("verfuegbarkeit_status"),
+            "bplan": bplan, "fnp": fnp_txt, "fnp_hinweis": hinweise, "schritte": schritte, "ersatzflaechen": ers,
+            "quelle_amtlich": str(p.get("quelle_amtlich", "")).lower() in ("ja", "true", "1", "amtlich"),
+            "geometrie_quelle": p.get("geometrie_quelle") or "", "quelle_teile": teile, "kriterien": krit})
+    out.sort(key=lambda v: (v["rang"] is None, v["rang"] or 0))
+    return out, warn
+
+
+# ------------------------------------------------------------------ Flaechen nach Filter, Trichter, Abdeckung (Runde 2)
+# Filterschritt (Spalte "schritt" in kandidaten_filterstatus.csv) -> Kriterium Nr. laut KRITERIEN-JURY.md und Kurzbeschreibung
+SCHRITTE = {
+    "F1": (1, "Lage zur Innenstadt"), "F2": (2, "Flächentyp"),
+    "F3a": (3, "Mindestgröße 12 m² (Station)"), "F3b": (3, "Mindestgröße 50 m² (Praxis: Station plus Halteplatz)"),
+    "F4": (4, "Wohn-, Grün-, Wald-, Gewässer- oder Friedhofsfläche laut ALKIS"), "F4b": (4, "Grünfläche laut Flächennutzungsplan (nur Brachen und OSM-Flächen)"),
+    "F5": (5, "Fußgängerzone"), "F6": (6, "bekannter Konflikt"), "F7": (7, "Abstand zur Paketstation"),
+}
+TRICHTER_NAMEN = {
+    1: "Lage: höchstens 2 km zur Innenstadt", 2: "Geeigneter Flächentyp", 3: "Mindestgröße (12 m², praktisch 50 m²)",
+    4: "Keine Wohn- oder Grünfläche", 5: "Nicht in der Fußgängerzone", 6: "Keine bekannten Konflikte",
+    7: "Mindestens 200 m zur Paketstation", 8: "Nachfrage: mindestens 500 Einwohner", 9: "Beste Abdeckung, wenig Überlappung",
+}
+
+
+def lese_filterstatus():
+    pfad = VOR_DIR / "kandidaten_filterstatus.csv"
+    if not pfad.exists():
+        return []
+    with open(pfad, encoding="utf-8-sig", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=";"))
+
+
+def qt_aus_quelltyp(t):
+    """ALKIS und RVR-FNK = amtlich; OSM = Hinweis (nicht amtlich)."""
+    return "amtlich" if str(t or "").startswith(("ALKIS", "RVR")) else "hinweis"
+
+
+def art_kurz(a):
+    return str(a or "").split(" (")[0].strip() or "Fläche"
+
+
+def grund_de(t):
+    """Anzeige: Umlaute und Einheiten in den Ausschlussgruenden der Team-Datei (nur Schreibweise, kein Inhalt)."""
+    t = str(t or "")
+    for a, b in (("Flaeche", "Fläche"), ("oeffentlich", "öffentlich"), ("fuer", "für"), ("Strassenrand", "Straßenrand")):
+        t = t.replace(a, b)
+    return re.sub(r"\bm2\b", "m²", t)
+
+
+def ebene_gefiltert(rows, f_vor, v_bew):
+    """234 geeignete Flaechen (alle Filterschritte bestanden); 53 davon Netzkandidaten (Spalte netzkandidat der Filterstatus-Tabelle)."""
+    pfad = VOR_DIR / "kandidaten_gefiltert.geojson"
+    if not pfad.exists() or not rows:
+        return [], ["kandidaten_gefiltert.geojson oder kandidaten_filterstatus.csv fehlt: Ebene 'Geeignete Flächen' bleibt leer"]
+    by_id = {r["id"]: r for r in rows}
+    rang = {f["properties"].get("vid"): f["properties"].get("rang") for f in f_vor}
+    # Fuer die 5 Vorschlaege gelten die aktuellen Werte aus vorschlaege.geojson/-zusatz.csv (die Filterstatus-Tabelle ist aelter)
+    aktuell = {v["id"]: v for v in v_bew}
+    out, warn = [], []
+    for f in load(pfad)["features"]:
+        p = f["properties"]
+        r = by_id.get(p["id"])
+        if r is None:
+            warn.append(f"{p['id']}: nicht in kandidaten_filterstatus.csv")
+            r = {}
+        qt = qt_aus_quelltyp(p.get("quelle_typ"))
+        nk = r.get("netzkandidat") == "ja"
+        vid = p.get("im_netz") or ""
+        felder = [["ID", p["id"]]]
+        if p.get("name"):
+            felder.append(["Name", p["name"]])
+        felder.append(["Art", p.get("art")])
+        felder.append(["Fläche", fmt_m2(float(p["flaeche_m2"]))])
+        felder.append(["Netzkandidat", ("ja (Nachfrage-Schritt bestanden)" if nk else "nein (Nachfrage-Schritt nicht bestanden)") +
+                       (f"; Teil des Netzvorschlags: {vid} (Rang {rang.get(vid)})" if vid else "")])
+        d_st, st_name, ew = r.get("abstand_naechste_station_m"), r.get("naechste_station"), r.get("einwohner_400m")
+        if vid in aktuell:
+            d_st, st_name, ew = aktuell[vid]["abstand_station_m"], aktuell[vid]["naechste_station"], aktuell[vid]["einwohner_400m"]
+        if d_st not in (None, ""):
+            txt = f"{dn(float(d_st))} m ({st_name or 'Station unbekannt'})"
+            if st_name and "unbelegt" in st_name:
+                txt += ". Hinweis: nächste Station ist ein unbestätigter Dossier-Eintrag und zählt nach aktuellem Stand nicht als Abstand; der Wert stammt aus dem älteren Filterprotokoll."
+            felder.append(["Abstand zur nächsten Bestandsstation", txt])
+        if ew not in (None, ""):
+            felder.append(["Einwohner im 400-m-Umkreis (Schätzung)", dn(float(ew))])
+        felder.append(["Quelltyp der Fläche", p.get("quelle_typ")])
+        out.append(feat(f["geometry"], {
+            "titel": f"{p['id']} {p.get('name') or art_kurz(p.get('art'))}", "cls": "gef", "qt": qt, "nk": 1 if nk else 0, "vid": vid,
+            "status": ("Netzkandidat" if nk else "Geeignete Fläche") + " · alle Filterschritte 1 bis 7 bestanden", "felder": felder,
+            "quelle": p.get("geometrie_quelle"), "qid": "Q24"}))
+    return out, warn
+
+
+def ebene_fnk():
+    """RVR-FNK 2025 "nicht genutzt", nur Flaechen, die den 2-km-Suchraum beruehren (ganze Polygone, Koordinaten auf 5 Stellen)."""
+    pfad = ROOT / "recherche" / "freie_bauflaechen_hamm" / "hamm_fnk_nicht_genutzte_flaechen_2025.geojson"
+    if not pfad.exists():
+        return [], 0, ["hamm_fnk_nicht_genutzte_flaechen_2025.geojson fehlt: Ebene 'Brachen' bleibt leer"]
+    out, gesamt = [], 0
+    for f in load(pfad)["features"]:
+        gesamt += 1
+        g = f.get("geometry")
+        if not g or dist_punkt_geom((MARKT[1], MARKT[0]), g) > R_SUCH:
+            continue
+        p = f["properties"]
+        jahre = [int(j) for j in str(p.get("fortfuehrungsjahre") or "").split(",") if j.strip().isdigit()]
+        felder = [["ID (RVR-FNK)", p.get("id")], ["Fläche (berechnet)", fmt_m2(area_m2(g))],
+                  ["Nutzung 2025", f"nicht genutzt (FNK-Code {p.get('code_akt')})"]]
+        if jahre:
+            felder.append(["Fortführungsjahre im Datensatz", f"{min(jahre)} bis {max(jahre)}"])
+        felder.append(["Verfügbarkeit", "nicht belegt: der Datensatz sagt nichts zu Kauf, Pacht oder Eignung"])
+        out.append(feat(g, {"titel": f"Ungenutzte Fläche (RVR-FNK) {p.get('id')}", "cls": "fnk", "qt": "amtlich",
+                            "status": "amtlich (RVR, FNK 2025) · Eignung offen", "felder": felder, "qid": "Q23"}))
+    return out, gesamt, []
+
+
+def ebene_ausgeschlossen(rows):
+    """615 Flaechen, die ein Filterschritt (F1 bis F7) ausgeschlossen hat: Punkt, Kriterium, Grund."""
+    out = []
+    for r in rows:
+        if r.get("status") != "ausgeschlossen":
+            continue
+        try:
+            lon, lat = float(r["lon"]), float(r["lat"])
+        except (KeyError, ValueError):
+            continue
+        sch = r.get("schritt") or ""
+        nr = SCHRITTE.get(sch, (0, ""))[0]
+        pr = {"titel": f"{r['id']} ausgeschlossen: Kriterium {nr}", "cls": "ausg", "qt": qt_aus_quelltyp(r.get("quelle_typ")), "id": r["id"],
+              "art": art_kurz(r.get("art")), "qtyp": r.get("quelle_typ"), "grund": grund_de(r.get("ausschlussgrund")), "schritt": sch, "krit": nr}
+        if r.get("name"):
+            pr["nm"] = r["name"]
+        if r.get("flaeche_m2"):
+            pr["fl"] = int(float(r["flaeche_m2"]))
+        if r.get("abstand_innenstadt_m"):
+            pr["ai"] = int(float(r["abstand_innenstadt_m"]))
+        out.append(feat({"type": "Point", "coordinates": [lon, lat]}, pr))
+    return out
+
+
+def trichter(rows, n_netz, n_vor):
+    """Filter-Trichter: Zahlen aus kandidaten_filterstatus.csv, abgeglichen mit den Zahlen aus KRITERIEN-JURY.md."""
+    warn = []
+    if not rows:
+        return [{"nr": 0, "name": "Ausgangsbestand", "uebrig": KRITERIEN_START, "minus": 0}] + \
+               [{"nr": k[0], "name": TRICHTER_NAMEN[k[0]], "uebrig": k[4], "minus": None} for k in KRITERIEN], 0, warn
+    start = len(rows)
+    ausg = {n: 0 for n in range(1, 8)}
+    for r in rows:
+        if r.get("status") == "ausgeschlossen":
+            nr = SCHRITTE.get(r.get("schritt"), (0, ""))[0]
+            if nr:
+                ausg[nr] += 1
+    liste = [{"nr": 0, "name": "Ausgangsbestand", "uebrig": start, "minus": 0}]
+    rest = start
+    for k in KRITERIEN:
+        nr = k[0]
+        if nr <= 7:
+            rest -= ausg[nr]
+            liste.append({"nr": nr, "name": TRICHTER_NAMEN[nr], "uebrig": rest, "minus": ausg[nr]})
+        else:
+            neu = n_netz if nr == 8 else n_vor
+            liste.append({"nr": nr, "name": TRICHTER_NAMEN[nr], "uebrig": neu, "minus": rest - neu})
+            rest = neu
+        if liste[-1]["uebrig"] != k[4]:
+            warn.append(f"Trichter Kriterium {nr}: Tabelle ergibt {liste[-1]['uebrig']}, KRITERIEN-JURY.md nennt {k[4]}")
+    if start != KRITERIEN_START:
+        warn.append(f"Trichter Ausgangsbestand: {start} statt {KRITERIEN_START}")
+    return liste, sum(ausg.values()), warn
+
+
+def lese_kennzahlen():
+    """Abdeckung heute / mit Netz aus netz_kennzahlen.json (Innenstadt = ISEK-Gebiet, Zensus-Raster)."""
+    pfad = VOR_DIR / "netz_kennzahlen.json"
+    try:
+        d = load(pfad)
+        return {"bestand_flaeche": d["abdeckung_flaeche_bestand_pct"], "bestand_einwohner": d["abdeckung_einwohner_bestand_pct"],
+                "neu_flaeche": d["abdeckung_flaeche_neu_pct"], "neu_einwohner": d["abdeckung_einwohner_neu_pct"], "quelle": "recherche/hub_vorschlaege/netz_kennzahlen.json"}, []
+    except (OSError, KeyError, ValueError) as ex:
+        return None, [f"netz_kennzahlen.json nicht lesbar ({ex}): Zahlen für 'Abdeckung heute / mit Netz' fehlen"]
 
 
 # ------------------------------------------------------------------ Ebenen-Metadaten
@@ -853,41 +1194,53 @@ def ebenen_meta(cnt, stationen_quelle, st_mix=None):
     else:
         st_chip = "hinweis"
     return [
-        dict(id="innenstadt", gruppe="Gebiet", name="Innenstadt (Versorgungsgebiet)", chip="hinweis", farbe="#1f4e9c", datei="01_innenstadt.geojson",
-             text="ISEK-Programmgebiet, Innenstadtring und Wallring (aus OSM-Achsen rekonstruiert, nicht amtlich) sowie der amtliche Stadtbezirk Mitte (dünn gestrichelt).",
+        dict(id="innenstadt", gruppe="Gebiet (Orientierung)", name="Innenstadt (Versorgungsgebiet)", chip="hinweis", farbe="#444444", datei="01_innenstadt.geojson",
+             text="Standard: ISEK-Programmgebiet (durchgezogen), Innenstadtring (gestrichelt) und historischer Wallring (gepunktet), alle in Grau und aus OSM-Achsen rekonstruiert (nicht amtlich). Der amtliche Stadtbezirk Mitte (dünn gestrichelt, deutlich größer) lässt sich zuschalten.",
              quellen=["Q16", "Q09"], an=True),
-        dict(id="suchraum", gruppe="Gebiet", name="Suchraum 2 km (Annahme)", chip="annahme", farbe="#6a3d9a", datei="02_suchraum.geojson",
-             text="Kreis mit 2 km Radius um den Marktplatz. ANNAHME des Teams (PROJEKTPLAN Abschnitt 1), keine amtliche Abgrenzung.", quellen=["Q22"], an=True),
-        dict(id="fgz", gruppe="Gebiet", name="Fußgängerzonen", chip="amtlich", farbe="#0b8f8c", datei="03_fussgaengerzonen.geojson",
-             text="Amtliche Nutzungsart „Fußgängerzone“ (ALKIS 42001-FKT-5130) der Stadt Hamm im Suchraum. Lieferzeiten sind nicht Teil des Datensatzes.", quellen=["Q05"], an=True),
-        dict(id="frei", gruppe="Flächen", name="Verfügbare Freiflächen (mit Beleg)", chip="verfuegbar", farbe="#1a9850", datei="04_frei_verfuegbar.geojson",
-             text="Nur Flächen mit Angebotsbeleg. Grün = Anbieterangabe „verfügbar“ (Entwickler); Orange = Inserat/Makler, Verfügbarkeit unbestätigt (Hinweis). FNK-Flächen ohne Verfügbarkeitsbeleg werden bewusst nicht gezeigt. F07 (Inserat deaktiviert) und F08 (Planungsreserve, 5–8 Jahre) sind nicht belegt verfügbar und fehlen deshalb.",
-             quellen=["Q19", "Q07"], an=True, leer="Keine belegten Angebote."),
-        dict(id="baug", gruppe="Flächen", name="Städtische Baugebiete (Wohnbau, offen)", chip="offen", farbe="#7f8c8d", datei="05_baugebiete_stadt.geojson",
+        dict(id="suchraum", gruppe="Gebiet (Orientierung)", name="Suchraum 2 km (Annahme)", chip="annahme", farbe="#777777", datei="02_suchraum.geojson",
+             text="Kreis mit 2 km Radius um den Marktplatz. ANNAHME des Teams (PROJEKTPLAN Abschnitt 1), keine amtliche Abgrenzung.", quellen=["Q22"], an=False),
+        dict(id="fgz", gruppe="Gebiet (Orientierung)", name="Fußgängerzonen", chip="amtlich", farbe="#a23b72", datei="03_fussgaengerzonen.geojson",
+             text="Amtliche Nutzungsart „Fußgängerzone“ (ALKIS 42001-FKT-5130) der Stadt Hamm im Suchraum. Lieferzeiten sind nicht Teil des Datensatzes.", quellen=["Q05"], an=False),
+        dict(id="frei", gruppe="Flächen (geprüfte Kandidaten)", name="Flächen mit Angebot (verfügbar)", chip="verfuegbar", farbe="#1a9850", datei="04_frei_verfuegbar.geojson",
+             text="Nur Flächen mit Angebotsbeleg. Grün gefüllt = Anbieterangabe „verfügbar“ (Entwickler); grün gestrichelt/hohl = Inserat/Makler, Verfügbarkeit unbestätigt (Hinweis). FNK-Flächen ohne Verfügbarkeitsbeleg werden bewusst nicht gezeigt. F07 (Inserat deaktiviert) und F08 (Planungsreserve, 5–8 Jahre) sind nicht belegt verfügbar und fehlen deshalb.",
+             quellen=["Q19", "Q07"], an=False, leer="Keine belegten Angebote."),
+        dict(id="baug", gruppe="Flächen (geprüfte Kandidaten)", name="Städtische Baugebiete (Wohnbau, offen)", chip="offen", farbe="#8c8c8c", datei="05_baugebiete_stadt.geojson",
              text="Amtlicher Datensatz „Aktuelle Baugebiete“ der Stadt Hamm (6 Gebiete, Wohnbau). Freie Einzelgrundstücke sind NICHT belegt; Ebene dient nur der Orientierung. Standardmäßig aus.",
              quellen=["Q08"], an=False),
-        dict(id="pp", gruppe="Flächen", name="Parkplätze (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#5b7fa6", datei="06_parkplaetze_stadt.geojson",
+        dict(id="pp", gruppe="Flächen (geprüfte Kandidaten)", name="Parkplätze (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#8a8a8a", datei="06_parkplaetze_stadt.geojson",
              text="Amtlich als Parkplatz erfasste Nutzungsflächen (42009-FKT-5310) im Suchraum, mit OSM-Hinweisen (Zugang, Gebühr) angereichert. Ob die Fläche kaufbar, pachtbar oder 24/7 zugänglich ist, ist offen. Roter Rand = ganz im 200-m-K.O.-Bereich einer Bestandsstation, rot gestrichelt = teilweise.",
-             quellen=["Q05", "Q13", "Q12"], an=True),
-        dict(id="ph", gruppe="Flächen", name="Parkhäuser / Parkdecks (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#3b5b86", datei="07_parkhaeuser_stadt.geojson",
-             text="Amtlich erfasste Gebäude der Funktion Parkhaus, Parkdeck und Gebäude zum Parken (ALKIS 2460/2461/2462) im Suchraum. Öffnungszeiten und Einfahrtshöhen nur dort, wo hamm.de sie nennt.", quellen=["Q06", "Q11", "Q13"], an=True),
-        dict(id="tg", gruppe="Flächen", name="Tiefgaragen (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#8aa0bd", datei="08_tiefgaragen_stadt.geojson",
+             quellen=["Q05", "Q13", "Q12"], an=False),
+        dict(id="ph", gruppe="Flächen (geprüfte Kandidaten)", name="Parkhäuser / Parkdecks (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#5c5c5c", datei="07_parkhaeuser_stadt.geojson",
+             text="Amtlich erfasste Gebäude der Funktion Parkhaus, Parkdeck und Gebäude zum Parken (ALKIS 2460/2461/2462) im Suchraum. Öffnungszeiten und Einfahrtshöhen nur dort, wo hamm.de sie nennt.", quellen=["Q06", "Q11", "Q13"], an=False),
+        dict(id="tg", gruppe="Flächen (geprüfte Kandidaten)", name="Tiefgaragen (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#c4c4c4", datei="08_tiefgaragen_stadt.geojson",
              text="Amtlich erfasste Tiefgaragen (ALKIS 2465) im Suchraum, überwiegend Wohn- und Gewerbe-Tiefgaragen. Unterirdisch, daher für eine Außenaufstellung meist ungeeignet. Standardmäßig aus.", quellen=["Q06"], an=False),
-        dict(id="osmpark", gruppe="Flächen", name="Weitere Parkflächen (OSM, Hinweis)", chip="hinweis", farbe="#f28e2b", datei="09_parkflaechen_osm.geojson",
-             text="Parkflächen, die nur in OpenStreetMap stehen (nicht amtlich). Deckt auch große Plätze ab, die die Stadtdaten unter „Straßenverkehr“ führen (z. B. Santa-Monica-Platz). Straßenrand-Parken (parking=street_side) ist ausgeblendet.", quellen=["Q13"], an=True),
-        dict(id="orte", gruppe="Flächen", name="Weitere mögliche Orte (Eignung offen)", chip="offen", farbe="#17a2b8", datei="10_weitere_orte.geojson",
-             text="Hauptbahnhof/ÖPNV-Haltestellen und kommunale Standorte aus Stadtdaten (Eignung ungeprüft, Hinweis aus dem Team-Dossier) sowie OSM-Brachen (Hinweis). Leerstände: kein Datensatz verfügbar.", quellen=["Q10", "Q07", "Q15"], an=True),
-        dict(id="stationen", gruppe="Netz", name="Bestehende Paketstationen", chip=st_chip, farbe="#d4a017", datei="11_paketstationen_bestand.geojson",
-             text=st_q + ". Dazu 400-m-Einzugskreis und 200-m-K.O.-Zone.", quellen=st_quellen, an=True),
-        dict(id="kand", gruppe="Netz", name="Kandidaten S-01 bis S-19", chip="projekt", farbe="#14365d", datei="12_kandidaten.geojson",
-             text="15 Kandidaten der Wissensbasis (S-06 bis S-09 gibt es nicht). Status = Beleglage der Ausgangsangabe, nicht Freigabe. Steckbrief-Pfad im Popup.", quellen=["Q17"], an=True),
+        dict(id="osmpark", gruppe="Flächen (geprüfte Kandidaten)", name="Weitere Parkflächen (OSM, Hinweis)", chip="hinweis", farbe="#bdbdbd", datei="09_parkflaechen_osm.geojson",
+             text="Parkflächen, die nur in OpenStreetMap stehen (nicht amtlich). Deckt auch große Plätze ab, die die Stadtdaten unter „Straßenverkehr“ führen (z. B. Santa-Monica-Platz). Straßenrand-Parken (parking=street_side) ist ausgeblendet.", quellen=["Q13"], an=False),
+        dict(id="orte", gruppe="Flächen (geprüfte Kandidaten)", name="Weitere mögliche Orte (Eignung offen)", chip="offen", farbe="#00897b", datei="10_weitere_orte.geojson",
+             text="Hauptbahnhof/ÖPNV-Haltestellen und kommunale Standorte aus Stadtdaten (Eignung ungeprüft, Hinweis aus dem Team-Dossier) sowie OSM-Brachen (Hinweis). Leerstände: kein Datensatz verfügbar.", quellen=["Q10", "Q07", "Q15"], an=False),
+        dict(id="stationen", gruppe="Netz", name="Bestehende Paketstationen", chip=st_chip, farbe="#e08a00", datei="11_paketstationen_bestand.geojson",
+             text=st_q + ". Standard: nur orange Punkte; 400-m-Einzugskreis und 200-m-K.O.-Zone lassen sich zuschalten. Hohler Punkt = Eintrag aus dem Team-Dossier, nicht bestätigt.", quellen=st_quellen, an=True),
+        dict(id="kand", gruppe="Netz", name="Kandidaten S-01 bis S-19", chip="projekt", farbe="#5b3f8c", datei="12_kandidaten.geojson",
+             text="15 Kandidaten der Wissensbasis (S-06 bis S-09 gibt es nicht). Status = Beleglage der Ausgangsangabe, nicht Freigabe. Steckbrief-Pfad im Popup.", quellen=["Q17"], an=False),
         dict(id="depots", gruppe="Netz", name="Depots / vorgelagerte Hubs", chip="projekt", farbe="#8c564b", datei="13_depots.geojson",
              text="Stadthafen, Maxi-Terminal, MultiHub Westfalen, KEP-Depots und Autobahnanschlüsse im Raum Hamm. Weiter entfernte Depots (Bochum, Dorsten, Greven, Bielefeld, Unna, Herne u. a.) liegen außerhalb des Kartenraums und sind nicht dargestellt.", quellen=["Q18"], an=False),
         dict(id="lkw", gruppe="Netz", name="Lkw-Vorrangrouten (nicht verfügbar)", chip="offen", farbe="#a65628", datei="14_lkw_routen.geojson",
              text="OFFEN: Die Stadt Hamm veröffentlicht den Lkw-Routenplan nur als PDF (06/2013) und über einen Online-Viewer, dessen Kartendienst automatisierte Abrufe sperrt. Keine Geometrie aus städtischen Daten verfügbar. Siehe offen.md.", quellen=["Q21"], an=False, leer="Keine Geometrie verfügbar."),
-        dict(id="vorschlag", gruppe="Netz", name="Netzvorschlag (Rang, 400-m-Einzug)", chip="projekt", farbe="#0072b2", datei="15_netzvorschlag.geojson",
-             text="Vorschläge des Teams aus recherche/hub_vorschlaege/vorschlaege.geojson mit Rangnummer und 400-m-Einzugskreis.", quellen=["Q20"], an=True,
+        dict(id="vorschlag", gruppe="Netz", name="Netzvorschlag (Rang 1–5, 400-m-Einzug)", chip="projekt", farbe="#0072b2", datei="15_netzvorschlag.geojson",
+             text="Die 5 Hub-Standorte des Teams aus recherche/hub_vorschlaege/vorschlaege.geojson mit Rangnummer und 400-m-Einzugskreis (blau). Klick auf eine Nummer öffnet die Bewertungskarte.", quellen=["Q20"], an=True,
              leer="Datei recherche/hub_vorschlaege/vorschlaege.geojson lag beim Bauen nicht vor. Neubau: python -X utf8 recherche/hub_karte/build.py"),
+        dict(id="gef", gruppe="Flächen (geprüfte Kandidaten)", name="Geeignete Flächen nach Filter", chip="gemischt", farbe="#8fd3a6", datei="16_geeignete_flaechen.geojson",
+             text="Die Flächen, die alle Filterschritte 1 bis 7 bestanden haben (Kriterien: Lage, Flächentyp, Mindestgröße, keine Wohn- oder Grünfläche, keine Fußgängerzone, keine bekannten Konflikte, mindestens 200 m zur Bestandsstation). "
+                  "Hellgrün = geeignet; kräftig grün = Netzkandidat (Nachfrage-Schritt bestanden: mindestens 500 Einwohner im 400-m-Umkreis; laut Filterprotokoll zusätzlich Fläche ab 200 m² und höchstens 400 m zur Innenstadtgrenze). "
+                  "Die Geometrie je Fläche kommt aus ALKIS Stadt Hamm (amtlich), aus der RVR-FNK 2025 (amtlich, Regionalverband) oder aus OSM (Hinweis, nicht amtlich); das steht im Popup. Eigentum und Verfügbarkeit sind nicht geklärt.",
+             quellen=["Q24", "Q05", "Q06", "Q23", "Q13"], an=True, leer="Dateien kandidaten_gefiltert.geojson und kandidaten_filterstatus.csv lagen beim Bauen nicht vor."),
+        dict(id="fnk", gruppe="Flächen (geprüfte Kandidaten)", name="Ungenutzte Flächen / Brachen (RVR-FNK 2025)", chip="amtlich", farbe="#c3d35a", datei="17_brachen_rvr_fnk.geojson",
+             text="Alle Flächen, die der Regionalverband Ruhr in der Flächennutzungskartierung 2025 für Hamm als „nicht genutzt“ erfasst hat, soweit sie den 2-km-Suchraum berühren (ganze Polygone, Koordinaten auf 5 Stellen gerundet). "
+                  "Das ist die Ausgangsmenge für Brachen, nicht eine Liste verfügbarer Flächen: Kauf- oder Pachtverfügbarkeit und Eignung gehen aus dem Datensatz nicht hervor. Standardmäßig aus.",
+             quellen=["Q23"], an=False, leer="Datei hamm_fnk_nicht_genutzte_flaechen_2025.geojson lag beim Bauen nicht vor."),
+        dict(id="ausg", gruppe="Flächen (geprüfte Kandidaten)", name="Ausgeschlossene Flächen mit Grund", chip="projekt", farbe="#a1706b", datei="18_ausgeschlossene_flaechen.geojson",
+             text="Die Flächen, die ein Filterschritt (Kriterium 1 bis 7) ausgeschlossen hat, als Punkt mit Kriterium und Begründung im Popup („Warum nicht hier?“). Punkt = Aufstellpunkt der Fläche aus kandidaten_filterstatus.csv. Standardmäßig aus.",
+             quellen=["Q24"], an=False, leer="Datei kandidaten_filterstatus.csv lag beim Bauen nicht vor."),
     ]
 
 
@@ -950,10 +1303,19 @@ def main():
     f_kand = ebene_kandidaten()
     f_dep, dep_aus = ebene_depots()
     f_vor, vor_da, vor_warn = ebene_vorschlaege()
+    v_bew, bew_warn = vorschlaege_bewertung(f_fgz)
+    fs_rows = lese_filterstatus()
+    f_gef, gef_warn = ebene_gefiltert(fs_rows, f_vor, v_bew)
+    f_fnk, fnk_gesamt, fnk_warn = ebene_fnk()
+    f_ausg = ebene_ausgeschlossen(fs_rows)
+    n_netz = sum(1 for f in f_gef if f["properties"].get("nk"))
+    tr_liste, n_ausg, tr_warn = trichter(fs_rows, n_netz, len(f_vor))
+    kennz, kz_warn = lese_kennzahlen()
 
     layers = {
         "innenstadt": f_inn, "suchraum": f_such, "fgz": f_fgz, "frei": f_frei, "baug": f_baug, "pp": f_pp, "ph": f_ph, "tg": f_tg,
-        "osmpark": f_osm, "orte": f_orte, "stationen": f_st, "kand": f_kand, "depots": f_dep, "lkw": [], "vorschlag": f_vor}
+        "osmpark": f_osm, "orte": f_orte, "stationen": f_st, "kand": f_kand, "depots": f_dep, "lkw": [], "vorschlag": f_vor,
+        "gef": f_gef, "fnk": f_fnk, "ausg": f_ausg}
     st_mix = {}
     for f in f_st:
         st_mix[f["properties"]["qt"]] = st_mix.get(f["properties"]["qt"], 0) + 1
@@ -974,6 +1336,10 @@ def main():
         "gebaut": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "markt": [MARKT[1], MARKT[0]], "r_such": R_SUCH,
         "stationen_quelle": st_quelle, "vorschlaege_da": vor_da,
+        "vorschlaege_bewertung": v_bew, "kriterien_start": KRITERIEN_START, "ergebnis": ERGEBNIS,
+        "kriterien": [{"nr": k[0], "titel": k[1], "regel": k[2], "kurz": k[3], "uebrig": k[4]} for k in KRITERIEN],
+        "schritte": {k: {"krit": v[0], "text": v[1]} for k, v in SCHRITTE.items()},
+        "trichter": tr_liste, "n_ausgeschlossen": n_ausg, "n_netzkandidaten": n_netz, "fnk_gesamt": fnk_gesamt, "abdeckung": kennz,
         "ebenen": metas, "daten": fcs, "quellen": q_tab,
     }
     tpl = (HERE / "vorlage.html").read_text(encoding="utf-8")
@@ -990,10 +1356,11 @@ def main():
     for m in metas:
         print(f"  {m['id']:<10} {m['anzahl']:>4}  {m['name']}")
     print("OSM-Parken:", pstat)
-    print("Stationen-Quelle:", st_quelle, "| Vorschläge eingebunden:", vor_da)
+    print("Stationen-Quelle:", st_quelle, "| Vorschläge eingebunden:", vor_da, "| Bewertungskarten:", len(v_bew))
     if dep_aus:
         print("Depots außerhalb Kartenraum (nicht dargestellt):", len(dep_aus))
-    for w in st_warn + vor_warn:
+    print(f"Filterflächen: {len(f_gef)} geeignet, davon {n_netz} Netzkandidaten | Brachen im Suchraum: {len(f_fnk)} von {fnk_gesamt} | ausgeschlossen: {len(f_ausg)}")
+    for w in st_warn + vor_warn + bew_warn + gef_warn + fnk_warn + tr_warn + kz_warn:
         print("WARNUNG:", w)
     if schlecht:
         print("WARNUNG: Koordinaten außerhalb Raum Hamm:", schlecht[:5], "…", len(schlecht))
