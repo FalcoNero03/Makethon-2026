@@ -1,8 +1,18 @@
-# Hub-Karte Hamm (Challenge 1 „Find the Hub“)
+# hub spotter – Hub-Karte Hamm (Challenge 1 „Find the Hub“)
 
-Eine Datei, ein Doppelklick: **`hub-karte.html`** öffnet die Karte ohne Server. Daten (GeoJSON) und Leaflet 1.9.4 sind eingebettet. Nur die Hintergrundkarten brauchen Internet (amtliche Kacheln, OSM umschaltbar).
+Eine Datei, ein Doppelklick: **`hub-karte.html`** öffnet die Karte ohne Server. Daten (GeoJSON) und Leaflet 1.9.4 sind eingebettet, das **`hub spotter`**-Logo (Petrol `#084C57`, Limettengrün `#B6F92B`, Rastervorlage unter `material/hub-spotter-logo.png`) ist als Inline-SVG integriert. Nur die Hintergrundkarten brauchen Internet (amtliche Kacheln, OSM umschaltbar).
 
-Die Karte startet auf der Innenstadt. **Klick auf die Karte** zeigt den Abstand zur nächsten bestehenden Paketstation, ob die 200-m-K.O.-Regel greift, die Überlappung der 400-m-Einzugskreise mit Bewertung und die nächste Fläche oder den nächsten Vorschlag.
+Die Karte startet auf der Innenstadt mit dem **Flächen-Trichter** (`849 → 234 → 53 → 5` Standorte), dem **Heute/Netz-Vergleich** (heute 41,9 % Fläche vs. mit Netz 98,3 % Fläche und 97,4 % Einwohner im 400-m-Einzug) und der Bewertungskarte pro Standort. **Klick auf die Karte** zeigt den Abstand zur nächsten bestehenden Paketstation, ob die 200-m-K.O.-Regel greift, die Überlappung der 400-m-Einzugskreise mit Bewertung und die nächste Fläche oder den nächsten Vorschlag.
+
+## Optionales lokales Backend (Live-Hub-Suche, Pin-Prüfung & Decision 1)
+
+Per Doppelklick (`file://`) bleibt die Karte vollständig offline-fähig mit dem statischen 5er-Referenznetz; alle KI-Bereiche bleiben ausgeblendet und es finden keine API-Abrufe statt. Für die **dynamische Live-Netzsuche aus allen 234 geeigneten Flächen** (4 Ziel-Chips *Ausgewogen / Viele Menschen / Ganze Fläche / Micro-Depots* + Alltagssprache-Eingabe), **Pin-Setzen per Kartenklick** inkl. *„Optimales Netz um diesen Pin suchen“* und **Gemini Decision 1 Standortbewertung** kann lokal der Server gestartet werden:
+
+```powershell
+python -X utf8 backend/server.py
+```
+
+Anschließend öffnen unter: `http://localhost:8000/hub-karte.html` (im Live-Modus wird das vorab berechnete 5er-Referenznetz automatisch ausgeblendet und durch das Live-Netz ersetzt; Details siehe `KARTEN-AUSBAU.md`).
 
 ## Neu bauen
 

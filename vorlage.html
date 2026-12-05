@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hub-Karte Hamm – Find the Hub (Makeathon „Mach mal! Hamm“, Challenge 1)</title>
+<title>hub spotter – Hub-Karte Hamm (Find the Hub, Challenge 1)</title>
 <!--__LEAFLET_CSS__-->
 <style>
 /* Farblogik: Blau gehört NUR den Hub-Vorschlägen, Orange NUR den bestehenden Paketstationen, Grau den Innenstadt-Umrissen, Grün den Flächen
@@ -13,10 +13,13 @@
 html,body{height:100%;margin:0;font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2733}
 #map{position:absolute;inset:0;background:#e8ecef}
 #panel{position:absolute;z-index:1000;top:10px;left:10px;width:372px;max-height:calc(100% - 20px);display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.35);overflow:hidden}
-#panel .ph{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#30343b;color:#fff;flex:none}
-#panel .ph b{font-size:15px}
-#panel .ph small{opacity:.85;flex:1}
-#panel .ph button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:4px;padding:2px 9px;cursor:pointer;font-size:16px}
+#panel .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#084C57;color:#fff;flex:none}
+#panel .brand{display:flex;align-items:center;gap:9px;min-width:0}
+#panel .logo-svg{flex:none;display:block}
+#panel .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+#panel .ph b{font-size:16px;font-weight:700;letter-spacing:-.01em;color:#fff}
+#panel .ph small{font-size:11px;opacity:.88;color:#d9eef2}
+#panel .ph button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:4px;padding:2px 9px;cursor:pointer;font-size:16px;flex:none}
 #legende{flex:none;padding:7px 12px 6px;background:#fafbfc;border-bottom:1px solid #e2e7ec;font-size:11.5px}
 .lg-row{display:flex;flex-wrap:wrap;gap:3px 10px}
 .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
@@ -122,6 +125,9 @@ details.weitere .wb{padding:2px 10px 10px}
 .pill{transform:translate(-50%,-50%);background:#5b3f8c;color:#fff;border:2px solid #fff;border-radius:11px;font:600 11px/17px system-ui,sans-serif;padding:0 6px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.55);white-space:nowrap}
 .rank{transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#0072b2;color:#fff;border:3px solid #fff;font:700 15px/24px system-ui,sans-serif;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.6);cursor:pointer}
 .rank.sel{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 0 0 5px rgba(0,114,178,.35),0 1px 5px rgba(0,0,0,.6)}
+.rank.pin{box-shadow:0 0 0 3px #B6F92B,0 1px 5px rgba(0,0,0,.6)}
+.rank.pin.sel{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 0 0 4px #B6F92B,0 0 0 8px rgba(8,76,87,.35)}
+.click-pin{transform:translate(-50%,-100%);filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 .ftag{background:#fff;border:1px solid #888;border-radius:3px;padding:0 4px;font:600 11px system-ui;color:#1d2733;box-shadow:none}
 /* Bewertungskarte */
 #karte{position:absolute;z-index:1100;top:10px;right:10px;width:384px;max-height:calc(100% - 150px);display:flex;flex-direction:column;background:#fff;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.4);overflow:hidden}
@@ -158,6 +164,58 @@ details.weitere .wb{padding:2px 10px 10px}
 #karte details td{vertical-align:top;padding:2px 4px 2px 0;border-top:1px solid #edf0f3}
 #karte details td:first-child{color:#5a6b7d;width:36%}
 .kfuss{margin-top:8px;color:#6b7a8c;font-size:11px}
+/* KI-Funktionen (nur bei lokalem Backend aktiv) */
+.ki-box{margin:8px 0 6px;padding:8px 10px;border:1px solid #cfd9e2;border-radius:6px;background:#f7fafb}
+.ki-box[hidden],#ki-urteil[hidden],#ki-ranking[hidden],.ki-pu[hidden]{display:none!important}
+.ki-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.ki-head h4,.ki-head h3{margin:0!important;border:0!important;padding:0!important}
+.ki-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ki-btn{border:1px solid #084C57;background:#084C57;color:#fff;border-radius:4px;padding:4px 9px;cursor:pointer;font-size:12px;font-weight:600}
+.ki-btn:hover:not(:disabled){background:#0b616f}
+.ki-btn:disabled{opacity:.55;cursor:not-allowed}
+.ki-btn.sec{background:#fff;color:#084C57}
+.ki-btn.sec:hover:not(:disabled){background:#eaf2f4}
+.ki-chk{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#34475b;cursor:pointer}
+.ki-res{margin-top:6px;font-size:12px}
+.ki-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0}
+.ki-score{font-weight:700;font-size:13px;color:#1d2733}
+.ki-meta{font-size:11px;color:#5a6b7d;margin-bottom:4px}
+.ki-warn{margin:5px 0;padding:5px 8px;border-radius:4px;background:#fff4d6;border-left:3px solid #c58a00;color:#6b4900;font-size:11.5px}
+.ki-warn.widerspruch{background:#fdeceb;border-left-color:#d73027;color:#8e1e19;font-weight:600}
+.ki-err{margin:6px 0;padding:6px 8px;border-radius:4px;background:#fdeceb;border-left:3px solid #d73027;color:#8e1e19;font-size:11.5px}
+.ki-in{width:100%;padding:5px 7px;border:1px solid #b9c4d0;border-radius:4px;font:inherit;font-size:12px;background:#fff}
+.ki-steps{display:flex;gap:4px;margin:6px 0;font-size:10.5px}
+.ki-step{flex:1;padding:3px 5px;border-radius:4px;background:#edf2f5;color:#5a6b7d;text-align:center;border:1px solid #d9e0e7}
+.ki-step.act{background:#e6f4f6;color:#084C57;border-color:#084C57;font-weight:600}
+.ki-step.done{background:#eaf6ee;color:#1a7f4b;border-color:#a5d6b7}
+.ki-step.err{background:#fdeceb;color:#8e1e19;border-color:#e5a9a6}
+.ki-lokal{margin-top:8px;padding-top:7px;border-top:1px dashed #c8d3dc;font-size:11.5px}
+.ki-lokal-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ki-lokal input[type=number]{width:58px;padding:3px 5px;border:1px solid #b9c4d0;border-radius:4px;font:inherit;font-size:12px}
+.ki-tie{display:inline-block;margin-left:4px;padding:0 5px;border-radius:8px;background:#eef1f4;color:#34475b;font-size:10px;font-weight:600}
+.ki-delta{display:inline-block;margin-left:4px;font-size:10.5px;font-weight:600}
+.ki-delta.up{color:#1a7f4b}.ki-delta.dn{color:#a35f00}
+.ki-erl{margin-top:6px;padding:6px 8px;border-radius:4px;background:#fff;border:1px solid #d9e0e7;font-size:11.5px;line-height:1.45}
+.ki-cit{margin:4px 0 0;padding:0;list-style:none;font-size:11px;color:#34475b}
+.ki-cit li{padding:3px 0;border-top:1px solid #edf0f3}
+.ki-pu{margin-top:6px;padding-top:6px;border-top:1px dashed #cfd9e2;font-size:11.5px}
+.ki-live-pill{display:inline-block;padding:1px 7px;border-radius:10px;background:#e6f4f6;color:#084C57;border:1px solid #9fd0d8;font-size:10.5px;font-weight:700;vertical-align:middle}
+.ki-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
+.ki-chip{border:1px solid #b9c8d2;background:#fff;color:#1d2733;border-radius:5px;padding:5px 7px;cursor:pointer;font-size:11.5px;font-weight:600;text-align:left;line-height:1.25}
+.ki-chip:hover{border-color:#084C57;background:#eef6f8}
+.ki-chip.on{background:#084C57;color:#fff;border-color:#084C57}
+.ki-chip small{display:block;font-weight:400;font-size:10.5px;opacity:.85}
+.ki-ask{display:flex;gap:5px;margin-top:4px}
+.ki-ask .ki-in{flex:1;min-width:0}
+.ki-pin-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0 2px;padding:5px 8px;border-radius:5px;background:#f4fce3;border:1px solid #9ed418;font-size:11.5px;color:#273b00}
+.ki-adv{margin-top:7px;padding-top:6px;border-top:1px dashed #c8d3dc;font-size:11.5px}
+.ki-adv summary{cursor:pointer;color:#34475b;font-weight:600}
+.ki-adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin:6px 0}
+.ki-adv-grid label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#5a6b7d}
+.ki-adv-grid input,.ki-adv-grid select{padding:3px 5px;border:1px solid #b9c4d0;border-radius:4px;font:inherit;font-size:12px;background:#fff}
+.ki-mini{display:inline-block;margin-left:4px;padding:0 5px;border-radius:8px;font-size:10px;font-weight:600;color:#fff;background:#7f8c8d}
+.ki-mini.ok{background:#1a7f4b}.ki-mini.ko{background:#d73027}
+.ki-pin-badge{display:inline-block;margin-left:4px;padding:0 5px;border-radius:8px;background:#B6F92B;color:#084C57;font-size:10px;font-weight:700}
 #modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.45)}
 #modal .box{position:absolute;inset:4% 6%;background:#fff;border-radius:8px;overflow:auto;padding:14px 18px}
 #modal table{border-collapse:collapse;width:100%;font-size:12px}
@@ -174,7 +232,16 @@ details.weitere .wb{padding:2px 10px 10px}
 <body>
 <div id="map"></div>
 <div id="panel">
-  <div class="ph"><b>Hub-Karte Hamm</b><small>Find the Hub · Challenge 1</small><button id="bzu" title="Panel ein-/ausklappen" aria-label="Panel ein- oder ausklappen">–</button></div>
+  <div class="ph">
+    <div class="brand">
+      <svg class="logo-svg" viewBox="0 0 36 38" width="28" height="30" aria-hidden="true" focusable="false">
+        <path d="M 25 26.34 A 14 4.8 0 1 1 11 26.34" fill="none" stroke="#B6F92B" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 18 30.2 L 9.86 18.81 A 10 10 0 1 1 26.14 18.81 Z M 18 8.8 A 4.2 4.2 0 1 0 18 17.2 A 4.2 4.2 0 1 0 18 8.8 Z" fill="#B6F92B" fill-rule="evenodd"/>
+      </svg>
+      <div class="brand-txt"><b>hub spotter</b><small>Hamm · Challenge 1</small></div>
+    </div>
+    <button id="bzu" title="Panel ein-/ausklappen" aria-label="Panel ein- oder ausklappen">–</button>
+  </div>
   <div id="legende"></div>
   <div id="pbody"></div>
 </div>
@@ -272,8 +339,29 @@ var STAT = (LD.stationen.features || []).map(function (f) {
 var VORS = (LD.vorschlag.features || []).map(function (f) {
   return {lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], name: f.properties.titel, rang: f.properties.rang, vid: f.properties.vid, felder: f.properties.felder || []};
 });
-var VB = (D.vorschlaege_bewertung || []).slice(), VBID = {};
-VB.forEach(function (v) { VBID[v.id] = v; });
+var VB = (D.vorschlaege_bewertung || []).slice(), VBID = {}, VBKID = {};
+VB.forEach(function (v) { VBID[v.id] = v; if (v.kandidat_id) VBKID[String(v.kandidat_id).toUpperCase()] = v; });
+var isLocalHttp = (location.protocol === 'http:' || location.protocol === 'https:') && (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+var kiAktiv = false, kiStatus = null, kiUrteilCache = {};
+var aktuelleGewichte = {area: 60, pop: 40};
+function kandidatIdAusProps(p) {
+  if (!p) return '';
+  if (p.id && /^C-\d+/i.test(p.id)) return String(p.id).toUpperCase();
+  if (p.felder) {
+    for (var i = 0; i < p.felder.length; i++) {
+      if (p.felder[i][0] === 'ID' && /^C-\d+/i.test(String(p.felder[i][1]))) return String(p.felder[i][1]).toUpperCase();
+    }
+  }
+  if (p.titel) {
+    var m = String(p.titel).match(/^(C-\d+)\b/i);
+    if (m) return m[1].toUpperCase();
+  }
+  return '';
+}
+function fmtScore(s) {
+  if (s == null || isNaN(Number(s))) return '–';
+  return Number(s).toFixed(1).replace('.', ',') + ' von 4';
+}
 var ISEK = null;
 (LD.innenstadt.features || []).forEach(function (f) { if (f.properties.cls === 'isek') ISEK = f.geometry; });
 
@@ -370,6 +458,8 @@ function popupHtml(p, latlng, opts) {
   var lic = p.lizenz || qd.map(function (q) { return q.lizenz; }).join(' | ') || '–';
   var stand = p.stand || qd.map(function (q) { return q.stand; }).join(' | ') || '–';
   h += '<div class="q">Quelle: ' + linkify(qtxt) + '<br>Lizenz: ' + esc(lic) + ' · Datenstand: ' + esc(stand) + '</div>';
+  var puKid = p.cls === 'gef' ? kandidatIdAusProps(p) : '';
+  if (puKid) h += '<div class="ki-pu" data-ki-kid="' + esc(puKid) + '" hidden></div>';
   return h + '</div>';
 }
 /* Popup der ausgeschlossenen Flaechen: Kriterium und Grund */
@@ -382,7 +472,9 @@ function popupAusg(p) {
     ['Regel (Kriterium ' + p.krit + ')', k ? k.regel : null], ['Filterschritt', st ? p.schritt + ': ' + st.text : p.schritt], ['Quelltyp der Fläche', p.qtyp]];
   h += '<table>';
   rows.forEach(function (r) { if (r[1] !== null && r[1] !== undefined && r[1] !== '') h += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
-  h += '</table><div class="q">Quelle: Filterergebnis des Teams (recherche/hub_vorschlaege/kandidaten_filterstatus.csv, Q24). Eigentum und Verfügbarkeit sind nicht geklärt.</div></div>';
+  h += '</table>';
+  if (p.id && /^C-\d+/i.test(p.id)) h += '<div class="ki-pu" data-ki-kid="' + esc(String(p.id).toUpperCase()) + '" hidden></div>';
+  h += '<div class="q">Quelle: Filterergebnis des Teams (recherche/hub_vorschlaege/kandidaten_filterstatus.csv, Q24). Eigentum und Verfügbarkeit sind nicht geklärt.</div></div>';
   return h;
 }
 function analyseHtml(lat, lon, p) {
@@ -440,7 +532,14 @@ function polyStyle(f, lid) {
 }
 var BETR = {dhl: 1, amazon: 1, myflex: 1, sonst: 1};
 var DEPOT = {hub: '#6d4030', hafen: '#8c564b', kep_depot: '#b07a5f', autobahn: '#a89a92'};
-function rankIcon(rang, sel) { return L.divIcon({className: '', html: '<div class="rank' + (sel ? ' sel' : '') + '">' + esc(rang == null ? '?' : rang) + '</div>', iconSize: [0, 0]}); }
+function rankIcon(rang, sel, isPin) { return L.divIcon({className: '', html: '<div class="rank' + (isPin ? ' pin' : '') + (sel ? ' sel' : '') + '">' + esc(rang == null ? '?' : rang) + '</div>', iconSize: [0, 0]}); }
+function clickPinIcon() {
+  return L.divIcon({
+    className: '',
+    html: '<div class="click-pin"><svg viewBox="0 0 28 36" width="26" height="34" aria-hidden="true"><path d="M14 35 L4.5 19.5 A11.5 11.5 0 1 1 23.5 19.5 Z" fill="#B6F92B" stroke="#084C57" stroke-width="2"/><circle cx="14" cy="13.5" r="4.5" fill="#084C57"/></svg></div>',
+    iconSize: [0, 0]
+  });
+}
 function punkt(f, ll, lid) {
   var p = f.properties, c = p.cls, o = {pane: 'ppunkt', bubblingMouseEvents: false};
   if (c === 'kand') return L.marker(ll, {icon: L.divIcon({className: '', html: '<div class="pill">' + esc(p.id) + '</div>', iconSize: [0, 0]}), zIndexOffset: 500});
@@ -537,14 +636,130 @@ D.ebenen.forEach(function (m) {
   LAY[m.id] = {m: m, grp: b.grp, extra: b.extra};
 });
 
-/* Klick auf leere Karte: Standortpruefung */
+/* Klick auf leere Karte: Standortpruefung (offline) oder Live-Pin-Pruefung (mit Backend) */
+var aktRadius = R_EINZUG;
+var liveMarkers = L.layerGroup(), liveCircles = L.layerGroup();
+var LIVE_M = {}, LIVE_C = {}, LIVE_STANDORTE = [], LIVE_BY_ID = {}, LIVE_NETZ = null;
+var liveCirclesAn = true, currentFokus = 'ausgewogen';
+var activePinnedIds = [], activePinnedPoint = null, activePinLabel = '';
+var pinReqSeq = 0;
+
+function renderPinPopupHtml(latlng, res, loadingKi, kiErr) {
+  var p = res.pin || {}, bw = res.bewertung || null;
+  var h = '<div class="pu"><h4>Pin-Prüfung (' + latlng.lat.toFixed(5) + ' N, ' + latlng.lng.toFixed(5) + ' E)</h4>';
+  h += '<div class="bd">' + chip(p.in_isek ? 'projekt' : 'hinweis', p.in_isek ? 'im ISEK-Gebiet' : ('ISEK: ' + fmtN(p.abstand_innenstadt_m || 0) + ' m')) +
+    '<span>Radius ' + fmtN(p.radius_m || aktRadius, 0) + ' m</span></div>';
+  h += '<div class="an ' + (p.naechste_bestandsstation && p.naechste_bestandsstation.ko_200m ? 'ko' : 'ok') + '">';
+  h += '<b>Einwohner im Umkreis:</b> ' + fmtN(p.einwohner_im_radius || 0) + ' (Zensus 2022)<br>';
+  h += '<b>Flächenabdeckung allein:</b> ' + fmtN(p.flaechenabdeckung_allein_pct || 0, 1) + ' % der ISEK-Fläche';
+  if (p.naechste_bestandsstation) {
+    var st = p.naechste_bestandsstation;
+    h += '<br><b>Nächste Station:</b> ' + esc(st.name) + ' · ' + fmtN(st.abstand_m, 0) + ' m ' + chip('hinweis', st.status_text || 'Hinweis (nicht amtlich)');
+    h += '<br>200-m-K.O.: ' + (st.ko_200m ? '<b class="k">AUSGELÖST (&lt; 200 m)</b>' : 'nicht ausgelöst') + ' · Überlappung ca. ' + fmtN(st.ueberlappung_pct || 0, 0) + ' %';
+  }
+  h += '</div>';
+  if (p.direkter_treffer) {
+    var dt = p.direkter_treffer;
+    h += '<div class="hw" style="margin:4px 0"><b>Direkter Treffer (' + fmtN(dt.abstand_m, 0) + ' m):</b> ' + esc(dt.kandidat_id) + ' ' + esc(dt.name) +
+      ' · Status: <b>' + esc(dt.status) + '</b>' + (dt.ausschlussgrund ? ' (' + esc(dt.ausschlussgrund) + ')' : '') + '</div>';
+  }
+  if (p.naechste_kandidaten && p.naechste_kandidaten.length) {
+    h += '<div style="margin:4px 0;font-size:11.5px"><b>Nächste geeignete Flächen:</b><ul style="margin:2px 0 0 16px;padding:0">' +
+      p.naechste_kandidaten.map(function (c) {
+        return '<li>' + esc(c.kandidat_id) + ' ' + esc(c.name) + ' (' + fmtN(c.abstand_m, 0) + ' m · ' + fmtN(c.flaeche_m2) + ' m²)</li>';
+      }).join('') + '</ul></div>';
+  }
+  h += '<div class="ki-ctrl" style="margin-top:6px">' +
+    '<button type="button" class="ki-btn sec" id="pin-ki-btn"' + (loadingKi ? ' disabled' : '') + '>' + (loadingKi ? 'KI prüft…' : 'Standort mit KI prüfen (Decision 1)') + '</button>' +
+    '<button type="button" class="ki-btn" id="pin-opt-btn">Optimales Netz um diesen Pin suchen</button>' +
+  '</div>';
+  if (loadingKi) h += '<div class="hint">Decision 1 bewertet diesen Pin…</div>';
+  if (kiErr) h += '<div class="ki-err">' + esc(kiErr) + '</div>';
+  if (bw) h += '<div class="ki-res">' + kiBewertungHtml(bw) + '</div>';
+  return h + '</div>';
+}
+
+function bindPinPopupActions(popup, latlng, res) {
+  var el = popup && popup.getElement ? popup.getElement() : null;
+  if (!el) return;
+  L.DomEvent.disableClickPropagation(el);
+  var kiBtn = el.querySelector('#pin-ki-btn');
+  var optBtn = el.querySelector('#pin-opt-btn');
+  if (kiBtn) {
+    kiBtn.addEventListener('click', function (ev) {
+      L.DomEvent.stop(ev);
+      popup.setContent(renderPinPopupHtml(latlng, res, true, null));
+      fetch('/api/pin/pruefen', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({lat: latlng.lat, lon: latlng.lng, radius_m: aktRadius, mit_ki: true, profil: (LIVE_NETZ && LIVE_NETZ.profil) || 'paketstation_m'})
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok) throw new Error(d.fehler || ('HTTP ' + r.status));
+          if (d.bewertung && d.pin && d.pin.direkter_treffer && d.pin.direkter_treffer.kandidat_id) {
+            kiUrteilCache[String(d.pin.direkter_treffer.kandidat_id).toUpperCase()] = {loading: false, data: d.bewertung, error: null, mit_rag: false};
+          }
+          popup.setContent(renderPinPopupHtml(latlng, d, false, null));
+          bindPinPopupActions(popup, latlng, d);
+        });
+      }).catch(function (err) {
+        popup.setContent(renderPinPopupHtml(latlng, res, false, 'KI-Prüfung fehlgeschlagen: ' + (err && err.message ? err.message : String(err))));
+        bindPinPopupActions(popup, latlng, res);
+      });
+    });
+  }
+  if (optBtn) {
+    optBtn.addEventListener('click', function (ev) {
+      L.DomEvent.stop(ev);
+      var p = res.pin || {}, dt = p.direkter_treffer;
+      if (dt && dt.status === 'verbleibt' && dt.kandidat_id) {
+        activePinnedIds = [String(dt.kandidat_id).toUpperCase()];
+        activePinnedPoint = null;
+        activePinLabel = dt.kandidat_id + ' · ' + dt.name;
+      } else {
+        activePinnedIds = [];
+        activePinnedPoint = {lat: latlng.lat, lon: latlng.lng, name: 'Karten-Pin (' + latlng.lat.toFixed(4) + ', ' + latlng.lng.toFixed(4) + ')'};
+        activePinLabel = activePinnedPoint.name;
+      }
+      map.closePopup();
+      tmp.clearLayers();
+      renderPinBanner();
+      starteLiveSucheLokal({fokus: currentFokus});
+    });
+  }
+}
+
 map.on('click', function (e) {
   tmp.clearLayers();
-  L.circle(e.latlng, {pane: 'pkreis', radius: R_EINZUG, color: '#333333', weight: 2, dashArray: '6 4', fillOpacity: 0.04, interactive: false}).addTo(tmp);
+  L.circle(e.latlng, {pane: 'pkreis', radius: aktRadius, color: kiAktiv ? '#084C57' : '#333333', weight: 2, dashArray: '6 4', fillOpacity: 0.05, interactive: false}).addTo(tmp);
   L.circle(e.latlng, {pane: 'pkreis', radius: R_KO, color: '#333333', weight: 1, fillOpacity: 0, interactive: false}).addTo(tmp);
+  if (kiAktiv) {
+    if (!karteEl.hidden) schliesseKarte();
+    L.marker(e.latlng, {icon: clickPinIcon(), interactive: false, zIndexOffset: 950}).addTo(tmp);
+    var mySeq = ++pinReqSeq;
+    var pu = L.popup({maxWidth: 440, minWidth: 310, autoPanPadding: [30, 30]})
+      .setLatLng(e.latlng)
+      .setContent('<div class="pu"><h4>Pin-Prüfung (' + e.latlng.lat.toFixed(5) + ' N, ' + e.latlng.lng.toFixed(5) + ' E)</h4><div class="hint">Prüfe Standortdaten live in Python…</div></div>')
+      .openOn(map);
+    fetch('/api/pin/pruefen', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({lat: e.latlng.lat, lon: e.latlng.lng, radius_m: aktRadius, mit_ki: false, profil: (LIVE_NETZ && LIVE_NETZ.profil) || 'paketstation_m'})
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (mySeq !== pinReqSeq) return;
+        if (!r.ok) throw new Error(d.fehler || ('HTTP ' + r.status));
+        pu.setContent(renderPinPopupHtml(e.latlng, d, false, null));
+        bindPinPopupActions(pu, e.latlng, d);
+      });
+    }).catch(function (err) {
+      if (mySeq !== pinReqSeq) return;
+      pu.setContent('<div class="pu"><h4>Pin-Prüfung</h4><div class="ki-err">' + esc(err && err.message ? err.message : String(err)) + '</div></div>');
+    });
+    return;
+  }
   L.circleMarker(e.latlng, {pane: 'ppunkt', radius: 4, color: '#fff', weight: 2, fillColor: '#333333', fillOpacity: 1, interactive: false}).addTo(tmp);
   var h = '<div class="pu"><h4>Standortprüfung (Klickpunkt)</h4><div class="bd"><span>' + e.latlng.lat.toFixed(5) + ' N, ' + e.latlng.lng.toFixed(5) + ' E</span></div>' + analyseHtml(e.latlng.lat, e.latlng.lng, null);
-  // liegt der Punkt in einer geladenen Flaeche?
   var treffer = [];
   ['pp', 'ph', 'tg', 'osmpark', 'baug', 'fgz'].forEach(function (id) {
     if (!map.hasLayer(LAY[id].grp)) return;
@@ -561,6 +776,11 @@ var aktuell = null;
 function markiere(vid) {
   Object.keys(RANKM).forEach(function (k) { RANKM[k].m.setIcon(rankIcon(RANKM[k].rang, k === vid)); });
   Object.keys(RANKC).forEach(function (k) { RANKC[k].setStyle({weight: k === vid ? 3.5 : 2, fillOpacity: k === vid ? 0.2 : 0.10}); });
+  Object.keys(LIVE_M).forEach(function (k) {
+    var s = LIVE_BY_ID[k];
+    LIVE_M[k].setIcon(rankIcon(s ? s.rang : '?', k === vid, s ? s.pinned : false));
+  });
+  Object.keys(LIVE_C).forEach(function (k) { LIVE_C[k].setStyle({weight: k === vid ? 3.5 : 2, fillOpacity: k === vid ? 0.22 : 0.10}); });
   Array.prototype.forEach.call(document.querySelectorAll('.rl tr[data-v]'), function (tr) { tr.classList.toggle('sel', tr.getAttribute('data-v') === vid); });
 }
 function kriterienHtml(v) {
@@ -578,7 +798,8 @@ function kriterienHtml(v) {
 function karteHtml(v) {
   var b = v.abstand_station_m != null ? bewertung(v.abstand_station_m) : null;
   var amt = v.quelle_amtlich;
-  var h = '<div class="kh"><span class="rk">' + esc(v.rang) + '</span><div><div class="kn">' + esc(v.name) + '</div><div class="ks">Rang ' + esc(v.rang) + ' von ' + VB.length + ' · ' + esc(v.art) + '</div></div>' +
+  var nbRang = (v.nachbar_id && VBID[v.nachbar_id]) ? VBID[v.nachbar_id].rang : v.nachbar_rang;
+  var h = '<div class="kh"><span class="rk">' + esc(v.rang) + '</span><div><div class="kn">' + esc(v.name) + '</div><div class="ks">Rang ' + esc(v.rang) + ' von ' + VB.length + (v.gleichstand ? ' (Gleichstand)' : '') + ' · ' + esc(v.art) + '</div></div>' +
     '<button class="kx" id="kx" title="Schließen (Esc)" aria-label="Bewertungskarte schließen">×</button></div><div class="kb">';
   /* Kennzahlen */
   h += '<h4>Kennzahlen</h4><table class="kz">';
@@ -589,8 +810,8 @@ function karteHtml(v) {
     var unb = /unbelegt|nicht best/i.test(v.naechste_station || '');
     h += '<tr><td>Abstand zur nächsten Bestandsstation</td><td><b>' + fmtN(v.abstand_station_m) + ' m</b> → <span class="bnd ' + b.css + '">' + esc(b.name) + '</span><br><small>Abstandsband ' + esc(b.band) + ' · ' + esc(v.naechste_station || 'Station unbekannt') + (unb ? ' (Eintrag aus dem Team-Dossier, nicht bestätigt)' : '') + '</small></td></tr>';
   }
-  h += '<tr><td>Nächster Netz-Vorschlag</td><td>' + (v.nachbar_id ? '<b>' + esc(v.nachbar_id) + '</b> ' + esc(v.nachbar_name) + (v.nachbar_rang != null ? ' (Rang ' + esc(v.nachbar_rang) + ')' : '') + '<br><small>' + (v.nachbar_abstand_m != null ? fmtN(v.nachbar_abstand_m) + ' m entfernt · ' : '') + 'Überlappung ' + (v.ueberlappung_pct != null ? fmtN(v.ueberlappung_pct, 1) + ' %' : 'offen') + '</small>' : '–') + '</td></tr>';
-  h += '<tr><td>Abdeckungsbeitrag</td><td>' + (v.abdeckung_pp != null ? '<b>' + fmtN(v.abdeckung_pp, 1) + ' Prozentpunkte</b><br><small>Wegfall-Test: Ohne diesen Standort sinkt die Abdeckung (60 % Fläche, 40 % Einwohner) um diesen Wert.</small>' : 'offen') + '</td></tr>';
+  h += '<tr><td>Nächster Netz-Vorschlag</td><td>' + (v.nachbar_id ? '<b>' + esc(v.nachbar_id) + '</b> ' + esc(v.nachbar_name) + (nbRang != null ? ' (Rang ' + esc(nbRang) + ')' : '') + '<br><small>' + (v.nachbar_abstand_m != null ? fmtN(v.nachbar_abstand_m) + ' m entfernt · ' : '') + 'Überlappung ' + (v.ueberlappung_pct != null ? fmtN(v.ueberlappung_pct, 1) + ' %' : 'offen') + '</small>' : '–') + '</td></tr>';
+  h += '<tr><td>Abdeckungsbeitrag</td><td>' + (v.abdeckung_pp != null ? '<b>' + fmtN(v.abdeckung_pp, 1) + ' Prozentpunkte</b><br><small>Wegfall-Test: Ohne diesen Standort sinkt die Abdeckung (' + fmtN(aktuelleGewichte.area, 0) + ' % Fläche, ' + fmtN(aktuelleGewichte.pop, 0) + ' % Einwohner) um diesen Wert.</small>' : 'offen') + '</td></tr>';
   h += '<tr><td>Kandidat-ID</td><td><b>' + esc(v.kandidat_id || '–') + '</b> <small>(' + esc(v.id) + ' im Netzvorschlag)</small></td></tr></table>';
   h += '<div id="ki-urteil" hidden></div>';
   /* Kriterien */
@@ -622,7 +843,63 @@ function layerAn(id) {
   var cb = P.querySelector('[data-l="' + id + '"]');
   if (cb && !cb.checked) { cb.checked = true; schalte(id, true); }
 }
+function karteHtmlLive(s) {
+  var total = LIVE_STANDORTE.length || 1;
+  var b = s.abstand_naechste_station_m != null ? bewertung(s.abstand_naechste_station_m) : null;
+  var amt = !!s.quelle_amtlich;
+  var nb = s.nachbar_id && LIVE_BY_ID[s.nachbar_id] ? LIVE_BY_ID[s.nachbar_id] : null;
+  var h = '<div class="kh"><span class="rk">' + esc(s.rang) + '</span><div><div class="kn">' + esc(s.name) + (s.pinned ? ' <span class="ki-pin-badge">Pin</span>' : '') + '</div>' +
+    '<div class="ks">Rang ' + esc(s.rang) + ' von ' + total + (s.gleichstand ? ' (Gleichstand)' : '') + ' · ' + esc(s.art || s.quelle_typ) + '</div></div>' +
+    '<button class="kx" id="kx" title="Schließen (Esc)" aria-label="Bewertungskarte schließen">×</button></div><div class="kb">';
+  h += '<h4>Live-Kennzahlen</h4><table class="kz">';
+  if (s.flaeche_m2 != null) {
+    h += '<tr><td>Fläche</td><td><b>' + fmtN(s.flaeche_m2) + ' m²</b><br><small>Micro-Depot (≥ 600 m², Hauptstraße ≤ 200 m): ' + (s.micro_depot_geeignet ? 'denkbar, Lkw-Freigabe offen' : 'nein') + '</small></td></tr>';
+  } else {
+    h += '<tr><td>Fläche</td><td><b>offen</b> <small>(freier Karten-Pin, vor Ort prüfen)</small></td></tr>';
+  }
+  h += '<tr><td>Einwohner im ' + fmtN(aktRadius, 0) + '-m-Umkreis</td><td><b>' + fmtN(s.einwohner_400m || 0) + '</b> <small>(Zensus 2022, Näherung)</small></td></tr>';
+  if (b) {
+    h += '<tr><td>Abstand zur nächsten Bestandsstation</td><td><b>' + fmtN(s.abstand_naechste_station_m) + ' m</b> → <span class="bnd ' + b.css + '">' + esc(b.name) + '</span><br><small>Abstandsband ' + esc(b.band) + ' · ' + esc(s.naechste_station || 'OSM-Bestandsstation') + ' (Hinweis)</small></td></tr>';
+  }
+  h += '<tr><td>Nächster Hub im Live-Netz</td><td>' + (s.nachbar_id ? '<b>' + esc(s.nachbar_id) + '</b> ' + esc(s.nachbar_name || '') + (nb ? ' (Rang ' + esc(nb.rang) + ')' : '') + '<br><small>' + (s.nachbar_abstand_m != null ? fmtN(s.nachbar_abstand_m, 0) + ' m entfernt · ' : '') + 'Überlappung ' + fmtN(s.ueberlappung_pct || 0, 1) + ' %</small>' : '–') + '</td></tr>';
+  h += '<tr><td>Abdeckungsbeitrag</td><td>' + (s.beitrag_pp_anzeige != null ? '<b>+' + fmtN(s.beitrag_pp_anzeige, 1) + ' Prozentpunkte</b><br><small>Wegfall-Test (' + fmtN(aktuelleGewichte.area, 0) + ' % Fläche / ' + fmtN(aktuelleGewichte.pop, 0) + ' % Einwohner): Fläche ' + fmtN(s.flaechenverlust_pp || 0, 1) + ' Pp. · Einwohner ' + fmtN(s.einwohnerverlust_pp || 0, 1) + ' Pp.</small>' : 'offen') + '</td></tr>';
+  h += '<tr><td>Kandidat-ID</td><td><b>' + esc(s.kandidat_id) + '</b>' + (s.vorschlag_id ? ' <small>(Team-Referenz ' + esc(s.vorschlag_id) + ')</small>' : '') + '</td></tr></table>';
+  h += '<div id="ki-urteil" hidden></div>';
+  h += '<h4>Offene Prüfpunkte</h4><ul class="pl">';
+  h += '<li><b>Eigentum:</b> ' + esc(s.eigentum_status || 'offen') + '</li>';
+  h += '<li><b>Baurecht / FNP:</b> B-Plan-Übersicht: ' + esc(s.bplan || '–') + '<br>Flächennutzungsplan: ' + esc(s.fnp || '–') + (s.hinweise ? '<div class="hw">⚠ ' + esc(s.hinweise) + '</div>' : '') + '</li>';
+  h += '<li><b>24/7-Zugang:</b> ' + (s.zugang_24_7 === 'ja' ? 'ja (OSM-Hinweis, amtlich unbestätigt)' : esc(s.zugang_24_7 || 'offen')) + '</li>';
+  if (s.offene_punkte && s.offene_punkte.length) {
+    h += '<li><b>Weitere Prüfpunkte:</b><ul>' + s.offene_punkte.map(function (op) { return '<li>' + esc(op) + '</li>'; }).join('') + '</ul></li>';
+  }
+  h += '</ul>';
+  h += '<h4>Quelle</h4><div>' + (amt ? chip('amtlich') + ' <b>amtlich</b>: ' + esc(s.quelle_typ || 'ALKIS/RVR') : chip('hinweis') + ' <b>Hinweis (nicht amtlich)</b>: ' + esc(s.quelle_typ || 'OSM / Pin')) + '</div>';
+  h += '<div class="kfuss">Luftlinie, keine Gehwege. Eigentum, Verfügbarkeit und Baurecht sind nicht geklärt; das ist der nächste Schritt für die Stadt.</div></div>';
+  return h;
+}
+function oeffneLiveStandort(kid) {
+  var key = String(kid || '').toUpperCase();
+  var s = LIVE_BY_ID[key];
+  if (!s) {
+    if (VBID[key]) { oeffneKarte(key); }
+    return;
+  }
+  map.closePopup(); tmp.clearLayers();
+  aktuell = key;
+  markiere(key);
+  karteEl.setAttribute('data-vid', key);
+  karteEl.innerHTML = karteHtmlLive(s);
+  karteEl.hidden = false;
+  if (mobil()) panelEl.classList.add('zu');
+  document.getElementById('kx').addEventListener('click', schliesseKarte);
+  renderKiUrteilLive(s);
+  fokus(L.latLng(s.lat, s.lon), zoomFuerKreis(s.lat, aktRadius));
+}
 function oeffneKarte(vid) {
+  if (kiAktiv && LIVE_BY_ID[String(vid || '').toUpperCase()]) {
+    oeffneLiveStandort(vid);
+    return;
+  }
   var v = VBID[vid];
   if (!v) return;
   map.closePopup(); tmp.clearLayers();
@@ -634,6 +911,7 @@ function oeffneKarte(vid) {
   karteEl.hidden = false;
   if (mobil()) panelEl.classList.add('zu');
   document.getElementById('kx').addEventListener('click', schliesseKarte);
+  renderKiUrteil(v);
   var ll = L.latLng(v.lat, v.lon);
   fokus(ll, zoomFuerKreis(v.lat, R_EINZUG));
 }
@@ -648,7 +926,11 @@ function legendeAktualisieren() {
   function an(id) { return LAY[id] && map.hasLayer(LAY[id].grp); }
   function ex(id, k) { return an(id) && LAY[id].extra[k] && map.hasLayer(LAY[id].extra[k]); }
   var e = [];
-  if (an('vorschlag')) e.push('<span class="lg" title="Vorgeschlagener Hub-Standort, nummeriert nach Rang"><i class="lg-rank">1</i>Hub-Vorschlag</span>');
+  if (kiAktiv && LIVE_STANDORTE.length) {
+    e.push('<span class="lg" title="Dynamisch aus allen 234 geeigneten Flächen ausgewählt"><i class="lg-rank">1</i>Hub-Standort (live, 1–' + LIVE_STANDORTE.length + ')</span>');
+  } else if (an('vorschlag')) {
+    e.push('<span class="lg" title="Vorgeschlagener Hub-Standort, nummeriert nach Rang"><i class="lg-rank">1</i>Hub-Vorschlag</span>');
+  }
   if (an('stationen')) e.push('<span class="lg" title="Bestehende Paketstation (heute)"><i class="lg-st"></i>Paketstation heute (' + STAT.length + ')</span>');
   if (an('innenstadt')) {
     e.push('<span class="lg" title="ISEK-Programmgebiet Innenstadt (rekonstruiert, nicht amtlich)"><i class="lg-ln"></i>Innenstadt (ISEK)</span>');
@@ -666,8 +948,8 @@ function legendeAktualisieren() {
   if (an('suchraum')) e.push('<span class="lg" title="Suchraum 2 km um den Marktplatz (Annahme)"><i class="lg-ln t"></i>Suchraum 2 km</span>');
   if (an('fgz')) e.push('<span class="lg" title="Fußgängerzone (ALKIS)"><i class="lg-sq" style="background:rgba(162,59,114,.6)"></i>Fußgängerzone</span>');
   var h = '<div class="lg-row">' + e.join('') + '</div>';
-  h += '<div class="lg-note"><i class="lg-ring"></i>Blauer Kreis = 400 m Einzugsgebiet (ca. 5 Min. zu Fuß)</div>';
-  if (ex('stationen', 'k400')) h += '<div class="lg-note"><i class="lg-ring o"></i>Oranger Kreis = 400 m um eine bestehende Station</div>';
+  h += '<div class="lg-note"><i class="lg-ring"></i>Blauer Kreis = ' + fmtN(aktRadius, 0) + ' m Einzugsgebiet (Luftlinie)</div>';
+  if (ex('stationen', 'k400')) h += '<div class="lg-note"><i class="lg-ring o"></i>Oranger Kreis = ' + fmtN(aktRadius, 0) + ' m um eine bestehende Station</div>';
   document.getElementById('legende').innerHTML = h;
 }
 
@@ -705,6 +987,8 @@ function layerZeile(m) {
 if (!D.vorschlaege_da) html += '<div class="banner"><b>Netzvorschlag noch nicht eingebunden.</b> Die Datei recherche/hub_vorschlaege/vorschlaege.geojson lag beim Bauen nicht vor. Danach: <code>python -X utf8 recherche/hub_karte/build.py</code></div>';
 if (D.stationen_quelle === 'osm') html += '<div class="banner" style="background:#eef1f4;border-left-color:#777">Bestehende Paketstationen derzeit nur aus <b>OpenStreetMap</b> (Hinweis, nicht amtlich); Betreiber-Standortfinder noch nicht abgeglichen.</div>';
 
+html += '<div id="ki-ranking" class="ki-box" hidden></div>';
+
 /* 1. Flaechen anzeigen */
 html += '<h3>Flächen anzeigen</h3>';
 TOP.forEach(function (id) { if (META[id]) html += layerZeile(META[id]); });
@@ -713,22 +997,23 @@ TOPG.forEach(function (id) { if (META[id]) html += layerZeile(META[id]); });
 
 /* 2. Rangliste */
 if (VB.length) {
-  html += '<h3>Rangliste der ' + VB.length + ' Standorte</h3><p class="intro">Der Netzvorschlag des Teams: ' + VB.length + ' Standorte für anbieteroffene Paketstationen in der Hammer Innenstadt.</p>';
-  html += '<table class="rl"><thead><tr><th>Rang</th><th>Standort</th><th class="r">Fläche</th><th class="r" title="Einwohner im 400-m-Umkreis">Einw. 400 m</th><th class="r" title="Abdeckungsbeitrag in Prozentpunkten (Wegfall-Test)">Beitrag</th></tr></thead><tbody>';
+  html += '<h3 id="rl-title">Rangliste der ' + VB.length + ' Standorte</h3><p class="intro" id="rl-intro">Der Netzvorschlag des Teams: ' + VB.length + ' Standorte für anbieteroffene Paketstationen in der Hammer Innenstadt.</p>';
+  html += '<div id="rl-batch-wrap" hidden style="margin:0 0 6px"><button type="button" class="ki-btn sec" id="ki-batch-btn">Alle gefundenen mit Decision 1 prüfen</button> <span id="rl-batch-status" class="kr"></span></div>';
+  html += '<table class="rl"><thead><tr><th>Rang</th><th>Standort</th><th class="r">Fläche</th><th class="r" title="Einwohner im Einzugsumkreis">Einw.</th><th class="r" title="Abdeckungsbeitrag in Prozentpunkten (Wegfall-Test)">Beitrag</th></tr></thead><tbody>';
   VB.forEach(function (v) {
     html += '<tr tabindex="0" role="button" data-v="' + esc(v.id) + '" title="Klick: auf Standort zoomen und Bewertung öffnen"><td><span class="rk">' + esc(v.rang) + '</span></td><td>' + esc(v.name) + '</td><td class="r">' + fmtN(v.flaeche_m2) + ' m²</td><td class="r">' + fmtN(v.einwohner_400m) + '</td><td class="r">' + (v.abdeckung_pp != null ? '+' + fmtN(v.abdeckung_pp, 1) + ' pp' : '–') + '</td></tr>';
   });
-  html += '</tbody></table><p class="hint">Klick auf eine Zeile oder eine Nummer auf der Karte öffnet die Bewertung. Beitrag = Abdeckungsbeitrag in Prozentpunkten (Wegfall-Test). Klick auf die leere Karte prüft live den Abstand zur nächsten Paketstation.</p>';
+  html += '</tbody></table><p class="hint" id="rl-hint">Klick auf eine Zeile oder eine Nummer auf der Karte öffnet die Bewertung. Beitrag = Abdeckungsbeitrag in Prozentpunkten (Wegfall-Test). Klick auf die Karte setzt einen Prüf-Pin.</p>';
 }
 
 /* 3. Abdeckung heute / mit Netz */
 var AB = D.abdeckung;
 if (AB && VB.length) {
-  html += '<h3>Abdeckung heute / mit Netz</h3><div class="seg"><button data-cmp="heute" title="400-m-Kreise der bestehenden Paketstationen (orange)">Heute (Bestand)</button><button data-cmp="netz" title="400-m-Kreise der ' + VB.length + ' Vorschläge (blau)">Mit Netz (' + VB.length + ' Standorte)</button></div>';
+  html += '<h3>Abdeckung heute / mit Netz</h3><div class="seg"><button data-cmp="heute" title="Einzugskreise der bestehenden Paketstationen (orange)">Heute (Bestand)</button><button data-cmp="netz" id="cmp-btn-netz" title="Einzugskreise der ' + VB.length + ' Standorte (blau)">Mit Netz (' + VB.length + ' Standorte)</button></div>';
   html += '<table class="cmpt"><tr><th></th><th class="c-heute">heute</th><th class="c-netz">mit Netz</th></tr>' +
-    '<tr><td>Innenstadt-Fläche</td><td class="c-heute">' + fmtN(AB.bestand_flaeche) + ' %</td><td class="c-netz">' + fmtN(AB.neu_flaeche) + ' %</td></tr>' +
-    '<tr><td>Einwohner</td><td class="c-heute">' + fmtN(AB.bestand_einwohner) + ' %</td><td class="c-netz">' + fmtN(AB.neu_einwohner) + ' %</td></tr></table>' +
-    '<p class="hint">Anteil der Innenstadt (ISEK-Gebiet, rekonstruiert), der in 400 m Luftlinie von einer Station liegt; Einwohner nach Zensus 2022. Bestand laut OSM-Hinweis. Quelle: ' + esc(AB.quelle) + '.</p>';
+    '<tr><td>Innenstadt-Fläche</td><td class="c-heute" id="cmp-h-fl">' + fmtN(AB.bestand_flaeche) + ' %</td><td class="c-netz" id="cmp-n-fl">' + fmtN(AB.neu_flaeche) + ' %</td></tr>' +
+    '<tr><td>Einwohner</td><td class="c-heute" id="cmp-h-ew">' + fmtN(AB.bestand_einwohner) + ' %</td><td class="c-netz" id="cmp-n-ew">' + fmtN(AB.neu_einwohner) + ' %</td></tr></table>' +
+    '<p class="hint" id="cmp-hint">Anteil der Innenstadt (ISEK-Gebiet, rekonstruiert), der in 400 m Luftlinie von einer Station liegt; Einwohner nach Zensus 2022. Bestand laut OSM-Hinweis.</p>';
 }
 
 /* 4. Trichter */
@@ -769,7 +1054,7 @@ P.innerHTML = html;
 
 function vergleichModus() {
   var a = map.hasLayer(LAY.stationen.grp) && map.hasLayer(LAY.stationen.extra.k400);
-  var b = map.hasLayer(LAY.vorschlag.grp) && map.hasLayer(LAY.vorschlag.extra.k400);
+  var b = (kiAktiv && LIVE_STANDORTE.length) ? liveCirclesAn : (map.hasLayer(LAY.vorschlag.grp) && map.hasLayer(LAY.vorschlag.extra.k400));
   return a && !b ? 'heute' : b && !a ? 'netz' : '';
 }
 function syncVergleich() {
@@ -783,9 +1068,23 @@ function setzeExtra(id, k, an) {
   if (cb) cb.checked = an;
   if (an && main.checked) LAY[id].extra[k].addTo(map); else map.removeLayer(LAY[id].extra[k]);
 }
+function setzeLiveCircles(an) {
+  liveCirclesAn = !!an;
+  if (liveCirclesAn) liveCircles.addTo(map); else map.removeLayer(liveCircles);
+}
 function vergleich(modus) {
-  if (modus === 'heute') { layerAn('stationen'); setzeExtra('stationen', 'k400', true); setzeExtra('vorschlag', 'k400', false); }
-  else { layerAn('vorschlag'); setzeExtra('vorschlag', 'k400', true); setzeExtra('stationen', 'k400', false); }
+  if (modus === 'heute') {
+    layerAn('stationen'); setzeExtra('stationen', 'k400', true);
+    if (kiAktiv && LIVE_STANDORTE.length) setzeLiveCircles(false);
+    else setzeExtra('vorschlag', 'k400', false);
+  } else {
+    if (kiAktiv && LIVE_STANDORTE.length) {
+      setzeLiveCircles(true);
+    } else {
+      layerAn('vorschlag'); setzeExtra('vorschlag', 'k400', true);
+    }
+    setzeExtra('stationen', 'k400', false);
+  }
   legendeAktualisieren(); syncVergleich();
 }
 function schalte(id, an) {
@@ -813,10 +1112,24 @@ Array.prototype.forEach.call(P.querySelectorAll('[data-i]'), function (b) {
   b.addEventListener('click', function () { document.getElementById('det-' + b.getAttribute('data-i')).classList.toggle('an'); });
 });
 Array.prototype.forEach.call(P.querySelectorAll('input[name=bg]'), function (r) { r.addEventListener('change', function () { setzeBasis(r.value); }); });
-Array.prototype.forEach.call(P.querySelectorAll('.rl tr[data-v]'), function (tr) {
-  tr.addEventListener('click', function () { oeffneKarte(tr.getAttribute('data-v')); });
-  tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); oeffneKarte(tr.getAttribute('data-v')); } });
-});
+function bindRanglisteRows() {
+  Array.prototype.forEach.call(P.querySelectorAll('.rl tr[data-v]'), function (tr) {
+    tr.addEventListener('click', function () {
+      var id = tr.getAttribute('data-v');
+      if (kiAktiv && LIVE_BY_ID[String(id || '').toUpperCase()]) oeffneLiveStandort(id);
+      else oeffneKarte(id);
+    });
+    tr.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        var id = tr.getAttribute('data-v');
+        if (kiAktiv && LIVE_BY_ID[String(id || '').toUpperCase()]) oeffneLiveStandort(id);
+        else oeffneKarte(id);
+      }
+    });
+  });
+}
+bindRanglisteRows();
 Array.prototype.forEach.call(P.querySelectorAll('[data-cmp]'), function (b) {
   b.addEventListener('click', function () { vergleich(b.getAttribute('data-cmp')); });
 });
@@ -830,8 +1143,12 @@ function geheZu(go) {
     b = L.geoJSON({type: 'FeatureCollection', features: feats}).getBounds();
     if (b.isValid()) fitFrei(b.pad(0.05), 17);
   } else if (go === 'vor') {
-    layerAn('vorschlag');
-    b = L.latLngBounds(VORS.map(function (s) { return [s.lat, s.lon]; }));
+    if (kiAktiv && LIVE_STANDORTE.length) {
+      b = L.latLngBounds(LIVE_STANDORTE.map(function (s) { return [s.lat, s.lon]; }));
+    } else {
+      layerAn('vorschlag');
+      b = L.latLngBounds(VORS.map(function (s) { return [s.lat, s.lon]; }));
+    }
     if (b.isValid()) fitFrei(b.pad(0.35), 17);
   } else if (go === 'ausg') {
     layerAn('ausg');
@@ -845,14 +1162,19 @@ Array.prototype.forEach.call(P.querySelectorAll('[data-go]'), function (el) {
 });
 function innenBounds() {
   var b = ISEK ? L.geoJSON({type: 'Feature', geometry: ISEK}).getBounds() : L.latLngBounds([[D.markt[1], D.markt[0]]]);
-  VORS.forEach(function (s) { b.extend([s.lat, s.lon]); });
+  var pts = (kiAktiv && LIVE_STANDORTE.length) ? LIVE_STANDORTE : VORS;
+  pts.forEach(function (s) { b.extend([s.lat, s.lon]); });
   return b;
 }
 Array.prototype.forEach.call(P.querySelectorAll('[data-z]'), function (b) {
   b.addEventListener('click', function () {
     var z = b.getAttribute('data-z');
     if (z === 'innen') fitFrei(innenBounds(), 17);
-    else if (z === 'vor') { var pts = VORS.map(function (s) { return [s.lat, s.lon]; }); if (pts.length) fitFrei(L.latLngBounds(pts).pad(0.35), 17); }
+    else if (z === 'vor') {
+      var list = (kiAktiv && LIVE_STANDORTE.length) ? LIVE_STANDORTE : VORS;
+      var pts = list.map(function (s) { return [s.lat, s.lon]; });
+      if (pts.length) fitFrei(L.latLngBounds(pts).pad(0.35), 17);
+    }
     else if (z === 'such') fitFrei(L.circle([D.markt[1], D.markt[0]], {radius: D.r_such}).getBounds(), 17);
     else fokus(L.latLng(51.67, 7.82), 12);
   });
@@ -860,9 +1182,770 @@ Array.prototype.forEach.call(P.querySelectorAll('[data-z]'), function (b) {
 map.on('popupopen', function (e) {
   var el = e.popup.getElement && e.popup.getElement(), a = el && el.querySelector('[data-karte]');
   if (a) a.addEventListener('click', function (ev) { ev.preventDefault(); oeffneKarte(a.getAttribute('data-karte')); });
+  var kpu = el && el.querySelector('.ki-pu[data-ki-kid]');
+  if (kpu) renderKiPopupBox(kpu, e.popup);
 });
 legendeAktualisieren(); syncVergleich();
-window.__hubkarte = {map: map, LAY: LAY, STAT: STAT, VORS: VORS, VB: VB, bewertung: bewertung, oeffneKarte: oeffneKarte, schliesseKarte: schliesseKarte, geheZu: geheZu, vergleich: vergleich};
+
+/* ---------- KI-Anbindung (nur bei lokalem Backend aktiv) ---------- */
+function kiBelegStatus(status) {
+  if (status === 'amtlich') return 'amtlich';
+  if (status === 'offen') return 'offen';
+  return 'hinweis';
+}
+function ladeStandortbewertung(kid, mitRag, onDone) {
+  var cur = kiUrteilCache[kid] || {loading: false, data: null, error: null, mit_rag: !!mitRag};
+  cur.loading = true;
+  cur.error = null;
+  cur.mit_rag = !!mitRag;
+  kiUrteilCache[kid] = cur;
+  if (onDone) onDone();
+  fetch('/api/standortbewertung', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({kandidat_id: kid, profil: 'paketstation_m', mit_rag: !!mitRag})
+  }).then(function (res) {
+    return res.json().catch(function () { return {}; }).then(function (d) {
+      if (!res.ok) throw new Error(d.fehler || ('HTTP ' + res.status));
+      cur.loading = false;
+      cur.data = d;
+      cur.error = null;
+      if (onDone) onDone();
+    });
+  }).catch(function (err) {
+    cur.loading = false;
+    cur.error = 'Abruf fehlgeschlagen: ' + (err && err.message ? err.message : String(err));
+    if (onDone) onDone();
+  });
+}
+function kiBewertungHtml(d) {
+  var h = '';
+  if (d.fehler) {
+    h += '<div class="ki-err"><b>Fehler:</b> ' + esc(d.fehler) + '</div>';
+  }
+  if (d.urteil) {
+    var uBadge = d.urteil === 'passt' ? '<span class="bnd ok">passt</span>' : '<span class="bnd ko">passt_nicht</span>';
+    h += '<div class="ki-row">' + uBadge + '<span class="ki-score">' + esc(fmtScore(d.score)) + '</span></div>';
+    var kU = d.konfidenz && d.konfidenz.urteil != null ? Math.round(d.konfidenz.urteil * 100) + ' %' : '–';
+    var kS = d.konfidenz && d.konfidenz.score != null ? Math.round(d.konfidenz.score * 100) + ' %' : '–';
+    h += '<div class="ki-meta">Konfidenz: Urteil ' + esc(kU) + ' · Score ' + esc(kS) + ' · Modell: ' + esc(d.modell || '–') + ' · Rubrik v' + esc(d.rubrik_version || '1') + '</div>';
+  }
+  if (d.widerspruch) {
+    h += '<div class="ki-warn widerspruch">⚠ Widerspruch: Harter Ausschluss überschreibt Modellurteil</div>';
+  }
+  if (d.zur_pruefung) {
+    h += '<div class="ki-warn">⚠ Zur Prüfung markiert (Konfidenz &lt; 60 % oder Abweichung zwischen Urteil und Score)</div>';
+  }
+  if (d.harter_ausschluss) {
+    h += '<div class="ki-warn widerspruch">Harter Ausschluss: ' + esc(d.ausschlussgrund || 'Im Filter ausgeschlossen') + '</div>';
+  }
+  if (d.offene_punkte && d.offene_punkte.length) {
+    h += '<div style="margin-top:5px"><b>Offene Punkte:</b><ul style="margin:2px 0 0 16px;padding:0">' +
+      d.offene_punkte.map(function (op) { return '<li>' + esc(op) + '</li>'; }).join('') + '</ul></div>';
+  }
+  if (d.dokumentbelege && d.dokumentbelege.length) {
+    h += '<details><summary>Dokumentbelege (RAG, ' + d.dokumentbelege.length + ')</summary><ul class="ki-cit">';
+    d.dokumentbelege.forEach(function (db) {
+      h += '<li><b>' + esc(db.quelle_id || 'File Search') + ':</b> ' + esc(db.auszug || '');
+      if (db.zitate && db.zitate.length) {
+        h += '<div>' + db.zitate.map(function (z) {
+          return chip(kiBelegStatus(z.status)) + ' ' + esc(z.file_name || z.quelle_id || '');
+        }).join(' · ') + '</div>';
+      }
+      h += '</li>';
+    });
+    h += '</ul></details>';
+  }
+  if (d.belege && d.belege.length) {
+    h += '<details><summary>Belege &amp; Quellenstatus (' + d.belege.length + ')</summary><table>';
+    d.belege.forEach(function (b) {
+      h += '<tr><td>' + esc(b.feld) + '<br>' + chip(kiBelegStatus(b.status), b.status_text) + '</td><td>' + esc(b.wert) + '<br><small class="kr">Quelle: ' + esc(b.quelle_id) + '</small></td></tr>';
+    });
+    h += '</table></details>';
+  }
+  return h;
+}
+function renderKiUrteil(v) {
+  var box = document.getElementById('ki-urteil');
+  if (!box) return;
+  if (!kiAktiv || !v) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.className = 'ki-box';
+  var kid = String(v.kandidat_id || v.id || '').toUpperCase();
+  var st = kiUrteilCache[kid] || {loading: false, data: null, error: null, mit_rag: false};
+  var ragOk = !!(kiStatus && kiStatus.file_search_aktiv);
+  var btnTxt = st.loading ? 'Bewerte…' : ((st.data || st.error) ? 'Neu bewerten' : 'KI-Bewertung abrufen');
+  var h = '<div class="ki-head"><h4>KI-Standortbewertung <small>(Gemini Decision 1)</small></h4></div>';
+  h += '<div class="ki-ctrl"><button type="button" class="ki-btn" id="ki-u-btn"' + (st.loading ? ' disabled' : '') + '>' + esc(btnTxt) + '</button>';
+  h += '<label class="ki-chk" title="' + (ragOk ? 'Zusätzliche Dokumentbelege per File Search abrufen' : 'File Search Store nicht eingerichtet') + '">' +
+    '<input type="checkbox" id="ki-u-rag"' + (st.mit_rag && ragOk ? ' checked' : '') + (ragOk ? '' : ' disabled') + '> mit Dokumentbelegen (RAG)</label></div>';
+  if (st.loading) h += '<div class="hint">Bewertung für ' + esc(kid) + ' wird über Gemini Decision 1 abgerufen…</div>';
+  else if (st.error) h += '<div class="ki-err">' + esc(st.error) + '</div>';
+  else if (st.data) h += '<div class="ki-res">' + kiBewertungHtml(st.data) + '</div>';
+  box.innerHTML = h;
+  var btn = document.getElementById('ki-u-btn'), chk = document.getElementById('ki-u-rag');
+  if (chk) chk.addEventListener('change', function () {
+    var cur = kiUrteilCache[kid] || {loading: false, data: null, error: null, mit_rag: false};
+    cur.mit_rag = chk.checked;
+    kiUrteilCache[kid] = cur;
+  });
+  if (btn) btn.addEventListener('click', function () {
+    var useRag = !!(chk && !chk.disabled && chk.checked);
+    ladeStandortbewertung(kid, useRag, function () {
+      if (aktuell && VBID[aktuell] && String(VBID[aktuell].kandidat_id || VBID[aktuell].id || '').toUpperCase() === kid) {
+        renderKiUrteil(VBID[aktuell]);
+      }
+    });
+  });
+}
+function renderKiUrteilLive(s) {
+  var box = document.getElementById('ki-urteil');
+  if (!box) return;
+  if (!kiAktiv || !s) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.className = 'ki-box';
+  var kid = String(s.kandidat_id || '').toUpperCase();
+  var isFreePin = kid === 'PIN-1';
+  var st = kiUrteilCache[kid] || {loading: false, data: null, error: null, mit_rag: false};
+  var ragOk = !isFreePin && !!(kiStatus && kiStatus.file_search_aktiv);
+  var btnTxt = st.loading ? 'Bewerte…' : ((st.data || st.error) ? 'Neu bewerten' : 'KI-Bewertung abrufen');
+  var h = '<div class="ki-head"><h4>KI-Standortbewertung <small>(Gemini Decision 1)</small></h4></div>';
+  h += '<div class="ki-ctrl"><button type="button" class="ki-btn" id="ki-u-btn"' + (st.loading ? ' disabled' : '') + '>' + esc(btnTxt) + '</button>';
+  if (!isFreePin) {
+    h += '<label class="ki-chk" title="' + (ragOk ? 'Zusätzliche Dokumentbelege per File Search abrufen' : 'File Search Store nicht eingerichtet') + '">' +
+      '<input type="checkbox" id="ki-u-rag"' + (st.mit_rag && ragOk ? ' checked' : '') + (ragOk ? '' : ' disabled') + '> mit Dokumentbelegen (RAG)</label>';
+  }
+  h += '</div>';
+  if (st.loading) h += '<div class="hint">Bewertung für ' + esc(kid) + ' wird über Gemini Decision 1 abgerufen…</div>';
+  else if (st.error) h += '<div class="ki-err">' + esc(st.error) + '</div>';
+  else if (st.data) h += '<div class="ki-res">' + kiBewertungHtml(st.data) + '</div>';
+  box.innerHTML = h;
+  var btn = document.getElementById('ki-u-btn'), chk = document.getElementById('ki-u-rag');
+  if (chk) chk.addEventListener('change', function () {
+    var cur = kiUrteilCache[kid] || {loading: false, data: null, error: null, mit_rag: false};
+    cur.mit_rag = chk.checked;
+    kiUrteilCache[kid] = cur;
+  });
+  if (btn) btn.addEventListener('click', function () {
+    if (isFreePin) {
+      var cur = {loading: true, data: null, error: null, mit_rag: false};
+      kiUrteilCache[kid] = cur;
+      renderKiUrteilLive(s);
+      fetch('/api/pin/pruefen', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({lat: s.lat, lon: s.lon, radius_m: aktRadius, mit_ki: true, profil: (LIVE_NETZ && LIVE_NETZ.profil) || 'paketstation_m'})
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok) throw new Error(d.fehler || ('HTTP ' + r.status));
+          cur.loading = false;
+          cur.data = d.bewertung;
+          cur.error = d.bewertung ? null : 'Keine Decision-1-Antwort erhalten.';
+          if (aktuell === kid) renderKiUrteilLive(s);
+          renderLiveTableRows();
+        });
+      }).catch(function (err) {
+        cur.loading = false;
+        cur.error = 'Abruf fehlgeschlagen: ' + (err && err.message ? err.message : String(err));
+        if (aktuell === kid) renderKiUrteilLive(s);
+      });
+      return;
+    }
+    var useRag = !!(chk && !chk.disabled && chk.checked);
+    ladeStandortbewertung(kid, useRag, function () {
+      if (aktuell === kid && LIVE_BY_ID[kid]) renderKiUrteilLive(LIVE_BY_ID[kid]);
+      renderLiveTableRows();
+    });
+  });
+}
+function renderKiPopupBox(box, popup) {
+  if (!box) return;
+  if (!kiAktiv) { box.hidden = true; box.innerHTML = ''; return; }
+  var kid = String(box.getAttribute('data-ki-kid') || '').toUpperCase();
+  if (!kid) { box.hidden = true; return; }
+  box.hidden = false;
+  var st = kiUrteilCache[kid] || {loading: false, data: null, error: null, mit_rag: false};
+  var btnTxt = st.loading ? 'Bewerte…' : ((st.data || st.error) ? 'Neu bewerten' : 'KI-Bewertung (Decision 1) abrufen');
+  var h = '<button type="button" class="ki-btn sec" data-ki-pu-btn="' + esc(kid) + '"' + (st.loading ? ' disabled' : '') + '>' + esc(btnTxt) + '</button>';
+  if (st.loading) h += '<div class="hint">Abruf für ' + esc(kid) + ' läuft…</div>';
+  else if (st.error) h += '<div class="ki-err">' + esc(st.error) + '</div>';
+  else if (st.data) {
+    var d = st.data;
+    h += '<div class="ki-res">';
+    if (d.fehler) h += '<div class="ki-err"><b>Fehler:</b> ' + esc(d.fehler) + '</div>';
+    if (d.urteil) {
+      var uB = d.urteil === 'passt' ? '<span class="bnd ok">passt</span>' : '<span class="bnd ko">passt_nicht</span>';
+      var kU = d.konfidenz && d.konfidenz.urteil != null ? Math.round(d.konfidenz.urteil * 100) + ' %' : '–';
+      h += '<div class="ki-row">' + uB + '<span class="ki-score">' + esc(fmtScore(d.score)) + '</span><small class="kr">Konfidenz ' + esc(kU) + '</small></div>';
+    }
+    if (d.widerspruch) h += '<div class="ki-warn widerspruch">⚠ Widerspruch: Harter Ausschluss überschreibt Modellurteil</div>';
+    if (d.zur_pruefung) h += '<div class="ki-warn">⚠ Zur Prüfung markiert</div>';
+    if (d.harter_ausschluss) h += '<div class="ki-warn widerspruch">Ausschluss: ' + esc(d.ausschlussgrund || 'ja') + '</div>';
+    if (d.offene_punkte && d.offene_punkte.length) h += '<div class="kr">Offen: ' + esc(d.offene_punkte.join(', ')) + '</div>';
+    h += '</div>';
+  }
+  box.innerHTML = h;
+  var btn = box.querySelector('[data-ki-pu-btn]');
+  if (btn) btn.addEventListener('click', function (ev) {
+    L.DomEvent.stop(ev);
+    ladeStandortbewertung(kid, false, function () {
+      if (box.isConnected) {
+        renderKiPopupBox(box, popup);
+      }
+    });
+  });
+}
+
+/* ---------- Live-Suche, Live-Ranking & SSE ---------- */
+var sseController = null;
+var liveSearchCtrl = null;
+var batchRunning = false;
+
+function renderLiveTableRows() {
+  if (!kiAktiv || !LIVE_STANDORTE.length) return;
+  var tbody = P.querySelector('.rl tbody');
+  if (!tbody) return;
+  var rowsHtml = '';
+  LIVE_STANDORTE.forEach(function (s) {
+    var kid = String(s.kandidat_id || '').toUpperCase();
+    var bp = s.beitrag_pp_anzeige != null ? s.beitrag_pp_anzeige : s.beitrag_pp;
+    var tieHtml = s.gleichstand ? '<span class="ki-tie">Gleichstand</span>' : '';
+    var pinHtml = s.pinned ? '<span class="ki-pin-badge">Pin</span>' : '';
+    var miniHtml = '';
+    var cached = kiUrteilCache[kid];
+    if (cached && cached.data && cached.data.urteil) {
+      var uCls = cached.data.urteil === 'passt' ? 'ok' : 'ko';
+      var sTxt = cached.data.score != null ? ' ' + fmtN(cached.data.score, 1) : '';
+      miniHtml = '<span class="ki-mini ' + uCls + '">' + esc(cached.data.urteil) + esc(sTxt) + '</span>';
+    }
+    rowsHtml += '<tr tabindex="0" role="button" data-v="' + esc(kid) + '" class="' + (kid === aktuell ? 'sel' : '') + '" title="Klick: auf Standort zoomen und Bewertung öffnen">' +
+      '<td><span class="rk">' + esc(s.rang) + '</span></td>' +
+      '<td>' + esc(s.name) + pinHtml + tieHtml + miniHtml + '</td>' +
+      '<td class="r">' + (s.flaeche_m2 != null ? fmtN(s.flaeche_m2) + ' m²' : 'Pin') + '</td>' +
+      '<td class="r">' + fmtN(s.einwohner_400m || 0) + '</td>' +
+      '<td class="r">' + (bp != null ? '+' + fmtN(bp, 1) + ' pp' : '–') + '</td></tr>';
+  });
+  tbody.innerHTML = rowsHtml;
+  bindRanglisteRows();
+}
+
+function wendeLiveSucheAn(data) {
+  if (!data || !Array.isArray(data.standorte)) return false;
+  LIVE_STANDORTE = data.standorte.slice();
+  LIVE_BY_ID = {};
+  LIVE_STANDORTE.forEach(function (s) {
+    var kid = String(s.kandidat_id || '').toUpperCase();
+    LIVE_BY_ID[kid] = s;
+  });
+  LIVE_NETZ = data.netz || {};
+  aktRadius = Number(LIVE_NETZ.radius_m || 400);
+  if (LIVE_NETZ.gewichte) {
+    aktuelleGewichte = {
+      area: Number(LIVE_NETZ.gewichte.area_weight),
+      pop: Number(LIVE_NETZ.gewichte.population_weight)
+    };
+  }
+  if (LIVE_NETZ.fokus) currentFokus = LIVE_NETZ.fokus;
+
+  // Chips & Erweiterte Einstellungen synchronisieren
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fokus]'), function (btn) {
+    btn.classList.toggle('on', btn.getAttribute('data-fokus') === currentFokus);
+  });
+  var advRad = document.getElementById('adv-rad'), advDist = document.getElementById('adv-dist'),
+      advAw = document.getElementById('adv-aw'), advPw = document.getElementById('adv-pw'),
+      advK = document.getElementById('adv-k'), advFl = document.getElementById('adv-fl');
+  if (advRad) advRad.value = String(Math.round(aktRadius));
+  if (advDist && LIVE_NETZ.min_abstand_m != null) advDist.value = String(Math.round(LIVE_NETZ.min_abstand_m));
+  if (advAw && !isNaN(aktuelleGewichte.area)) advAw.value = String(Math.round(aktuelleGewichte.area));
+  if (advPw && !isNaN(aktuelleGewichte.pop)) advPw.value = String(Math.round(aktuelleGewichte.pop));
+  if (advK && data.parameter && data.parameter.k_vorgabe == null) advK.value = '';
+  if (advFl && data.parameter && data.parameter.min_flaeche_m2 != null) advFl.value = String(Math.round(data.parameter.min_flaeche_m2));
+
+  // Dynamische Marker & Einzugskreise neu zeichnen
+  liveMarkers.clearLayers();
+  liveCircles.clearLayers();
+  LIVE_M = {};
+  LIVE_C = {};
+  LIVE_STANDORTE.forEach(function (s) {
+    var kid = String(s.kandidat_id || '').toUpperCase();
+    var isSel = kid === aktuell;
+    var c = L.circle([s.lat, s.lon], {
+      pane: 'pkreis',
+      radius: aktRadius,
+      color: s.pinned ? '#084C57' : FARBE.vorschlag,
+      weight: isSel ? 3.5 : 2,
+      dashArray: '6 4',
+      fillColor: FARBE.vorschlag,
+      fillOpacity: isSel ? 0.22 : 0.10,
+      interactive: false
+    });
+    c.addTo(liveCircles);
+    LIVE_C[kid] = c;
+
+    var mk = L.marker([s.lat, s.lon], {
+      icon: rankIcon(s.rang, isSel, !!s.pinned),
+      zIndexOffset: 850,
+      title: s.name,
+      alt: s.name
+    });
+    mk.bindTooltip(esc('Rang ' + s.rang + ': ' + s.name + ' (' + kid + ')'), {sticky: true, direction: 'top'});
+    mk.on('click', function (e) {
+      L.DomEvent.stopPropagation(e);
+      oeffneLiveStandort(kid);
+    });
+    mk.addTo(liveMarkers);
+    LIVE_M[kid] = mk;
+  });
+  setzeLiveCircles(true);
+  setzeExtra('stationen', 'k400', false);
+
+  // Ranglisten-Header & Tabelle aktualisieren
+  var rlTitle = document.getElementById('rl-title'), rlIntro = document.getElementById('rl-intro'),
+      rlBatch = document.getElementById('rl-batch-wrap'), rlHint = document.getElementById('rl-hint');
+  if (rlTitle) {
+    rlTitle.innerHTML = 'Rangliste der ' + LIVE_STANDORTE.length + ' Standorte <span class="ki-live-pill">Live aus ' +
+      fmtN(LIVE_NETZ.kandidaten_gesamt_geeignet || 234) + ' Flächen</span>';
+  }
+  if (rlIntro) {
+    rlIntro.innerHTML = '<b>' + esc(LIVE_NETZ.fokus_label || 'Live-Suche') + '</b> · ' +
+      fmtN(LIVE_NETZ.kandidaten_im_pool || 0) + ' geeignete Flächen im Filter · Radius ' +
+      fmtN(aktRadius, 0) + ' m · Mindestabstand ' + fmtN(LIVE_NETZ.min_abstand_m || 200, 0) + ' m.' +
+      (data.hinweis ? '<br><span class="hw">⚠ ' + esc(data.hinweis) + '</span>' : '');
+  }
+  if (rlBatch) rlBatch.hidden = false;
+  if (rlHint) {
+    rlHint.textContent = 'Klick auf eine Zeile oder Nummer öffnet die Detail- und KI-Bewertung. Klick auf die Karte setzt einen Prüf-Pin.';
+  }
+  renderLiveTableRows();
+
+  // Abdeckungstabelle aktualisieren
+  var cmpBtn = document.getElementById('cmp-btn-netz'), cmpHFl = document.getElementById('cmp-h-fl'),
+      cmpNFl = document.getElementById('cmp-n-fl'), cmpHEw = document.getElementById('cmp-h-ew'),
+      cmpNEw = document.getElementById('cmp-n-ew'), cmpHint = document.getElementById('cmp-hint');
+  if (cmpBtn) {
+    cmpBtn.textContent = 'Mit Netz (' + LIVE_STANDORTE.length + ' Standorte)';
+    cmpBtn.title = fmtN(aktRadius, 0) + '-m-Kreise der ' + LIVE_STANDORTE.length + ' gefundenen Standorte (blau)';
+  }
+  if (cmpHFl && LIVE_NETZ.bestand_flaeche_pct != null) cmpHFl.textContent = fmtN(LIVE_NETZ.bestand_flaeche_pct, 1) + ' %';
+  if (cmpNFl && LIVE_NETZ.abdeckung_flaeche_pct != null) cmpNFl.textContent = fmtN(LIVE_NETZ.abdeckung_flaeche_pct, 1) + ' %';
+  if (cmpHEw && LIVE_NETZ.bestand_einwohner_pct != null) cmpHEw.textContent = fmtN(LIVE_NETZ.bestand_einwohner_pct, 1) + ' %';
+  if (cmpNEw && LIVE_NETZ.abdeckung_einwohner_pct != null) cmpNEw.textContent = fmtN(LIVE_NETZ.abdeckung_einwohner_pct, 1) + ' %';
+  if (cmpHint) {
+    cmpHint.textContent = 'Anteil der Innenstadt (ISEK-Gebiet, rekonstruiert) innerhalb von ' + fmtN(aktRadius, 0) +
+      ' m Luftlinie; Einwohner nach Zensus 2022. Bestand laut OSM-Hinweis.';
+  }
+
+  legendeAktualisieren();
+  syncVergleich();
+
+  if (aktuell && !karteEl.hidden) {
+    if (LIVE_BY_ID[aktuell]) {
+      karteEl.innerHTML = karteHtmlLive(LIVE_BY_ID[aktuell]);
+      document.getElementById('kx').addEventListener('click', schliesseKarte);
+      renderKiUrteilLive(LIVE_BY_ID[aktuell]);
+    } else {
+      schliesseKarte();
+    }
+  }
+  return true;
+}
+
+function wendeRangfolgeAn(data) {
+  if (!data || !Array.isArray(data.rangfolge)) return false;
+  if (data.gewichte) {
+    aktuelleGewichte = {
+      area: Number(data.gewichte.area_weight),
+      pop: Number(data.gewichte.population_weight)
+    };
+  }
+  var tbody = P.querySelector('.rl tbody');
+  if (!tbody) return false;
+  var rowsHtml = '';
+  data.rangfolge.forEach(function (item) {
+    var kid = String(item.kandidat_id || '').toUpperCase();
+    var v = VBKID[kid] || (item.vorschlag_id ? VBID[item.vorschlag_id] : null);
+    var vid = v ? v.id : (item.vorschlag_id || '');
+    var bp = item.beitrag_pp_anzeige != null ? item.beitrag_pp_anzeige : item.beitrag_pp;
+    if (v) {
+      v.rang = item.rang;
+      v.abdeckung_pp = bp;
+      v.gleichstand = !!item.gleichstand;
+      v.flaechenverlust_pp = item.flaechenverlust_pp;
+      v.einwohnerverlust_pp = item.einwohnerverlust_pp;
+    }
+    if (vid && RANKM[vid]) {
+      RANKM[vid].rang = item.rang;
+      RANKM[vid].m.setIcon(rankIcon(item.rang, vid === aktuell));
+    }
+    var deltaHtml = '';
+    if (item.alter_rang != null && item.rang != null && item.rang !== item.alter_rang) {
+      deltaHtml = item.rang < item.alter_rang
+        ? '<span class="ki-delta up">↑ von ' + esc(item.alter_rang) + '</span>'
+        : '<span class="ki-delta dn">↓ von ' + esc(item.alter_rang) + '</span>';
+    }
+    var tieHtml = item.gleichstand ? '<span class="ki-tie">Gleichstand</span>' : '';
+    var nm = v ? v.name : item.name;
+    var fl = item.flaeche_m2 != null ? item.flaeche_m2 : (v ? v.flaeche_m2 : 0);
+    var ew = item.einwohner_400m != null ? item.einwohner_400m : (v ? v.einwohner_400m : 0);
+    rowsHtml += '<tr tabindex="0" role="button" data-v="' + esc(vid) + '" class="' + (vid === aktuell ? 'sel' : '') + '" title="Klick: auf Standort zoomen und Bewertung öffnen">' +
+      '<td><span class="rk">' + esc(item.rang) + '</span></td>' +
+      '<td>' + esc(nm) + tieHtml + deltaHtml + '</td>' +
+      '<td class="r">' + fmtN(fl) + ' m²</td>' +
+      '<td class="r">' + fmtN(ew) + '</td>' +
+      '<td class="r">' + (bp != null ? '+' + fmtN(bp, 1) + ' pp' : '–') + '</td></tr>';
+  });
+  tbody.innerHTML = rowsHtml;
+  bindRanglisteRows();
+  if (aktuell && VBID[aktuell] && !karteEl.hidden) {
+    karteEl.innerHTML = karteHtml(VBID[aktuell]);
+    document.getElementById('kx').addEventListener('click', schliesseKarte);
+    renderKiUrteil(VBID[aktuell]);
+  }
+  return true;
+}
+
+function setzeKiStep(nr, cls) {
+  var el = document.getElementById('ki-st-' + nr);
+  if (el) el.className = 'ki-step' + (cls ? ' ' + cls : '');
+}
+function resetKiSteps() {
+  setzeKiStep(1, ''); setzeKiStep(2, ''); setzeKiStep(3, '');
+}
+function renderErlaeuterung(d) {
+  var h = '<div class="ki-erl"><b>Erläuterung' + (d.modell ? ' <small class="kr">(' + esc(d.modell) + ')</small>' : '') + ':</b><br>' + esc(d.text || '');
+  if (d.mit_dokumentbelegen && d.belege && d.belege.length) {
+    h += '<ul class="ki-cit">';
+    d.belege.forEach(function (b) {
+      h += '<li>' + chip(kiBelegStatus(b.status)) + ' <b>' + esc(b.file_name || b.quelle_id || 'Beleg') + '</b>' +
+        (b.source ? ' – ' + esc(b.source) : '') + '</li>';
+    });
+    h += '</ul>';
+  } else {
+    h += '<div class="kr" style="margin-top:4px">Hinweis: ' + esc(d.hinweis || 'ohne Dokumentbelege') + '</div>';
+  }
+  return h + '</div>';
+}
+
+function renderPinBanner() {
+  var el = document.getElementById('ki-pin-banner');
+  if (!el) return;
+  if (!activePinLabel && !activePinnedIds.length && !activePinnedPoint) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML = '<span><b>Pin im Netz fixiert:</b> ' + esc(activePinLabel || activePinnedIds.join(', ')) + '</span>' +
+    '<button type="button" class="ki-btn sec" id="ki-pin-clear" style="padding:2px 7px;font-size:11px">Pin lösen</button>';
+  var clr = document.getElementById('ki-pin-clear');
+  if (clr) {
+    clr.addEventListener('click', function () {
+      activePinnedIds = [];
+      activePinnedPoint = null;
+      activePinLabel = '';
+      renderPinBanner();
+      starteLiveSucheLokal({fokus: currentFokus});
+    });
+  }
+}
+
+function starteLiveSucheLokal(opts) {
+  opts = opts || {};
+  var fokus = opts.fokus || currentFokus || 'ausgewogen';
+  currentFokus = fokus;
+  var out = document.getElementById('ki-rank-out');
+  var steps = document.getElementById('ki-steps');
+  if (steps) steps.hidden = true;
+  resetKiSteps();
+  if (liveSearchCtrl) { try { liveSearchCtrl.abort(); } catch (e) {} }
+  liveSearchCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+
+  var payload = {
+    fokus: fokus,
+    k: opts.k !== undefined ? opts.k : null,
+    area_weight: opts.area_weight !== undefined ? opts.area_weight : null,
+    population_weight: opts.population_weight !== undefined ? opts.population_weight : null,
+    radius_m: opts.radius_m !== undefined ? opts.radius_m : aktRadius,
+    min_abstand_m: opts.min_abstand_m !== undefined ? opts.min_abstand_m : (LIVE_NETZ && LIVE_NETZ.min_abstand_m != null ? LIVE_NETZ.min_abstand_m : 200),
+    min_flaeche_m2: opts.min_flaeche_m2 !== undefined ? opts.min_flaeche_m2 : null,
+    micro_depot_only: opts.micro_depot_only !== undefined ? !!opts.micro_depot_only : (fokus === 'micro_depot'),
+    pinned_kandidat_ids: activePinnedIds,
+    pinned_point: activePinnedPoint
+  };
+
+  if (out) out.innerHTML = '<div class="hint">Suche optimale Standorte aus 234 geeigneten Flächen…</div>';
+
+  return fetch('/api/hubs/suchen/lokal', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload),
+    signal: liveSearchCtrl ? liveSearchCtrl.signal : undefined
+  }).then(function (res) {
+    return res.json().catch(function () { return {}; }).then(function (d) {
+      if (!res.ok) {
+        if (out) out.innerHTML = '<div class="banner"><b>Hinweis:</b> ' + esc(d.rueckfrage || d.fehler || ('HTTP ' + res.status)) + '</div>';
+        return null;
+      }
+      wendeLiveSucheAn(d);
+      if (out && d.netz) {
+        out.innerHTML = '<div class="hint"><b>' + esc(d.netz.fokus_label) + ':</b> ' + d.netz.k_gewaehlt +
+          ' Standorte · Abdeckung <b>' + fmtN(d.netz.abdeckung_flaeche_pct, 1) + ' % Fläche</b> / <b>' +
+          fmtN(d.netz.abdeckung_einwohner_pct, 1) + ' % Einwohner</b>.</div>';
+      }
+      return d;
+    });
+  }).catch(function (err) {
+    if (err && err.name === 'AbortError') return null;
+    if (out) out.innerHTML = '<div class="ki-err"><b>Fehler bei der Live-Suche:</b> ' + esc(err && err.message ? err.message : String(err)) + '</div>';
+    return null;
+  });
+}
+
+function starteLiveSucheKi(auftrag) {
+  var out = document.getElementById('ki-rank-out');
+  var steps = document.getElementById('ki-steps');
+  var runBtn = document.getElementById('ki-run');
+  if (!out) return;
+  if (sseController) { try { sseController.abort(); } catch (e) {} }
+  sseController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  if (steps) steps.hidden = false;
+  resetKiSteps();
+  setzeKiStep(1, 'act');
+  out.innerHTML = '<div class="hint">Übersetze deinen Wunsch für die Live-Suche…</div>';
+  if (runBtn) runBtn.disabled = true;
+
+  function fertigKnopf() {
+    if (runBtn) runBtn.disabled = false;
+  }
+  function handleSseEvent(evName, payload) {
+    if (evName === 'parameter') {
+      setzeKiStep(1, 'done');
+      setzeKiStep(2, 'act');
+      out.innerHTML = '<div class="hint">Erkannt: <b>' + esc(payload.kurzbeschreibung || payload.fokus_label || 'Live-Suche') + '</b> (' + esc(payload.modell || 'KI') + ').</div>';
+    } else if (evName === 'ergebnis') {
+      setzeKiStep(2, 'done');
+      setzeKiStep(3, 'act');
+      wendeLiveSucheAn(payload);
+    } else if (evName === 'erlaeuterung') {
+      setzeKiStep(3, 'done');
+      out.innerHTML = renderErlaeuterung(payload);
+    } else if (evName === 'rueckfrage') {
+      setzeKiStep(1, 'err');
+      out.innerHTML = '<div class="banner"><b>Rückfrage:</b> ' + esc(payload.nachricht || 'Suchwunsch bitte präzisieren.') + '</div>';
+    } else if (evName === 'fehler') {
+      setzeKiStep(1, 'err');
+      out.innerHTML = '<div class="ki-err"><b>KI-Fehler:</b> ' + esc(payload.fehler || 'Unbekannter Fehler') + '<br>Nutze alternativ die Ziel-Buttons oben oder die erweiterten Einstellungen.</div>';
+    } else if (evName === 'fertig') {
+      fertigKnopf();
+    }
+  }
+  function processBlock(block) {
+    var lines = block.split('\n'), evName = 'message', dataLines = [];
+    lines.forEach(function (ln) {
+      if (ln.indexOf('event:') === 0) evName = ln.slice(6).trim();
+      else if (ln.indexOf('data:') === 0) dataLines.push(ln.slice(5).trim());
+    });
+    if (!dataLines.length) return;
+    try {
+      handleSseEvent(evName, JSON.parse(dataLines.join('\n')));
+    } catch (e) {}
+  }
+
+  fetch('/api/hubs/suchen', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      auftrag: auftrag,
+      pinned_kandidat_ids: activePinnedIds,
+      pinned_point: activePinnedPoint
+    }),
+    signal: sseController ? sseController.signal : undefined
+  }).then(function (res) {
+    if (!res.ok) {
+      return res.json().catch(function () { return {}; }).then(function (d) {
+        throw new Error(d.fehler || d.rueckfrage || ('HTTP ' + res.status));
+      });
+    }
+    if (!res.body || !res.body.getReader) {
+      return res.text().then(function (txt) {
+        txt.replace(/\r\n/g, '\n').split('\n\n').forEach(processBlock);
+        fertigKnopf();
+      });
+    }
+    var reader = res.body.getReader(), decoder = new TextDecoder('utf-8'), buf = '';
+    function pump() {
+      return reader.read().then(function (chunk) {
+        if (chunk.done) {
+          buf += decoder.decode();
+          if (buf.trim()) processBlock(buf.replace(/\r\n/g, '\n'));
+          fertigKnopf();
+          return;
+        }
+        buf += decoder.decode(chunk.value, {stream: true}).replace(/\r\n/g, '\n');
+        var idx;
+        while ((idx = buf.indexOf('\n\n')) !== -1) {
+          var block = buf.slice(0, idx);
+          buf = buf.slice(idx + 2);
+          if (block.trim()) processBlock(block);
+        }
+        return pump();
+      });
+    }
+    return pump();
+  }).catch(function (err) {
+    if (err && err.name === 'AbortError') return;
+    setzeKiStep(1, 'err');
+    out.innerHTML = '<div class="ki-err"><b>Verbindungsfehler:</b> ' + esc(err && err.message ? err.message : String(err)) + '</div>';
+    fertigKnopf();
+  });
+}
+
+function starteBatchDecision1() {
+  if (batchRunning || !LIVE_STANDORTE.length) return;
+  batchRunning = true;
+  var btn = document.getElementById('ki-batch-btn'), statusEl = document.getElementById('rl-batch-status');
+  if (btn) btn.disabled = true;
+  var list = LIVE_STANDORTE.slice(), idx = 0;
+  function next() {
+    if (idx >= list.length) {
+      batchRunning = false;
+      if (btn) btn.disabled = false;
+      if (statusEl) statusEl.textContent = 'Alle ' + list.length + ' Standorte geprüft.';
+      return;
+    }
+    var s = list[idx++], kid = String(s.kandidat_id || '').toUpperCase();
+    if (statusEl) statusEl.textContent = 'Prüfe ' + idx + '/' + list.length + ' (' + kid + ')…';
+    var cached = kiUrteilCache[kid];
+    if (cached && cached.data && !cached.data.fehler) {
+      renderLiveTableRows();
+      next();
+      return;
+    }
+    var cur = {loading: true, data: null, error: null, mit_rag: false};
+    kiUrteilCache[kid] = cur;
+    var req = (kid === 'PIN-1')
+      ? fetch('/api/pin/pruefen', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({lat: s.lat, lon: s.lon, radius_m: aktRadius, mit_ki: true, profil: (LIVE_NETZ && LIVE_NETZ.profil) || 'paketstation_m'})
+        }).then(function (r) { return r.json().then(function (d) { return d.bewertung || d; }); })
+      : fetch('/api/standortbewertung', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({kandidat_id: kid, profil: (LIVE_NETZ && LIVE_NETZ.profil) || 'paketstation_m', mit_rag: false})
+        }).then(function (r) { return r.json(); });
+    req.then(function (d) {
+      cur.loading = false;
+      cur.data = d;
+      cur.error = null;
+      renderLiveTableRows();
+      if (aktuell === kid && LIVE_BY_ID[kid]) renderKiUrteilLive(LIVE_BY_ID[kid]);
+      next();
+    }).catch(function (err) {
+      cur.loading = false;
+      cur.error = err && err.message ? err.message : String(err);
+      next();
+    });
+  }
+  next();
+}
+
+function renderKiRanking() {
+  var box = document.getElementById('ki-ranking');
+  if (!box) return;
+  if (!kiAktiv) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="ki-head"><h4>Hub-Suche für die Innenstadt</h4><span class="ki-live-pill">Live · ' + fmtN((kiStatus && kiStatus.pool_234_anzahl) || 234) + ' Flächen</span></div>' +
+    '<div class="ki-chips">' +
+      '<button type="button" class="ki-chip on" data-fokus="ausgewogen">Ausgewogen<small>Fläche &amp; Einwohner</small></button>' +
+      '<button type="button" class="ki-chip" data-fokus="menschen">Viele Menschen<small>Dichte Wohngebiete</small></button>' +
+      '<button type="button" class="ki-chip" data-fokus="flaeche">Ganze Fläche<small>Überall kurze Wege</small></button>' +
+      '<button type="button" class="ki-chip" data-fokus="micro_depot">Micro-Depots<small>Große Flächen ≥ 600 m²</small></button>' +
+    '</div>' +
+    '<label for="ki-auftrag" style="display:block;font-size:11.5px;color:#34475b;margin-top:4px">Oder beschreibe deinen Wunsch (KI):</label>' +
+    '<div class="ki-ask">' +
+      '<input type="text" id="ki-auftrag" class="ki-in" placeholder="z. B. Finde 4 Standorte für möglichst viele Einwohner">' +
+      '<button type="button" class="ki-btn" id="ki-run">Live suchen</button>' +
+    '</div>' +
+    '<div class="ki-steps" id="ki-steps" hidden aria-live="polite">' +
+      '<div class="ki-step" id="ki-st-1">1. Wunsch verstehen</div>' +
+      '<div class="ki-step" id="ki-st-2">2. Live aus 234 Flächen</div>' +
+      '<div class="ki-step" id="ki-st-3">3. Belege &amp; Erklärung</div>' +
+    '</div>' +
+    '<div id="ki-pin-banner" class="ki-pin-bar" hidden></div>' +
+    '<div id="ki-rank-out"></div>' +
+    '<details class="ki-adv"><summary>Erweiterte Einstellungen (optional)</summary>' +
+      '<div class="ki-adv-grid">' +
+        '<label>Anzahl Standorte<select id="adv-k"><option value="">automatisch (3–8)</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>' +
+        '<label>Radius (m)<input type="number" id="adv-rad" min="100" max="2000" step="50" value="400"></label>' +
+        '<label>Mindestabstand (m)<input type="number" id="adv-dist" min="0" max="2000" step="50" value="200"></label>' +
+        '<label>Mindestfläche (m²)<input type="number" id="adv-fl" min="0" step="50" value="200" placeholder="200"></label>' +
+        '<label>Gewicht Fläche (%)<input type="number" id="adv-aw" min="0" max="100" step="5" value="60"></label>' +
+        '<label>Gewicht Einwohner (%)<input type="number" id="adv-pw" min="0" max="100" step="5" value="40"></label>' +
+      '</div>' +
+      '<button type="button" class="ki-btn sec" id="adv-run">Mit Einstellungen live berechnen</button>' +
+    '</details>';
+
+  Array.prototype.forEach.call(box.querySelectorAll('[data-fokus]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-fokus');
+      starteLiveSucheLokal({fokus: f, micro_depot_only: f === 'micro_depot'});
+    });
+  });
+  var auftragEl = document.getElementById('ki-auftrag');
+  document.getElementById('ki-run').addEventListener('click', function () {
+    starteLiveSucheKi(auftragEl.value);
+  });
+  auftragEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); starteLiveSucheKi(auftragEl.value); }
+  });
+  document.getElementById('adv-run').addEventListener('click', function () {
+    var kStr = document.getElementById('adv-k').value;
+    var flStr = document.getElementById('adv-fl').value;
+    starteLiveSucheLokal({
+      fokus: currentFokus,
+      k: kStr ? Number(kStr) : null,
+      radius_m: Number(document.getElementById('adv-rad').value),
+      min_abstand_m: Number(document.getElementById('adv-dist').value),
+      min_flaeche_m2: flStr !== '' ? Number(flStr) : null,
+      area_weight: Number(document.getElementById('adv-aw').value),
+      population_weight: Number(document.getElementById('adv-pw').value),
+      micro_depot_only: currentFokus === 'micro_depot'
+    });
+  });
+  var batchBtn = document.getElementById('ki-batch-btn');
+  if (batchBtn) batchBtn.addEventListener('click', starteBatchDecision1);
+  renderPinBanner();
+}
+
+function initKi() {
+  if (!isLocalHttp) return;
+  fetch('/api/status').then(function (res) {
+    if (!res.ok) return null;
+    return res.json();
+  }).then(function (d) {
+    if (d && d.ok === true) {
+      kiStatus = d;
+      kiAktiv = true;
+      // Statische 5-Punkte-Referenzebene im Live-Modus ausblenden (unter "Weitere Ebenen" zuschaltbar)
+      var cbVor = P.querySelector('[data-l="vorschlag"]');
+      if (cbVor) {
+        cbVor.checked = false;
+        var nmEl = cbVor.closest('.lr') && cbVor.closest('.lr').querySelector('.nm');
+        if (nmEl) nmEl.textContent = 'Referenznetz Team (5 Standorte, vorab)';
+      }
+      schalte('vorschlag', false);
+      liveMarkers.addTo(map);
+      liveCircles.addTo(map);
+      renderKiRanking();
+      starteLiveSucheLokal({fokus: 'ausgewogen'});
+    }
+  }).catch(function () {});
+}
+initKi();
+
+window.__hubkarte = {map: map, LAY: LAY, STAT: STAT, VORS: VORS, VB: VB, bewertung: bewertung, oeffneKarte: oeffneKarte, oeffneLiveStandort: oeffneLiveStandort, schliesseKarte: schliesseKarte, geheZu: geheZu, vergleich: vergleich, setzeRangfolge: wendeRangfolgeAn, setzeLiveErgebnis: wendeLiveSucheAn, sucheLive: starteLiveSucheLokal, istKiAktiv: function () { return kiAktiv; }};
 document.getElementById('bzu').addEventListener('click', function () { panelEl.classList.toggle('zu'); });
 
 /* Quellen-Modal */
