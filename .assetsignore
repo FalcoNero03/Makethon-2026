@@ -1,0 +1,10 @@
+.git/
+.gitignore
+.assetsignore
+wrangler.jsonc
+build.py
+holen.py
+vorlage.html
+README.md
+offen.md
+rohdaten/
