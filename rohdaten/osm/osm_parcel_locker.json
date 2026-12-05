@@ -1,0 +1,1240 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-04T23:17:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 4322960886,
+  "lat": 51.7077139,
+  "lon": 7.8328279,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2025-02",
+    "display": "yes",
+    "name": "DHL Packstation",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59073",
+    "ref": "122",
+    "short_name": "DHL"
+  }
+},
+{
+  "type": "node",
+  "id": 4338982027,
+  "lat": 51.6730407,
+  "lon": 7.8265167,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2025-07-27",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "121"
+  }
+},
+{
+  "type": "node",
+  "id": 7401089452,
+  "lat": 51.6435932,
+  "lon": 7.8467271,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2026-07-15",
+    "covered": "no",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59069",
+    "ref": "129",
+    "type": "cabinet"
+  }
+},
+{
+  "type": "node",
+  "id": 7556897884,
+  "lat": 51.6620331,
+  "lon": 7.7419648,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2026-10-21",
+    "covered": "yes",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59077",
+    "ref": "143"
+  }
+},
+{
+  "type": "node",
+  "id": 7823721710,
+  "lat": 51.7039506,
+  "lon": 7.8300266,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59073",
+    "ref": "150"
+  }
+},
+{
+  "type": "node",
+  "id": 7977823084,
+  "lat": 51.6696487,
+  "lon": 7.7847556,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2021-11-05",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59067",
+    "ref": "144"
+  }
+},
+{
+  "type": "node",
+  "id": 8062557179,
+  "lat": 51.6630749,
+  "lon": 7.7558870,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2024-02-19",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59077",
+    "ref": "159",
+    "type": "cabinet"
+  }
+},
+{
+  "type": "node",
+  "id": 8174084680,
+  "lat": 51.6937945,
+  "lon": 7.8070686,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "136"
+  }
+},
+{
+  "type": "node",
+  "id": 8809136086,
+  "lat": 51.7167671,
+  "lon": 7.8200199,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59073",
+    "ref": "131"
+  }
+},
+{
+  "type": "node",
+  "id": 9165539754,
+  "lat": 51.7020108,
+  "lon": 7.8180861,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59073",
+    "ref": "185"
+  }
+},
+{
+  "type": "node",
+  "id": 9208583506,
+  "lat": 51.6681241,
+  "lon": 7.8180002,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "160",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9208583507,
+  "lat": 51.6611171,
+  "lon": 7.8333183,
+  "tags": {
+    "amenity": "parcel_locker",
+    "check_date": "2024-10-18",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "154"
+  }
+},
+{
+  "type": "node",
+  "id": 9208584320,
+  "lat": 51.6952883,
+  "lon": 7.8243537,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59073",
+    "ref": "208"
+  }
+},
+{
+  "type": "node",
+  "id": 9208584350,
+  "lat": 51.6912238,
+  "lon": 7.8097273,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "215"
+  }
+},
+{
+  "type": "node",
+  "id": 9208584351,
+  "lat": 51.6891332,
+  "lon": 7.8026654,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "212"
+  }
+},
+{
+  "type": "node",
+  "id": 9210439451,
+  "lat": 51.6608862,
+  "lon": 7.7361201,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2026-08-01",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59077",
+    "ref": "188"
+  }
+},
+{
+  "type": "node",
+  "id": 9210439453,
+  "lat": 51.6629689,
+  "lon": 7.7580837,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Amazon Hub",
+    "brand:wikidata": "Q100274430",
+    "indoor": "no",
+    "name": "Masha",
+    "operator": "Amazon",
+    "parcel_pickup": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9278569722,
+  "lat": 51.7395724,
+  "lon": 7.8777672,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59229",
+    "ref": "206"
+  }
+},
+{
+  "type": "node",
+  "id": 9353746814,
+  "lat": 51.6455533,
+  "lon": 7.7544386,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "name": "DHL Packstation 193",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59077",
+    "ref": "193"
+  }
+},
+{
+  "type": "node",
+  "id": 9410644066,
+  "lat": 51.6945898,
+  "lon": 7.7505172,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "Amazon",
+    "parcel_pickup": "yes",
+    "ref": "Jascha"
+  }
+},
+{
+  "type": "node",
+  "id": 9431588603,
+  "lat": 51.6982480,
+  "lon": 7.7713100,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59075",
+    "ref": "207"
+  }
+},
+{
+  "type": "node",
+  "id": 9431588604,
+  "lat": 51.6958107,
+  "lon": 7.7738117,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59075",
+    "ref": "222"
+  }
+},
+{
+  "type": "node",
+  "id": 9466147167,
+  "lat": 51.6909509,
+  "lon": 7.8701062,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "Amazon",
+    "parcel_pickup": "yes",
+    "ref": "Koa",
+    "website": "https://amazon.de/lockerkoa",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9505780228,
+  "lat": 51.7483590,
+  "lon": 7.8908460,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59229",
+    "ref": "251"
+  }
+},
+{
+  "type": "node",
+  "id": 9505780233,
+  "lat": 51.7471945,
+  "lon": 7.8996225,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "Yoursafe24",
+    "parcel_pickup": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9579017379,
+  "lat": 51.6905939,
+  "lon": 7.9493279,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59071",
+    "ref": "186"
+  }
+},
+{
+  "type": "node",
+  "id": 9579017415,
+  "lat": 51.6919222,
+  "lon": 7.8658941,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Amazon Hub",
+    "brand:wikidata": "Q100274430",
+    "check_date": "2025-01-08",
+    "name": "Margitta",
+    "operator": "Amazon",
+    "parcel_pickup": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9579017419,
+  "lat": 51.6830935,
+  "lon": 7.8132454,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2025-12-27",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "216"
+  }
+},
+{
+  "type": "node",
+  "id": 9664050457,
+  "lat": 51.6158615,
+  "lon": 7.9652086,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59514",
+    "ref": "192"
+  }
+},
+{
+  "type": "node",
+  "id": 9703712399,
+  "lat": 51.6433456,
+  "lon": 7.8442574,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Amazon Hub",
+    "brand:wikidata": "Q100274430",
+    "check_date": "2026-07-15",
+    "operator": "Amazon",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "Haus"
+  }
+},
+{
+  "type": "node",
+  "id": 9796584722,
+  "lat": 51.6580144,
+  "lon": 7.8534939,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2026-12-02",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59069",
+    "ref": "232"
+  }
+},
+{
+  "type": "node",
+  "id": 9853269303,
+  "lat": 51.6482462,
+  "lon": 7.7611582,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2026-02-07",
+    "name": "DHL Packstation 194",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59077",
+    "ref": "194"
+  }
+},
+{
+  "type": "node",
+  "id": 10042708418,
+  "lat": 51.6651400,
+  "lon": 7.8282590,
+  "tags": {
+    "addr:housenumber": "2",
+    "addr:street": "Ökonomierat-Peitzmeier-Platz",
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2025-07-30",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "226"
+  }
+},
+{
+  "type": "node",
+  "id": 11151089203,
+  "lat": 51.6746855,
+  "lon": 7.8731404,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2025-11-18",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59071",
+    "ref": "189"
+  }
+},
+{
+  "type": "node",
+  "id": 11151089232,
+  "lat": 51.6864893,
+  "lon": 7.8863228,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2026-11-29",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59071",
+    "ref": "187"
+  }
+},
+{
+  "type": "node",
+  "id": 11691252679,
+  "lat": 51.6596654,
+  "lon": 7.7806569,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59067",
+    "ref": "223"
+  }
+},
+{
+  "type": "node",
+  "id": 11847794066,
+  "lat": 51.7037927,
+  "lon": 7.7575114,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59075",
+    "ref": "256"
+  }
+},
+{
+  "type": "node",
+  "id": 11847812061,
+  "lat": 51.7079494,
+  "lon": 7.8342866,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "Amazon",
+    "parcel_pickup": "yes",
+    "ref": "friderik"
+  }
+},
+{
+  "type": "node",
+  "id": 11987675724,
+  "lat": 51.6949730,
+  "lon": 7.8208485,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "218"
+  }
+},
+{
+  "type": "node",
+  "id": 11987676702,
+  "lat": 51.6879906,
+  "lon": 7.8027971,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "217"
+  }
+},
+{
+  "type": "node",
+  "id": 11989851230,
+  "lat": 51.6297386,
+  "lon": 7.8482467,
+  "tags": {
+    "amenity": "parcel_locker",
+    "app_operated": "only",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2025-02-17",
+    "display": "no",
+    "label_printer": "no",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "230"
+  }
+},
+{
+  "type": "node",
+  "id": 11989851231,
+  "lat": 51.6714988,
+  "lon": 7.8375729,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "display": "no",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "229"
+  }
+},
+{
+  "type": "node",
+  "id": 11989851232,
+  "lat": 51.6687783,
+  "lon": 7.7949996,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "228"
+  }
+},
+{
+  "type": "node",
+  "id": 11989851233,
+  "lat": 51.6706085,
+  "lon": 7.8175578,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "227"
+  }
+},
+{
+  "type": "node",
+  "id": 11989851234,
+  "lat": 51.6672617,
+  "lon": 7.7630689,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "225"
+  }
+},
+{
+  "type": "node",
+  "id": 11989851235,
+  "lat": 51.6666540,
+  "lon": 7.7822869,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "224"
+  }
+},
+{
+  "type": "node",
+  "id": 11989851236,
+  "lat": 51.6884082,
+  "lon": 7.7940973,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2025-01",
+    "display": "no",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "221"
+  }
+},
+{
+  "type": "node",
+  "id": 11989851237,
+  "lat": 51.6951087,
+  "lon": 7.8075175,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59065",
+    "ref": "219"
+  }
+},
+{
+  "type": "node",
+  "id": 11989889684,
+  "lat": 51.6420999,
+  "lon": 7.7834772,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Poststation",
+    "brand:wikidata": "Q123120984",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "701"
+  }
+},
+{
+  "type": "node",
+  "id": 11989889685,
+  "lat": 51.7100952,
+  "lon": 7.7611905,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "257"
+  }
+},
+{
+  "type": "node",
+  "id": 11989889686,
+  "lat": 51.6963466,
+  "lon": 7.7517822,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "255"
+  }
+},
+{
+  "type": "node",
+  "id": 11989889687,
+  "lat": 51.6878066,
+  "lon": 7.7462078,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "254"
+  }
+},
+{
+  "type": "node",
+  "id": 11989889688,
+  "lat": 51.6950087,
+  "lon": 7.7605081,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "description": "Die Packstation befindet sich im Inneren des Einkaufsgebäudes, im Bereich vor Rewe / beim Durchgang zur Apotheke.",
+    "display": "yes",
+    "location": "indoor",
+    "opening_hours": "Mo-Sa 07:00-20:00",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59075",
+    "ref": "253"
+  }
+},
+{
+  "type": "node",
+  "id": 11989889689,
+  "lat": 51.6740494,
+  "lon": 7.8420921,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "235"
+  }
+},
+{
+  "type": "node",
+  "id": 11989889690,
+  "lat": 51.6688829,
+  "lon": 7.8227692,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2026-07-07",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "234"
+  }
+},
+{
+  "type": "node",
+  "id": 11989889691,
+  "lat": 51.6456590,
+  "lon": 7.8428576,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "check_date": "2026-07-15",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59063",
+    "ref": "233"
+  }
+},
+{
+  "type": "node",
+  "id": 12031643319,
+  "lat": 51.6706347,
+  "lon": 7.7759298,
+  "tags": {
+    "amenity": "parcel_locker",
+    "operator": "Amazon",
+    "parcel_pickup": "yes",
+    "ref": "Iacobus"
+  }
+},
+{
+  "type": "node",
+  "id": 12073850473,
+  "lat": 51.6220653,
+  "lon": 7.9600264,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Poststation",
+    "brand:wikidata": "Q123120984",
+    "colour": "yellow",
+    "description": "DHL Poststation",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "701"
+  }
+},
+{
+  "type": "node",
+  "id": 12212376241,
+  "lat": 51.6706522,
+  "lon": 7.7753115,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Myflexbox",
+    "brand:wikidata": "Q117313525",
+    "description": "Aktuell können hier Pakete von UPS abgeholt/versendet/retourniert werden. Den Informationen auf dem Display zufolge werden diese Services für FedEx- und GLS-Pakete derzeit noch nicht angeboten, offensichtlich ist dies jedoch geplant.",
+    "display": "yes",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "#462 Friesenstraße 30"
+  }
+},
+{
+  "type": "node",
+  "id": 12255390591,
+  "lat": 51.7053077,
+  "lon": 7.8372107,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Myflexbox",
+    "brand:wikidata": "Q117313525",
+    "display": "yes",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "#463 Jahnstraße 2"
+  }
+},
+{
+  "type": "node",
+  "id": 12255390592,
+  "lat": 51.6701410,
+  "lon": 7.7395393,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Myflexbox",
+    "brand:wikidata": "Q117313525",
+    "display": "yes",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "#410 Mittelstraße7"
+  }
+},
+{
+  "type": "node",
+  "id": 12293536413,
+  "lat": 51.7032026,
+  "lon": 7.8301869,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "display": "no",
+    "name": "DHL Packstation",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59073",
+    "ref": "209",
+    "short_name": "DHL"
+  }
+},
+{
+  "type": "node",
+  "id": 12373746495,
+  "lat": 51.6736796,
+  "lon": 7.8433532,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Myflexbox",
+    "brand:wikidata": "Q117313525",
+    "description": "Pakete empfangen/versenden/retournieren per GLS oder UPS (FedEx soll wohl noch dazukommen)",
+    "display": "yes",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "#384 Bradfordstraße 3 - Hamm"
+  }
+},
+{
+  "type": "node",
+  "id": 12373746499,
+  "lat": 51.6704310,
+  "lon": 7.8390831,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Myflexbox",
+    "brand:wikidata": "Q117313525",
+    "description": "Pakete empfangen/versenden/retournieren per GLS oder UPS (FedEx soll wohl noch dazukommen)",
+    "display": "yes",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "#390 Eschenallee 62 - Hamm"
+  }
+},
+{
+  "type": "node",
+  "id": 12373755998,
+  "lat": 51.6992571,
+  "lon": 7.8329596,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Myflexbox",
+    "brand:wikidata": "Q117313525",
+    "description": "Pakete empfangen/versenden/retournieren per GLS oder UPS (FedEx soll wohl noch dazukommen)",
+    "display": "yes",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "#375 Friedensstraße 12 - Hamm"
+  }
+},
+{
+  "type": "node",
+  "id": 12373756002,
+  "lat": 51.6982517,
+  "lon": 7.8255949,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "myflexbox",
+    "brand:wikidata": "Q117313525",
+    "description": "Pakete empfangen/versenden/retournieren per GLS oder UPS (FedEx soll wohl noch dazukommen)",
+    "display": "yes",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "#380 Maybachstraße 33 - Hamm"
+  }
+},
+{
+  "type": "node",
+  "id": 12431088675,
+  "lat": 51.7440334,
+  "lon": 7.8831290,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Myflexbox",
+    "brand:wikidata": "Q117313525",
+    "description": "Pakete empfangen/versenden/retournieren per GLS oder UPS sowie Pakete empfangen per FedEx",
+    "display": "yes",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "#394 Föhrenweg 1 - Ahlen"
+  }
+},
+{
+  "type": "node",
+  "id": 12607048804,
+  "lat": 51.7092458,
+  "lon": 7.9218574,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DHL Packstation",
+    "brand:wikidata": "Q1766703",
+    "brand:wikipedia": "de:Packstation",
+    "check_date": "2025-02",
+    "display": "no",
+    "opening_hours": "24/7",
+    "operator": "DHL",
+    "operator:wikidata": "Q489815",
+    "operator:wikipedia": "de:DHL",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59229",
+    "ref": "253"
+  }
+},
+{
+  "type": "node",
+  "id": 12620918052,
+  "lat": 51.6888977,
+  "lon": 7.8849361,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Poststation",
+    "display": "yes",
+    "label_printer": "yes",
+    "level": "0",
+    "operator": "DHL",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "postal_code": "59071",
+    "ref": "702"
+  }
+},
+{
+  "type": "node",
+  "id": 13383790071,
+  "lat": 51.6738219,
+  "lon": 7.8241991,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "Myflexbox",
+    "brand:wikidata": "Q117313525",
+    "colour": "white",
+    "indoor": "yes",
+    "name": "Myflexbox",
+    "opening_hours": "24/7",
+    "operator": "Myflexbox",
+    "operator:wikidata": "Q117313525",
+    "parcel_locker:type": "cabinet",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "website": "https://www.myflexbox.com/de-de/"
+  }
+},
+{
+  "type": "node",
+  "id": 14006069004,
+  "lat": 51.6945061,
+  "lon": 7.7347124,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DeinFach",
+    "display_operated": "yes",
+    "label_printer": "no",
+    "operator": "DHL;UPS",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "617"
+  }
+},
+{
+  "type": "node",
+  "id": 14006069008,
+  "lat": 51.7004033,
+  "lon": 7.7456195,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "DeinFach",
+    "display_operated": "yes",
+    "label_printer": "no",
+    "operator": "DHL;UPS",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "ref": "614"
+  }
+}
+
+  ]
+}

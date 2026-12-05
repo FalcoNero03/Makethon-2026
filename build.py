@@ -1,0 +1,1006 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Hub-Karte Hamm: baut ebenen/*.geojson und hub-karte.html neu.
+
+Aufruf (aus dem Projektordner oder von ueberall):
+    python -X utf8 recherche/hub_karte/build.py
+
+Eingaben (alles lokal, kein Netz noetig):
+  rohdaten/                      Abrufe der Stadt Hamm (WFS), OSM (Overpass), hamm.de-Seiten
+  ../../wissensbasis/*.geojson   Kandidaten S-xx, Depots, Innenstadt-Abgrenzung
+  ../freie_bauflaechen_hamm/flaechen.csv   F01-F09 (Inserate/Anbieterangaben)
+  ../hub_vorschlaege/vorschlaege.geojson   Netzvorschlag (anderer Agent, optional)
+  ../hub_vorschlaege/paketstationen_bestand.geojson   Bestandsstationen (optional, bevorzugt)
+Ausgaben:
+  ebenen/*.geojson (WGS84), quellen.csv, hub-karte.html
+
+Nur Python-Standardbibliothek. Neue Rohdaten holt holen.py.
+"""
+import csv
+import datetime
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:  # noqa
+    pass
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+RD = HERE / "rohdaten"
+EB = HERE / "ebenen"
+WB = ROOT / "wissensbasis"
+VOR_DIR = ROOT / "recherche" / "hub_vorschlaege"
+EB.mkdir(exist_ok=True)
+
+HEUTE = "2026-12-05"          # Abrufdatum der Rohdaten (siehe holen.py / README)
+MARKT = (51.681581, 7.819367)  # Referenzpunkt Marktplatz Hamm (A3a-Referenz)
+R_SUCH = 2000.0                # Suchraum-Radius in m (ANNAHME)
+BBOX_OK = (51.6, 51.75, 7.7, 8.0)  # lat_min, lat_max, lon_min, lon_max (Pruefung)
+
+# ------------------------------------------------------------------ Geometrie
+_A = 6378137.0
+_F = 1 / 298.257222101
+_N = _F / (2 - _F)
+_AA = _A / (1 + _N) * (1 + _N ** 2 / 4 + _N ** 4 / 64)
+_ALPHA = [_N / 2 - 2 * _N ** 2 / 3 + 5 * _N ** 3 / 16, 13 * _N ** 2 / 48 - 3 * _N ** 3 / 5, 61 * _N ** 3 / 240]
+_K0, _E0, _LON0 = 0.9996, 500000.0, math.radians(9)
+
+
+def ll2utm(lat, lon):
+    """WGS84 -> ETRS89/UTM32 (Kruegerreihe), Meter."""
+    phi = math.radians(lat)
+    lam = math.radians(lon) - _LON0
+    t = math.sinh(math.atanh(math.sin(phi)) - 2 * math.sqrt(_N) / (1 + _N) * math.atanh(2 * math.sqrt(_N) / (1 + _N) * math.sin(phi)))
+    xi = math.atan2(t, math.cos(lam))
+    eta = math.atanh(math.sin(lam) / math.sqrt(1 + t * t))
+    x = _E0 + _K0 * _AA * (eta + sum(_ALPHA[j] * math.cos(2 * (j + 1) * xi) * math.sinh(2 * (j + 1) * eta) for j in range(3)))
+    y = _K0 * _AA * (xi + sum(_ALPHA[j] * math.sin(2 * (j + 1) * xi) * math.cosh(2 * (j + 1) * eta) for j in range(3)))
+    return x, y
+
+
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371008.8
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(a))
+
+
+def ring_area_utm(ring):
+    pts = [ll2utm(p[1], p[0]) for p in ring]
+    s = 0.0
+    for i in range(len(pts) - 1):
+        s += pts[i][0] * pts[i + 1][1] - pts[i + 1][0] * pts[i][1]
+    return abs(s) / 2.0
+
+
+def polys_of(geom):
+    if not geom:
+        return []
+    if geom["type"] == "Polygon":
+        return [geom["coordinates"]]
+    if geom["type"] == "MultiPolygon":
+        return list(geom["coordinates"])
+    return []
+
+
+def area_m2(geom):
+    tot = 0.0
+    for poly in polys_of(geom):
+        a = ring_area_utm(poly[0])
+        for h in poly[1:]:
+            a -= ring_area_utm(h)
+        tot += a
+    return tot
+
+
+def ring_centroid(ring):
+    a = cx = cy = 0.0
+    for i in range(len(ring) - 1):
+        cr = ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]
+        a += cr
+        cx += (ring[i][0] + ring[i + 1][0]) * cr
+        cy += (ring[i][1] + ring[i + 1][1]) * cr
+    if abs(a) < 1e-14:
+        return sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)
+    a *= 0.5
+    return cx / (6 * a), cy / (6 * a)
+
+
+def centroid(geom):
+    """(lon, lat) des groessten Aussenrings bzw. Punktes."""
+    if geom["type"] == "Point":
+        return tuple(geom["coordinates"])
+    polys = polys_of(geom)
+    best = max(polys, key=lambda p: ring_area_utm(p[0]))
+    return ring_centroid(best[0])
+
+
+def pip_ring(pt, ring):
+    x, y = pt
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi + 1e-300) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
+def pip_geom(pt, geom):
+    for poly in polys_of(geom):
+        if pip_ring(pt, poly[0]) and not any(pip_ring(pt, h) for h in poly[1:]):
+            return True
+    return False
+
+
+def dist_m(c1, c2):
+    """c = (lon, lat)"""
+    return haversine(c1[1], c1[0], c2[1], c2[0])
+
+
+def in_suchraum(lonlat):
+    return haversine(MARKT[0], MARKT[1], lonlat[1], lonlat[0]) <= R_SUCH
+
+
+def vertices(geom):
+    out = []
+    for poly in polys_of(geom):
+        out.extend(poly[0])
+    return out
+
+
+def rnd_coords(c, nd=5):
+    if isinstance(c[0], (int, float)):
+        return [round(c[0], nd), round(c[1], nd)]
+    return [rnd_coords(x, nd) for x in c]
+
+
+def dedupe_ring(ring):
+    out = [ring[0]]
+    for p in ring[1:]:
+        if p != out[-1]:
+            out.append(p)
+    return out if len(out) >= 4 else ring
+
+
+def clean_geom(geom):
+    if geom["type"] == "Point":
+        return {"type": "Point", "coordinates": rnd_coords(geom["coordinates"], 6)}
+    if geom["type"] == "Polygon":
+        return {"type": "Polygon", "coordinates": [dedupe_ring(rnd_coords(r)) for r in geom["coordinates"]]}
+    if geom["type"] == "MultiPolygon":
+        return {"type": "MultiPolygon", "coordinates": [[dedupe_ring(rnd_coords(r)) for r in p] for p in geom["coordinates"]]}
+    return geom
+
+
+def feat(geom, props):
+    return {"type": "Feature", "properties": props, "geometry": clean_geom(geom)}
+
+
+def fc(features):
+    return {"type": "FeatureCollection", "features": features}
+
+
+def load(path):
+    with open(path, encoding="utf-8-sig") as fh:
+        return json.load(fh)
+
+
+def fmt_m2(a):
+    return f"{a:,.0f}".replace(",", ".") + " m²"
+
+
+def fmt_pct(p):
+    return (f"{p:.2f}" if p < 1 else f"{p:.1f}").replace(".", ",") + " %"
+
+
+# ------------------------------------------------------------------ Quellen
+QUELLEN = [
+    # id, titel, herausgeber, url, lizenz, datenstand, ebene, amtlich
+    ("Q01", "basemap.de Web Raster (WMTS, Farbe/Grau)", "BKG / AdV (Bund und Länder)",
+     "https://sgx.geodatenzentrum.de/wmts_basemapde/1.0.0/WMTSCapabilities.xml",
+     "CC BY 4.0, Quellenvermerk © GeoBasis-DE / BKG", "Abruf der Kacheln beim Öffnen (laufend)", "Hintergrundkarte", "ja"),
+    ("Q02", "Digitale Orthophotos NRW (WMS wms_nw_dop)", "Geobasis NRW (Land NRW)",
+     "https://www.wms.nrw.de/geobasis/wms_nw_dop",
+     "Datenlizenz Deutschland – Zero 2.0 (laut WMS-Capabilities)", "Abruf beim Öffnen (laufend)", "Hintergrundkarte (Luftbild)", "ja"),
+    ("Q03", "Stadtplanwerk Ruhr / Stadtplan Hamm digital (WMS spw2_orange)", "RVR (Regionalverband Ruhr) mit Stadt Hamm",
+     "https://geodaten.metropoleruhr.de/spw2/service",
+     "Datenlizenz Deutschland – Namensnennung 2.0; enthält © OpenStreetMap-Mitwirkende (ODbL)", "Abruf beim Öffnen (laufend); CKAN-Metadaten geändert 2026-10-20", "Hintergrundkarte (Stadtplan)", "ja"),
+    ("Q04", "OpenStreetMap-Standardkacheln", "OpenStreetMap-Mitwirkende",
+     "https://www.openstreetmap.org/copyright", "ODbL 1.0 (© OpenStreetMap-Mitwirkende)", "Abruf beim Öffnen (laufend)", "Hintergrundkarte (Alternative)", "nein"),
+    ("Q05", "Tatsächliche Nutzung in Hamm (ALKIS, WFS ax_tatsaechlichenutzung)", "Stadt Hamm, Vermessungs- und Katasteramt",
+     "https://hamm.opendata.ruhr/dataset/tatsachliche-nutzung-in-hamm",
+     "Datenlizenz Deutschland – Namensnennung 2.0 (CKAN-Metadaten)", "CKAN-Metadaten geändert 2025-03-12; WFS-Abruf 2026-12-05 (Objekte bis 2026-12-02 fortgeführt)", "Parkplätze (Stadt Hamm); Fußgängerzonen", "ja"),
+    ("Q06", "Gebäude in Hamm (ALKIS, WFS gebauede)", "Stadt Hamm, Vermessungs- und Katasteramt",
+     "https://hamm.opendata.ruhr/dataset/gebaude-in-hamm",
+     "Datenlizenz Deutschland – Namensnennung 2.0 (CKAN-Metadaten)", "CKAN-Metadaten geändert 2025-03-12; WFS-Abruf 2026-12-05 (Objekte bis 2026-12-02 fortgeführt)", "Parkhäuser/Tiefgaragen (Stadt Hamm)", "ja"),
+    ("Q07", "Adressen der Stadt Hamm (WFS adressen, od_kataster)", "Stadt Hamm, Vermessungs- und Katasteramt",
+     "https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs",
+     "laut WFS-Capabilities „no conditions apply“; zugehöriger CKAN-Datensatz „Gebäude in Hamm“: dl-de/by-2-0", "WFS-Abruf 2026-12-05 (Objekte bis 2026-12-04 fortgeführt)", "Lageverortung Freiflächen und weitere Orte", "ja"),
+    ("Q08", "Aktuelle Baugebiete in der Stadt Hamm (WFS aktuelle_baugebiete)", "Stadt Hamm, Stadtplanungsamt",
+     "https://hamm.opendata.ruhr/dataset/aktuelle-baugebiete-in-der-stadt-hamm",
+     "Datenlizenz Deutschland – Namensnennung 2.0 (CKAN-Metadaten)", "CKAN-Metadaten geändert 2026-03-02; WFS-Abruf 2026-12-05", "Städtische Baugebiete (Wohnbau)", "ja"),
+    ("Q09", "Stadtbezirksgrenzen der Stadt Hamm (WFS Stadtbezirksgrenzen)", "Stadt Hamm, Vermessungs- und Katasteramt",
+     "https://hamm.opendata.ruhr/dataset/stadtbezirksgrenzen-der-stadt-hamm",
+     "Datenlizenz Deutschland – Namensnennung 2.0 (CKAN-Metadaten)", "CKAN-Metadaten geändert 2025-03-11; WFS-Abruf 2026-12-05", "Innenstadt (Stadtbezirk Mitte)", "ja"),
+    ("Q10", "Haltestellen in Hamm (WFS Haltestelle, od_verkehr)", "Stadt Hamm, Stadtplanungsamt",
+     "https://hamm.opendata.ruhr/dataset/haltestellen-in-hamm",
+     "Datenlizenz Deutschland – Namensnennung 2.0 (CKAN-Metadaten)", "CKAN-Metadaten geändert 2026-03-02; WFS-Abruf 2026-12-05", "Weitere Orte (Hbf/ÖPNV)", "ja"),
+    ("Q11", "Parken am Hauptbahnhof (Webseite)", "Stadt Hamm (hamm.de)",
+     "https://www.hamm.de/verkehr/kraftfahrzeuge/parken/parken-am-hauptbahnhof",
+     "keine Lizenz angegeben (© Stadt Hamm); nur Faktenangaben zitiert", "Abruf 2026-12-04 (Seitenstand nicht ausgewiesen)", "Parkhäuser (Öffnungszeiten, Einfahrtshöhe)", "ja"),
+    ("Q12", "Parkplätze und Parkhäuser / Parkleitsystem (Webseite)", "Stadt Hamm (hamm.de)",
+     "https://www.hamm.de/verkehr/kraftfahrzeuge/parken/parkplaetze-und-parkhaeuser",
+     "keine Lizenz angegeben (© Stadt Hamm); nur Faktenangaben zitiert", "Abruf 2026-12-04 (Seitenstand nicht ausgewiesen)", "Parkplätze/Parkhäuser (Kontext: 13 Einrichtungen, knapp 3.000 Plätze im Parkleitsystem)", "ja"),
+    ("Q13", "OpenStreetMap: amenity=parking im Suchraum (Overpass)", "OpenStreetMap-Mitwirkende",
+     "https://overpass-api.de/api/interpreter", "ODbL 1.0 (© OpenStreetMap-Mitwirkende)", "OSM-Datenstand 2026-12-04T23:12Z", "Parkflächen (OSM, Hinweis); Anreicherung Parkplätze/Parkhäuser", "nein"),
+    ("Q14", "OpenStreetMap: amenity=parcel_locker Hamm (Overpass)", "OpenStreetMap-Mitwirkende",
+     "https://overpass-api.de/api/interpreter", "ODbL 1.0 (© OpenStreetMap-Mitwirkende)", "OSM-Datenstand 2026-12-04T23:17Z", "Bestehende Paketstationen (Herkunft der Stationslage; Fallback, falls die Team-Datei fehlt)", "nein"),
+    ("Q15", "OpenStreetMap: landuse=brownfield/greenfield/construction im Suchraum (Overpass)", "OpenStreetMap-Mitwirkende",
+     "https://overpass-api.de/api/interpreter", "ODbL 1.0 (© OpenStreetMap-Mitwirkende)", "OSM-Datenstand 2026-12-04T23:18Z", "Weitere Orte (Brachen, Hinweis)", "nein"),
+    ("Q16", "Innenstadt-Abgrenzungen (ISEK-Programmgebiet, Ringanlagen, Wallring), aus OSM-Straßenachsen rekonstruiert", "Projektteam (Wissensbasis A1)",
+     "wissensbasis/innenstadt.geojson", "ODbL 1.0 (Geometrie aus OSM); Flächenangabe 60 ha laut ISEK Innenstadt 2040 (Stadt Hamm)", "2026-12-04", "Innenstadt", "nein"),
+    ("Q17", "Kandidaten S-01 bis S-19 (15 Standorte) und Steckbriefe", "Projektteam (Wissensbasis A2/A4)",
+     "wissensbasis/kandidaten.geojson", "Projektdaten; Einzelquellen je Kandidat im Popup und in wissensbasis/quellenregister.csv", "2026-12-04", "Kandidaten", "gemischt"),
+    ("Q18", "Depots / vorgelagerte Hubs", "Projektteam (Wissensbasis A3a)",
+     "wissensbasis/depots.geojson", "Projektdaten (Koordinaten überwiegend OSM, teils geschätzt); Einzelquellen im Popup", "2026-12-04", "Depots", "gemischt"),
+    ("Q19", "Freie Bau- und Gewerbeflächen F01–F09 (Inserate, Entwickler- und Planungsangaben)", "Projektteam (freie_bauflaechen_hamm)",
+     "recherche/freie_bauflaechen_hamm/flaechen.csv", "Fremdangaben (Anbieter/Makler/Privatinserate); keine Lizenz, nur Verweis", "Abruf 2026-12-04", "Verfügbare Freiflächen", "nein"),
+    ("Q20", "Netzvorschlag und Bestandsstationen des Teams (hub_vorschlaege)", "Projektteam (anderer Agent)",
+     "recherche/hub_vorschlaege/vorschlaege.geojson; recherche/hub_vorschlaege/paketstationen_bestand.geojson", "Projektdaten; Quelle je Objekt im Popup (Stationen überwiegend OSM, Hinweis nicht amtlich)", "siehe Popup / README", "Netzvorschlag; Bestandsstationen (bevorzugt)", "gemischt"),
+    ("Q21", "Lkw-Routenplan der Stadt Hamm 06/2013 (PDF)", "Stadt Hamm",
+     "material/Literatur/LKW_Routenplan_06_2013-1.pdf", "keine Lizenz angegeben; nur PDF, keine Geometrie", "06/2013", "Lkw-Vorrangrouten (nicht als Geometrie verfügbar)", "ja"),
+    ("Q22", "Referenzpunkt Marktplatz Hamm (51.681581, 7.819367)", "Projektteam (A3a)",
+     "recherche/A3_lkw-routen/A3a_depots/zusammenfassung.md", "Projektannahme", "2026-12-04", "Suchraum (Mittelpunkt)", "nein"),
+]
+Q = {q[0]: q for q in QUELLEN}
+
+
+def quellen_csv():
+    with open(HERE / "quellen.csv", "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.writer(fh, delimiter=";", lineterminator="\r\n")
+        w.writerow(["quelle_id", "titel", "herausgeber", "url", "lizenz", "datenstand", "ebene", "amtlich_ja_nein"])
+        for q in QUELLEN:
+            w.writerow(q)
+
+
+# ------------------------------------------------------------------ Rohdaten
+def lade_roh():
+    r = {}
+    qg = RD / "stadt_hamm_qgis"
+    r["tn"] = load(qg / "tn_suchraum.json")["features"]
+    r["geb"] = load(qg / "geb_parken_suchraum.json")["features"]
+    r["baug"] = load(qg / "aktuelle_baugebiete.json")["features"]
+    r["bezirke"] = load(qg / "stadtbezirksgrenzen.json")["features"]
+    r["halt"] = load(qg / "haltestellen.json")["features"]
+    r["adr"] = load(RD / "stadt_hamm_adressen" / "adressen_alle.json")["features"]
+    r["osm_park"] = load(RD / "osm" / "osm_parking.json")
+    r["osm_lock"] = load(RD / "osm" / "osm_parcel_locker.json")
+    r["osm_brach"] = load(RD / "osm" / "osm_brownfield.json")
+    return r
+
+
+def adresse(adr, text):
+    for f in adr:
+        if (f["properties"].get("str_hsnr") or "").strip() == text:
+            return tuple(f["geometry"]["coordinates"])
+    return None
+
+
+def adressen_mit_praefix(adr, praefix, maxnr=None):
+    out = []
+    for f in adr:
+        s = (f["properties"].get("str_hsnr") or "").strip()
+        if s.startswith(praefix + " "):
+            out.append(tuple(f["geometry"]["coordinates"]))
+    return out
+
+
+def mittel(pts):
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+
+
+# ------------------------------------------------------------------ OSM
+def osm_polys(osm, nur_flaechen=True):
+    out = []
+    for e in osm["elements"]:
+        g = e.get("geometry")
+        if not g or len(g) < 4:
+            continue
+        ring = [[p["lon"], p["lat"]] for p in g]
+        if ring[0] != ring[-1]:
+            continue
+        out.append((e, {"type": "Polygon", "coordinates": [ring]}))
+    return out
+
+
+def osm_felder(t):
+    z = {"yes": "öffentlich zugänglich", "customers": "nur Kunden", "private": "privat", "no": "kein öffentlicher Zugang",
+         "permissive": "geduldet", "designated": "ausgewiesen"}
+    f = []
+    if t.get("parking"):
+        art = {"surface": "Parkplatz (ebenerdig)", "multi-storey": "Parkhaus", "underground": "Tiefgarage", "rooftop": "Dachparkplatz"}.get(t["parking"], t["parking"])
+        f.append(["OSM-Art", art])
+    if t.get("access"):
+        f.append(["OSM-Zugang", z.get(t["access"], t["access"])])
+    if t.get("fee"):
+        f.append(["OSM-Gebühr", {"yes": "ja", "no": "nein"}.get(t["fee"], t["fee"])])
+    if t.get("capacity"):
+        f.append(["OSM-Stellplätze", t["capacity"]])
+    if t.get("opening_hours"):
+        f.append(["OSM-Öffnungszeiten", t["opening_hours"]])
+    if t.get("operator"):
+        f.append(["OSM-Betreiber", t["operator"]])
+    if t.get("park_ride") and t["park_ride"] != "no":
+        f.append(["OSM-P+R", t["park_ride"]])
+    return f
+
+
+# ------------------------------------------------------------------ Ebenen
+def ebene_innenstadt(rd):
+    feats = []
+    wb = load(WB / "innenstadt.geojson")
+    meta = {
+        "ISEK_2040_PROGRAMMGEBIET": ("ISEK-Programmgebiet Innenstadt 2040 (rekonstruiert)", "isek",
+                                     "Versorgungsgebiet laut Team-Festlegung; Geometrie aus OSM-Straßenachsen nach der Umgrenzung im ISEK rekonstruiert, keine amtliche Geometrie. ISEK nennt rund 60 ha, die Rekonstruktion misst rund 92 ha (Abweichung ungeklärt)."),
+        "INNENSTADTRING_RINGANLAGEN": ("Innenstadtring / Ringanlagen (rekonstruiert)", "ring",
+                                       "Straßenring Westring – Hafenstraße – Adenauerallee – Nordring – Heßlerstraße; aus OSM-Achsen geschlossen."),
+        "HISTORISCHER_WALLRING_ALTSTADT": ("Historischer Wallring / Altstadtkern (rekonstruiert)", "wall",
+                                           "Westenwall, Nordenwall, Ostenwall, Südenwall; aus OSM-Achsen geschlossen."),
+    }
+    for f in wb["features"]:
+        pid = f["properties"]["id"]
+        if pid not in meta:
+            continue
+        titel, cls, txt = meta[pid]
+        a = area_m2(f["geometry"]) / 10000
+        feats.append(feat(f["geometry"], {
+            "titel": titel, "cls": cls, "qt": "hinweis", "status": "Hinweis (nicht amtlich)",
+            "felder": [["Fläche (berechnet)", f"{a:.1f} ha".replace(".", ",")], ["Hinweis", txt]],
+            "quelle": "Wissensbasis A1 (innenstadt.geojson), OSM-Straßenachsen via Overpass 2026-12-04; ISEK Innenstadt 2040 (Stadt Hamm)",
+            "lizenz": Q["Q16"][4], "stand": "2026-12-04", "qid": "Q16"}))
+    for f in rd["bezirke"]:
+        if f["properties"].get("st_bezirk") == "Mitte":
+            feats.append(feat(f["geometry"], {
+                "titel": "Stadtbezirk Hamm-Mitte (amtliche Bezirksgrenze)", "cls": "bezirk", "qt": "amtlich", "status": "amtlich",
+                "felder": [["Fläche laut Datensatz", fmt_m2(f["properties"]["flaeche_qm"])],
+                           ["Hinweis", "Amtlicher Bezirk, deutlich größer als die Innenstadt; nur als Orientierung."]],
+                "quelle": "Stadt Hamm, Stadtbezirksgrenzen (WFS, Abruf 2026-12-05)", "lizenz": Q["Q09"][4],
+                "stand": "CKAN 2025-03-11; WFS 2026-12-05", "qid": "Q09"}))
+    return feats
+
+
+def kreis(lat, lon, r_m, n=120):
+    pts = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        dlat = (r_m * math.cos(a)) / 111320.0
+        dlon = (r_m * math.sin(a)) / (111320.0 * math.cos(math.radians(lat)))
+        pts.append([lon + dlon, lat + dlat])
+    pts.append(pts[0])
+    return {"type": "Polygon", "coordinates": [pts]}
+
+
+def ebene_suchraum():
+    return [feat(kreis(MARKT[0], MARKT[1], R_SUCH), {
+        "titel": "Suchraum (Annahme): 2 km um den Marktplatz", "cls": "suchraum", "qt": "annahme", "status": "Annahme",
+        "felder": [["Radius", "2.000 m (Annahme des Teams, nicht amtlich)"],
+                   ["Mittelpunkt", "Marktplatz Hamm, 51.681581 / 7.819367 (Referenzpunkt A3a)"],
+                   ["Begründung", "PROJEKTPLAN Abschnitt 1: Suchraum = Innenstadt plus Randbereich; die Breite legt das Team fest. Die 2 km sind eine Arbeitsannahme."]],
+        "quelle": "Projektannahme (PROJEKTPLAN.md, Abschnitt 1)", "lizenz": "–", "stand": HEUTE, "qid": "Q22"})]
+
+
+def ebene_fussgaengerzonen(rd):
+    feats = []
+    for f in rd["tn"]:
+        p = f["properties"]
+        if p["nutzung"] != "42001:5130":
+            continue
+        c = centroid(f["geometry"])
+        if not in_suchraum(c):
+            continue
+        a = area_m2(f["geometry"])
+        feats.append(feat(f["geometry"], {
+            "titel": "Fußgängerzone (ALKIS, Stadt Hamm)", "cls": "fgz", "qt": "amtlich", "status": "amtlich",
+            "felder": [["Nutzungsart", "Straßenverkehr, Funktion 5130 „Fußgängerzone“ (ALKIS 42001-FKT-5130)"],
+                       ["Fläche (berechnet)", fmt_m2(a)],
+                       ["Lieferzeiten", "offen – amtliche Beschilderung vor Ort prüfen (OSM-Hinweis laut A3b: 00:00–10:30 und 20:00–24:00 Uhr)"]],
+            "quelle": "Stadt Hamm, Tatsächliche Nutzung (WFS), gml_id " + p["gml_id"], "lizenz": Q["Q05"][4], "stand": Q["Q05"][5], "qid": "Q05"}))
+    return feats
+
+
+F_ROWS = None
+
+
+def lese_flaechen():
+    rows = {}
+    with open(ROOT / "recherche" / "freie_bauflaechen_hamm" / "flaechen.csv", encoding="utf-8-sig", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter=";"):
+            rows[r["id"]] = r
+    return rows
+
+
+def ebene_frei(rd):
+    rows = lese_flaechen()
+    adr = rd["adr"]
+    feats = []
+    # F01 Klutestrasse (Hausnr. 10 nicht im staedtischen Adressbestand)
+    klute = [p for n in range(1, 10) for p in ([adresse(adr, f"Klutestraße {n}")] if adresse(adr, f"Klutestraße {n}") else [])]
+    klute += [p for p in [adresse(adr, "Klutestraße 5 a")] if p]
+    r = rows["F01"]
+    feats.append(feat({"type": "Point", "coordinates": list(mittel(klute))}, {
+        "titel": "F01 Klutestraße 10 – Pachtinserat (31.876 m², ab 10.000 m² teilbar)", "cls": "hinweis", "qt": "hinweis",
+        "status": "Hinweis (nicht amtlich): Inserat, Verfügbarkeit unbestätigt",
+        "felder": [["Fläche", fmt_m2(float(r["groesse_m2"]))], ["Art / Preis", f"{r['art']}, {r['preis']}"],
+                   ["Angabe laut Inserat", "sofort verfügbar; Planrecht widersprüchlich (B-Plan-Merkmal und „kein B-Plan“); Baufreiheit unbestätigt"],
+                   ["Lage auf der Karte", "UNGEFÄHR: Mittelpunkt der Adresspunkte Klutestraße 1–9 (Stadt Hamm). Hausnummer 10 steht nicht im städtischen Adressbestand."],
+                   ["Abgrenzung", "Nicht gleichzusetzen mit Kandidat S-03 (Flur 27 Nr. 36, Betriebsgrundstück TRIMET)"],
+                   ["Inserat", r["quelle"]]],
+        "quelle": "Privatinserat (ImmoScout24) laut freie_bauflaechen_hamm, Abruf 2026-12-04; Lage: Adressen Stadt Hamm",
+        "lizenz": "Fremdangabe, nur Verweis", "stand": "Inserat undatiert, Abruf 2026-12-04", "qid": "Q19"}))
+    # F02-F05 Lipperandstrasse (Roemerstrasse 126)
+    pt = adresse(adr, "Römerstraße 126")
+    groessen = [(k, float(rows[k]["groesse_m2"])) for k in ("F02", "F03", "F04", "F05")]
+    summe = sum(g for _, g in groessen)
+    feats.append(feat({"type": "Point", "coordinates": list(pt)}, {
+        "titel": "F02–F05 Gewerbegebiet Lipperandstraße – Grundstücke 2 bis 5 (Entwickler)", "cls": "verfuegbar", "qt": "betreiber",
+        "status": "verfügbar belegt (Anbieterangabe des Entwicklers, undatiert)",
+        "felder": [["Grundstücke", "; ".join(f"{k}: {fmt_m2(g)}" for k, g in groessen) + f" (zusammen {fmt_m2(summe)})"],
+                   ["Art / Preis", "Kauf, 90 €/m² zuzüglich Nebenkosten; Zuschnitt veränderlich"],
+                   ["Angabe", "Entwickler bezeichnet Grundstücke 2 bis 5 als verfügbar; Stand undatiert – tagesaktuell rückbestätigen, aktuellen Teilungsplan verlangen"],
+                   ["Lage auf der Karte", "Adresspunkt Römerstraße 126, Bockum-Hövel Nord (Stadt Hamm); Lage der Einzelgrundstücke offen. Rund 4 km nördlich der Innenstadt, außerhalb des Suchraums."],
+                   ["Entwicklerseite", rows["F02"]["quelle"]]],
+        "quelle": "Entwickler Heckmann (Anbieterangabe) laut freie_bauflaechen_hamm, Abruf 2026-12-04; Lage: Adressen Stadt Hamm",
+        "lizenz": "Fremdangabe, nur Verweis", "stand": "Entwicklerseite undatiert, Abruf 2026-12-04", "qid": "Q19"}))
+    # F06 Oberster Kamp
+    ok = adressen_mit_praefix(adr, "Oberster Kamp")
+    r = rows["F06"]
+    feats.append(feat({"type": "Point", "coordinates": list(mittel(ok))}, {
+        "titel": "F06 Oberster Kamp, Rhynern – Maklerinserat (13.536 m²)", "cls": "hinweis", "qt": "hinweis",
+        "status": "Hinweis (nicht amtlich): Maklerinserat, Verfügbarkeit unbestätigt",
+        "felder": [["Fläche", fmt_m2(float(r["groesse_m2"])) + " (Teilung ab 4.500 m² laut zweitem Inserat, dasselbe Grundstück)"],
+                   ["Art / Preis", "Kauf (Erbbaurecht prüfbar), 1.350.000 € zuzüglich Käuferprovision"],
+                   ["Planrecht", "Makler nennt Gewerbegebiet und B-Plan 03.101; die städtische Satzung bestätigt Planverfahren und Bekanntmachung, nicht die Zulässigkeit des konkreten Vorhabens"],
+                   ["Lage auf der Karte", "UNGEFÄHR: Mittelpunkt der Adresspunkte der Straße Oberster Kamp (Stadt Hamm). Grundstück nicht verortet."],
+                   ["Inserat", r["quelle"]]],
+        "quelle": "Maklerinserat (beta Immobilien, Immowelt) laut freie_bauflaechen_hamm, Abruf 2026-12-04; Lage: Adressen Stadt Hamm",
+        "lizenz": "Fremdangabe, nur Verweis", "stand": "Inserat undatiert, Abruf 2026-12-04", "qid": "Q19"}))
+    return feats
+
+
+def ebene_baugebiete(rd):
+    feats = []
+    for f in rd["baug"]:
+        p = f["properties"]
+        feats.append(feat(f["geometry"], {
+            "titel": f"Baugebiet {p['bezeichnun'].strip()} (Bezirk {p['bezirk']})", "cls": "offen", "qt": "amtlich",
+            "status": "offen: städtisch geführtes Wohn-Baugebiet, freie Einzelgrundstücke nicht belegt",
+            "felder": [["Bebauungsplan", p.get("bplan_nr")], ["Haustyp", p.get("haustyp")],
+                       ["Fläche (berechnet)", fmt_m2(area_m2(f["geometry"]))],
+                       ["Hinweis", "Datensatz „Aktuelle Baugebiete“ (Wohnbau). Die Stadt verweist ohne Gewähr auf noch vermarktbare Möglichkeiten; freie Parzellen, Preise und gewerbliche Nutzung sind nicht belegt."],
+                       ["Stadtseite", p.get("link")]],
+            "quelle": "Stadt Hamm, Aktuelle Baugebiete (WFS, Abruf 2026-12-05)", "lizenz": Q["Q08"][4], "stand": Q["Q08"][5], "qid": "Q08"}))
+    return feats
+
+
+PARK_FAKTEN_HAMM = {
+    # ALKIS-Adresse -> (Bezeichnung hamm.de, Fakten, Quelle)
+    "Unionstraße 11": ("Parkhaus „Bahnhof Eingang West“", "täglich 00:00–24:00 Uhr geöffnet, Einfahrtshöhe 2,10 m; zwei Etagen, 142 zusätzliche Plätze (Eröffnung 2006); Betreiber Stadtwerke Hamm", "Q11"),
+    "Poststraße 4": ("Parkhaus Poststraße", "montags bis sonntags 05:30–01:00 Uhr geöffnet (Dauerparker rund um die Uhr), Einfahrtshöhe 2,00 m", "Q11"),
+}
+
+
+def nutz_text(funk):
+    return {2460: "Gebäude zum Parken", 2461: "Parkhaus", 2462: "Parkdeck", 2465: "Tiefgarage"}.get(funk, str(funk))
+
+
+def fit_felder(a, ebenerdig=True):
+    """Flaechen-Passung nach Team-Dossier: S 6 / M 12 / L 25 m2; Micro-Depot >= 600 m2."""
+    anteil = 12.0 / a * 100 if a > 0 else 100
+    f = [["Fläche (berechnet)", fmt_m2(a)],
+         ["12-m²-Hub (M)", ("passt flächenmäßig, braucht " + fmt_pct(anteil) + " der Fläche" if a >= 12 else "zu klein (< 12 m²)")
+          + "; Halteplatz ≤ 25 m, 24/7-Zugang, Eigentum und Zufahrt ungeprüft"],
+         ["Micro-Depot (≥ 600 m²)", ("passt flächenmäßig (≥ 600 m²)" if a >= 600 else "passt nicht (< 600 m²)")
+          + ("; würde Stellplätze belegen" if ebenerdig and a >= 600 else "")]]
+    return f
+
+
+def ebenen_parken(rd):
+    tn, geb, osm = rd["tn"], rd["geb"], rd["osm_park"]
+    opoly = [(e, g) for e, g in osm_polys(osm) if e.get("tags", {}).get("parking") not in ("street_side", "lane", "garage_boxes", "carports")]
+    opoly_info = []
+    for e, g in opoly:
+        c = centroid(g)
+        opoly_info.append((e, g, c))
+    # --- ALKIS Parkplaetze
+    pp = []
+    for f in tn:
+        if f["properties"]["nutzung"] != "42009:5310":
+            continue
+        c = centroid(f["geometry"])
+        if not in_suchraum(c):
+            continue
+        pp.append((f, c))
+    # --- ALKIS Parkhaeuser / Tiefgaragen
+    ph, tg = [], []
+    for f in geb:
+        if not f.get("geometry"):
+            continue
+        c = centroid(f["geometry"])
+        if not in_suchraum(c):
+            continue
+        (tg if f["properties"]["gebaeudefunktion"] == 2465 else ph).append((f, c))
+    used_osm = set()
+    f_pp, f_ph, f_tg = [], [], []
+    for f, c in pp:
+        a = area_m2(f["geometry"])
+        felder = fit_felder(a)
+        hint = []
+        for e, g, oc in opoly_info:
+            if pip_geom(oc, f["geometry"]) or pip_geom(c, g):
+                used_osm.add(e["id"])
+                t = e["tags"]
+                kurz = (t.get("name") + ": " if t.get("name") else "") + ", ".join(f"{k.replace('OSM-', '')} {v}" for k, v in osm_felder(t)[1:])
+                hint.append(f"way/{e['id']} {kurz}".strip())
+        if hint:
+            felder.append(["OSM-Hinweis (nicht amtlich)", " | ".join(hint[:5]) + (" | …" if len(hint) > 5 else "")])
+        felder.append(["Eigentum / Verfügbarkeit / Zufahrt", "offen – in den Stadtdaten nicht belegt"])
+        f_pp.append(feat(f["geometry"], {
+            "titel": f"Parkplatz (ALKIS), {fmt_m2(a)}", "cls": "park_amtlich", "qt": "amtlich",
+            "status": "amtlich erfasste Parkfläche, Verfügbarkeit offen", "flaeche_m2": round(a), "felder": felder,
+            "quelle": "Stadt Hamm, Tatsächliche Nutzung (WFS), gml_id " + f["properties"]["gml_id"] + " (42009-FKT-5310 Parkplatz)",
+            "lizenz": Q["Q05"][4], "stand": Q["Q05"][5], "qid": "Q05"}))
+    for lst, out, typ in ((ph, f_ph, "ph"), (tg, f_tg, "tg")):
+        for f, c in lst:
+            p = f["properties"]
+            a = area_m2(f["geometry"])
+            funk = nutz_text(p["gebaeudefunktion"])
+            adr_txt = (p.get("str_hsnr") or "").strip()
+            ebenerdig = False
+            felder = [["Gebäudeart (ALKIS)", f"{funk} (Gebäudefunktion {p['gebaeudefunktion']})"], ["Adresse (ALKIS)", adr_txt]]
+            felder += fit_felder(a, ebenerdig=False)[0:1]
+            felder.append(["12-m²-Hub (M)", "Grundfläche reicht; Aufstellung im Gebäude/an der Zufahrt, 24/7-Zugang, Einfahrtshöhe und Eigentum offen" if a >= 12 else "zu klein"])
+            felder.append(["Micro-Depot (≥ 600 m²)", "Grundfläche ≥ 600 m² (Eignung im Gebäude offen)" if a >= 600 else "Grundfläche < 600 m²"])
+            if p.get("lagezurerdoberflaeche") == 1200:
+                felder.append(["Lage", "unterirdisch (ALKIS: Lage zur Erdoberfläche 1200)"])
+            fakt = PARK_FAKTEN_HAMM.get(adr_txt)
+            if fakt and typ == "ph":
+                felder.append([f"Stadt Hamm (hamm.de): {fakt[0]}", fakt[1]])
+            hint = []
+            for e, g, oc in opoly_info:
+                if pip_geom(oc, f["geometry"]) or pip_geom(c, g):
+                    used_osm.add(e["id"])
+                    t = e["tags"]
+                    kurz = (t.get("name") + ": " if t.get("name") else "") + ", ".join(f"{k.replace('OSM-', '')} {v}" for k, v in osm_felder(t)[1:])
+                    hint.append(f"way/{e['id']} {kurz}".strip())
+            if hint:
+                felder.append(["OSM-Hinweis (nicht amtlich)", " | ".join(hint[:4])])
+            felder.append(["Eigentum / Verfügbarkeit / Zufahrt", "offen – in den Stadtdaten nicht belegt"])
+            out.append(feat(f["geometry"], {
+                "titel": f"{funk} {adr_txt}".strip(), "cls": "park_amtlich" if typ == "ph" else "tiefgarage", "qt": "amtlich",
+                "status": "amtlich erfasstes Gebäude, Verfügbarkeit offen", "flaeche_m2": round(a), "felder": felder,
+                "quelle": "Stadt Hamm, Gebäude (ALKIS, WFS gebauede), gml_id " + p["gml_id"] + ("; hamm.de „Parken am Hauptbahnhof“" if fakt and typ == "ph" else ""),
+                "lizenz": Q["Q06"][4], "stand": Q["Q06"][5], "qid": "Q06"}))
+    # --- OSM-only
+    f_osm = []
+    for e, g, c in opoly_info:
+        if e["id"] in used_osm or not in_suchraum(c):
+            continue
+        a = area_m2(g)
+        if a < 12:
+            continue
+        t = e["tags"]
+        art = {"surface": "Parkplatz", "multi-storey": "Parkhaus", "underground": "Tiefgarage", "rooftop": "Dachparkplatz"}.get(t.get("parking"), "Parkfläche")
+        name = t.get("name")
+        felder = fit_felder(a, ebenerdig=t.get("parking") != "multi-storey") + osm_felder(t)
+        hinw = []
+        if t.get("access") in ("private", "customers", "no"):
+            hinw.append("Zugang laut OSM eingeschränkt – als anbieteroffener 24/7-Standort fraglich")
+        if hinw:
+            felder.append(["Hinweis", "; ".join(hinw)])
+        felder.append(["Eigentum / Verfügbarkeit / Zufahrt", "offen – nicht belegt"])
+        felder.append(["OSM-Objekt", f"https://www.openstreetmap.org/way/{e['id']}"])
+        f_osm.append(feat(g, {
+            "titel": f"{art}{' ' + name if name else ''} (OSM), {fmt_m2(a)}", "cls": "hinweis", "qt": "hinweis",
+            "status": "Hinweis (nicht amtlich): OSM-Parkfläche", "flaeche_m2": round(a), "felder": felder,
+            "quelle": f"OpenStreetMap way/{e['id']} (Overpass, OSM-Datenstand 2026-12-04T23:12Z)", "lizenz": Q["Q13"][4],
+            "stand": "OSM 2026-12-04", "qid": "Q13"}))
+    stat = {"osm_gesamt": len(opoly_info), "osm_nur": len(f_osm), "osm_street_side_ausgeschlossen":
+            sum(1 for e in osm["elements"] if e.get("tags", {}).get("parking") in ("street_side", "lane"))}
+    return f_pp, f_ph, f_tg, f_osm, stat
+
+
+def ebene_weitere_orte(rd):
+    feats = []
+    adr = rd["adr"]
+    for f in rd["halt"]:
+        p = f["properties"]
+        n = p.get("name_ohne") or ""
+        if n.startswith("Hbf./Willy-Brandt-Platz 1/2") or n.startswith("Viktoriastr./Westausgang Hbf"):
+            feats.append(feat(f["geometry"], {
+                "titel": f"Hauptbahnhof Hamm: Haltestelle {n}", "cls": "ort_offen", "qt": "amtlich",
+                "status": "offen: amtlich verortet, Hub-Eignung nicht geprüft",
+                "felder": [["Art", "ÖPNV-Haltestelle am Hauptbahnhof (Datensatz Haltestellen, Stadt Hamm)"],
+                           ["Parkangebot laut Stadt Hamm", "265 kostenlose P&R-Plätze (Westausgang, Unionstraße), 610 Plätze in Parkgaragen, über 170 Kurzparkplätze am Hauptbahnhof (hamm.de)"],
+                           ["Hub-Eignung", "OFFEN. Das Team-Dossier nennt Bahnhof/ZOB/P+R als mögliche Kleinflächen-Typen; Fläche, Eigentum (Stadt/DB), 24/7-Zugang und Halteplatz sind nicht geprüft."]],
+                "quelle": "Stadt Hamm, Haltestellen (WFS, Abruf 2026-12-05); hamm.de „Parken am Hauptbahnhof“", "lizenz": Q["Q10"][4],
+                "stand": Q["Q10"][5], "qid": "Q10"}))
+    for text, titel in (("Gustav-Heinemann-Straße 10", "Technisches Rathaus, Gustav-Heinemann-Straße 10 (Stadt Hamm)"),
+                        ("Theodor-Heuss-Platz 16", "Rathaus Hamm, Theodor-Heuss-Platz 16 (Stadt Hamm)")):
+        pt = adresse(adr, text)
+        if pt:
+            feats.append(feat({"type": "Point", "coordinates": list(pt)}, {
+                "titel": titel, "cls": "ort_offen", "qt": "amtlich", "status": "offen: kommunaler Standort, Hub-Eignung nicht geprüft",
+                "felder": [["Art", "Kommunaler Dienstgebäude-Standort (Adresse laut hamm.de und Stadt-Adressdaten)"],
+                           ["Hub-Eignung", "OFFEN. Das Team-Dossier nennt kommunale Vorplätze (z. B. Technisches Rathaus) als Möglichkeit; ob dort eine Fläche vorhanden und verfügbar ist, ist nicht belegt. Die Parkpalette Technisches Rathaus ist laut hamm.de ein Parkangebot hinter der Post (Zufahrt Gustav-Heinemann-Straße)."]],
+                "quelle": "Stadt Hamm, Adressen (WFS, Abruf 2026-12-05); hamm.de", "lizenz": Q["Q07"][4], "stand": Q["Q07"][5], "qid": "Q07"}))
+    for e, g in osm_polys(rd["osm_brach"]):
+        t = e.get("tags", {})
+        if t.get("landuse") != "brownfield":
+            continue
+        c = centroid(g)
+        if not in_suchraum(c):
+            continue
+        a = area_m2(g)
+        feats.append(feat(g, {
+            "titel": f"Brachfläche (OSM landuse=brownfield){' ' + t['name'] if t.get('name') else ''}, {fmt_m2(a)}", "cls": "hinweis", "qt": "hinweis",
+            "status": "Hinweis (nicht amtlich): OSM-Brache",
+            "felder": [["Fläche (berechnet)", fmt_m2(a)], ["Hinweis", "Nur OSM-Kartierung; Eigentum, Nutzung und Verfügbarkeit offen. Eine in OSM als Brache markierte Fläche kann inzwischen bebaut oder genutzt sein."],
+                       ["OSM-Objekt", f"https://www.openstreetmap.org/way/{e['id']}"]],
+            "quelle": f"OpenStreetMap way/{e['id']} (Overpass, 2026-12-04)", "lizenz": Q["Q15"][4], "stand": "OSM 2026-12-04", "qid": "Q15"}))
+    return feats
+
+
+def betreiber_name(t):
+    op = (t.get("operator") or t.get("brand") or "").strip()
+    low = op.lower()
+    if "myflexbox" in low:
+        return "Myflexbox (anbieteroffen)", "myflex"
+    if "amazon" in low:
+        return "Amazon Locker", "amazon"
+    if "dhl" in low and "ups" in low:
+        return "DHL / UPS", "dhl"
+    if "dhl" in low:
+        return "DHL Packstation", "dhl"
+    if "yoursafe" in low:
+        return "Yoursafe24", "sonst"
+    return op or "Paketstation (Betreiber unbekannt)", "sonst"
+
+
+def ebene_stationen_osm(rd):
+    feats = []
+    for e in rd["osm_lock"]["elements"]:
+        t = e.get("tags", {})
+        lat = e.get("lat") or e["center"]["lat"]
+        lon = e.get("lon") or e["center"]["lon"]
+        bn, kl = betreiber_name(t)
+        kennung = t.get("ref") or t.get("name") or ""
+        felder = [["Betreiber (OSM)", bn], ["Kennung (OSM)", kennung or "–"]]
+        if t.get("opening_hours"):
+            felder.append(["Öffnung (OSM)", t["opening_hours"]])
+        felder.append(["Hinweis", "Lage nur aus OpenStreetMap. Abgleich mit dem Standortfinder des Betreibers (Betreiberangabe) steht aus; Stationen können fehlen oder verschoben sein."])
+        felder.append(["OSM-Objekt", f"https://www.openstreetmap.org/{e['type']}/{e['id']}"])
+        feats.append(feat({"type": "Point", "coordinates": [lon, lat]}, {
+            "titel": f"{bn} {kennung}".strip(), "cls": kl, "qt": "hinweis", "betreiber": bn, "status": "Hinweis (nicht amtlich): OSM",
+            "felder": felder, "quelle": f"OpenStreetMap {e['type']}/{e['id']} (Overpass, OSM-Datenstand 2026-12-04T23:17Z)",
+            "lizenz": Q["Q14"][4], "stand": "OSM 2026-12-04", "qid": "Q14"}))
+    return feats
+
+
+GENERISCH_SKIP = {"titel", "cls", "qt", "felder", "quelle", "lizenz", "stand", "status", "qid", "betreiber", "rang", "_kl"}
+
+
+def label(k):
+    m = {"id": "ID", "name": "Name", "rang": "Rang", "hub_format": "Hub-Format", "micro_depot_geeignet": "Micro-Depot geeignet",
+         "abstand_naechste_station_m": "Abstand nächste Bestandsstation (m)", "naechster_nachbar_id": "Nächster Nachbar im Netzvorschlag (ID)",
+         "ueberlappung_pct": "Überlappung mit dem Einzug des nächsten Netzvorschlags (%, Datei des Teams)", "einwohner_400m": "Einwohner im 400-m-Radius (Schätzung)",
+         "begruendung": "Begründung", "quelle": "Quelle", "quelle_amtlich": "Quelle amtlich", "naechster_pruefschritt": "Nächster Prüfschritt",
+         "art": "Art", "flaeche_m2": "Fläche (m²)", "abstand_innenstadt_m": "Abstand zur Innenstadt (m)",
+         "lkw_route_naehe_m": "Abstand zur Lkw-Route (m, OSM-Näherung)", "eigentum_status": "Eigentum", "zugang_24_7": "Zugang 24/7",
+         "verfuegbarkeit_status": "Verfügbarkeit", "geometrie_quelle": "Herkunft der Geometrie", "bekannter_kandidat": "Bekannter Kandidat",
+         "candidate_id": "Kandidaten-ID (Filter)", "icem_bezug": "ICEM-Bezug", "alkis_klasse": "ALKIS-Nutzung (Klasse)",
+         "betreiber": "Betreiber", "adresse": "Adresse", "quelle_typ": "Quellentyp", "anbieteroffen": "anbieteroffen",
+         "oeffnungszeiten_osm": "Öffnungszeiten (OSM)"}
+    return m.get(k, k.replace("_", " ").capitalize())
+
+
+def lese_team_geojson(pfad, default_titel, qt_default):
+    d = load(pfad)
+    out = []
+    warn = []
+    for f in d["features"]:
+        g = f.get("geometry")
+        if not g or g["type"] != "Point":
+            continue
+        lon, lat = g["coordinates"][:2]
+        if not (BBOX_OK[0] <= lat <= BBOX_OK[1] and BBOX_OK[2] <= lon <= BBOX_OK[3]):
+            warn.append(f"außerhalb Raum Hamm: {f.get('properties')}")
+        p = f.get("properties") or {}
+        felder = []
+        for k, v in p.items():
+            if k in ("name", "id", "quelle", "quelle_amtlich", "quelle_typ") or v in (None, ""):
+                continue
+            if isinstance(v, bool):
+                v = "ja" if v else "nein"
+            felder.append([label(k), v if isinstance(v, (int, float)) else str(v)])
+        amt = str(p.get("quelle_amtlich", "")).lower() in ("ja", "true", "1", "amtlich")
+        qtxt = str(p.get("quelle") or "")
+        qtyp = str(p.get("quelle_typ") or "")
+        if qtyp:
+            if re.search(r"annahme|unbelegt", qtyp, re.I):
+                qt = "annahme"
+            elif re.search(r"hinweis|nicht amtlich|osm", qtyp, re.I):
+                qt = "hinweis"
+            elif re.search(r"betreiber", qtyp, re.I):
+                qt = "betreiber"
+            elif re.search(r"amtlich", qtyp, re.I):
+                qt = "amtlich"
+            else:
+                qt = qt_default
+        else:
+            qt = "amtlich" if amt else ("hinweis" if re.search(r"osm|openstreetmap|inserat|makler", qtxt, re.I) else qt_default)
+        titel = (p.get("name") or p.get("id") or default_titel)
+        out.append({"geom": {"type": "Point", "coordinates": [lon, lat]}, "p": p, "felder": felder, "qt": qt, "titel": str(titel), "quelle": qtxt})
+    return out, warn
+
+
+def ebene_stationen(rd):
+    pfad = VOR_DIR / "paketstationen_bestand.geojson"
+    if pfad.exists():
+        try:
+            items, warn = lese_team_geojson(pfad, "Paketstation", "betreiber")
+            if items:
+                feats = []
+                for it in items:
+                    p = it["p"]
+                    bn, kl = betreiber_name({"operator": str(p.get("betreiber") or p.get("operator") or p.get("anbieter") or p.get("name") or "")})
+                    feats.append(feat(it["geom"], {
+                        "titel": it["titel"], "cls": kl, "qt": it["qt"], "betreiber": bn,
+                        "status": {"amtlich": "amtlich", "betreiber": "Betreiberangabe", "hinweis": "Hinweis (nicht amtlich)"}.get(it["qt"], it["qt"]),
+                        "felder": it["felder"], "quelle": it["quelle"] or "recherche/hub_vorschlaege/paketstationen_bestand.geojson",
+                        "lizenz": "siehe Quelle", "stand": "siehe Quelle / hub_vorschlaege", "qid": "Q20"}))
+                return feats, "hub_vorschlaege", warn
+        except Exception as ex:  # noqa
+            print("WARNUNG: paketstationen_bestand.geojson nicht lesbar:", ex)
+    return ebene_stationen_osm(rd), "osm", []
+
+
+def ebene_kandidaten():
+    d = load(WB / "kandidaten.geojson")
+    feats = []
+    for f in d["features"]:
+        p = f["properties"]
+        sid = p["standort_id"]
+        felder = [["Adresse / Lage", p.get("adresse")], ["offen / geschlossen", p.get("art_offen_geschlossen")],
+                  ["Fläche laut Kandidatenliste", fmt_m2(float(p["flaeche_m2"])) if p.get("flaeche_m2") not in (None, "") else "offen"],
+                  ["Heutige Nutzung", p.get("heutige_nutzung")],
+                  ["Beleglage der Ausgangsangabe", f"{p.get('status')} (Nachweis der dortigen Angabe, keine Freigabe der Fläche)"],
+                  ["Notiz", p.get("notiz")],
+                  ["Steckbrief", f"../../wissensbasis/steckbriefe/{sid}.md"]]
+        flaeche = float(p["flaeche_m2"]) if p.get("flaeche_m2") not in (None, "") else None
+        feats.append(feat(f["geometry"], {
+            "titel": f"{sid} {p['name']}", "cls": "kand", "qt": "projekt", "id": sid,
+            "status": f"Kandidat · Beleglage: {p.get('status')}", "flaeche_m2": flaeche, "felder": felder,
+            "quelle": p.get("quelle"), "lizenz": "Projektdaten; Einzelquellen siehe Steckbrief", "stand": "2026-12-04", "qid": "Q17",
+            "steckbrief": f"../../wissensbasis/steckbriefe/{sid}.md"}))
+    return feats
+
+
+def ebene_depots():
+    d = load(WB / "depots.geojson")
+    feats, aus = [], []
+    for f in d["features"]:
+        p = f["properties"]
+        lon, lat = f["geometry"]["coordinates"][:2]
+        if not (BBOX_OK[0] <= lat <= BBOX_OK[1] and BBOX_OK[2] <= lon <= BBOX_OK[3]):
+            aus.append(f"{p['id']} {p['name']}")
+            continue
+        felder = [["Kategorie", p.get("kategorie")], ["Betreiber", p.get("betreiber")], ["Adresse", p.get("adresse")], ["Notiz", p.get("notiz")]]
+        feats.append(feat(f["geometry"], {
+            "titel": f"{p['id']} {p['name']}", "cls": "depot_" + (p.get("kategorie") or "x"), "qt": "projekt", "status": "Depot / vorgelagerter Hub (Projektrecherche)",
+            "felder": felder, "quelle": p.get("quelle"), "lizenz": Q["Q18"][4], "stand": "2026-12-04", "qid": "Q18"}))
+    return feats, aus
+
+
+def ebene_vorschlaege():
+    pfad = VOR_DIR / "vorschlaege.geojson"
+    if not pfad.exists():
+        return [], False, []
+    items, warn = lese_team_geojson(pfad, "Vorschlag", "projekt")
+    feats = []
+    for it in items:
+        p = it["p"]
+        felder = [x for x in it["felder"] if x[0] not in (label("rang"),)]
+        feats.append(feat(it["geom"], {
+            "titel": f"Rang {p.get('rang', '?')}: {it['titel']}", "cls": "vorschlag", "qt": it["qt"], "rang": p.get("rang"),
+            "status": f"Netzvorschlag Rang {p.get('rang', '?')}", "felder": felder,
+            "quelle": it["quelle"] or "recherche/hub_vorschlaege/vorschlaege.geojson", "lizenz": "Projektdaten", "stand": "siehe hub_vorschlaege", "qid": "Q20"}))
+    feats.sort(key=lambda f: (f["properties"].get("rang") is None, f["properties"].get("rang") or 0))
+    return feats, True, warn
+
+
+# ------------------------------------------------------------------ Ebenen-Metadaten
+def ebenen_meta(cnt, stationen_quelle, st_mix=None):
+    st_mix = st_mix or {}
+    n_st = sum(st_mix.values())
+    teile = []
+    for k, lab in (("amtlich", "amtlich"), ("betreiber", "Betreiberangabe"), ("hinweis", "Hinweis OSM, nicht amtlich"), ("annahme", "Annahme, unbelegt")):
+        if st_mix.get(k):
+            teile.append(f"{st_mix[k]} {lab}")
+    mix_txt = (" Herkunft der " + str(n_st) + " Stationen: " + ", ".join(teile) + ".") if n_st else ""
+    if stationen_quelle == "hub_vorschlaege":
+        st_q = ("Bestandsstationen aus recherche/hub_vorschlaege/paketstationen_bestand.geojson (anderer Agent, bevorzugt)." + mix_txt +
+                " Die Lage stammt überwiegend aus OpenStreetMap; ein Abgleich mit den Standortfindern der Betreiber (Betreiberangabe) steht aus, Stationen können fehlen oder verschoben sein.")
+        st_quellen = ["Q20", "Q14"]
+    else:
+        st_q = ("OpenStreetMap (Overpass, amenity=parcel_locker, 72 Objekte im Raum Hamm); Betreiber-Standortfinder noch nicht abgeglichen. "
+                "Die Datei recherche/hub_vorschlaege/paketstationen_bestand.geojson lag beim Bauen nicht vor.")
+        st_quellen = ["Q14"]
+    # Chip: ehrlich nach tatsaechlicher Herkunft (nur dann Betreiber, wenn alle Objekte Betreiberangaben sind)
+    if st_mix and set(st_mix) <= {"amtlich"}:
+        st_chip = "amtlich"
+    elif st_mix and set(st_mix) <= {"amtlich", "betreiber"}:
+        st_chip = "betreiber"
+    else:
+        st_chip = "hinweis"
+    return [
+        dict(id="innenstadt", gruppe="Gebiet", name="Innenstadt (Versorgungsgebiet)", chip="hinweis", farbe="#1f4e9c", datei="01_innenstadt.geojson",
+             text="ISEK-Programmgebiet, Innenstadtring und Wallring (aus OSM-Achsen rekonstruiert, nicht amtlich) sowie der amtliche Stadtbezirk Mitte (dünn gestrichelt).",
+             quellen=["Q16", "Q09"], an=True),
+        dict(id="suchraum", gruppe="Gebiet", name="Suchraum 2 km (Annahme)", chip="annahme", farbe="#6a3d9a", datei="02_suchraum.geojson",
+             text="Kreis mit 2 km Radius um den Marktplatz. ANNAHME des Teams (PROJEKTPLAN Abschnitt 1), keine amtliche Abgrenzung.", quellen=["Q22"], an=True),
+        dict(id="fgz", gruppe="Gebiet", name="Fußgängerzonen", chip="amtlich", farbe="#0b8f8c", datei="03_fussgaengerzonen.geojson",
+             text="Amtliche Nutzungsart „Fußgängerzone“ (ALKIS 42001-FKT-5130) der Stadt Hamm im Suchraum. Lieferzeiten sind nicht Teil des Datensatzes.", quellen=["Q05"], an=True),
+        dict(id="frei", gruppe="Flächen", name="Verfügbare Freiflächen (mit Beleg)", chip="verfuegbar", farbe="#1a9850", datei="04_frei_verfuegbar.geojson",
+             text="Nur Flächen mit Angebotsbeleg. Grün = Anbieterangabe „verfügbar“ (Entwickler); Orange = Inserat/Makler, Verfügbarkeit unbestätigt (Hinweis). FNK-Flächen ohne Verfügbarkeitsbeleg werden bewusst nicht gezeigt. F07 (Inserat deaktiviert) und F08 (Planungsreserve, 5–8 Jahre) sind nicht belegt verfügbar und fehlen deshalb.",
+             quellen=["Q19", "Q07"], an=True, leer="Keine belegten Angebote."),
+        dict(id="baug", gruppe="Flächen", name="Städtische Baugebiete (Wohnbau, offen)", chip="offen", farbe="#7f8c8d", datei="05_baugebiete_stadt.geojson",
+             text="Amtlicher Datensatz „Aktuelle Baugebiete“ der Stadt Hamm (6 Gebiete, Wohnbau). Freie Einzelgrundstücke sind NICHT belegt; Ebene dient nur der Orientierung. Standardmäßig aus.",
+             quellen=["Q08"], an=False),
+        dict(id="pp", gruppe="Flächen", name="Parkplätze (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#5b7fa6", datei="06_parkplaetze_stadt.geojson",
+             text="Amtlich als Parkplatz erfasste Nutzungsflächen (42009-FKT-5310) im Suchraum, mit OSM-Hinweisen (Zugang, Gebühr) angereichert. Ob die Fläche kaufbar, pachtbar oder 24/7 zugänglich ist, ist offen. Roter Rand = ganz im 200-m-K.O.-Bereich einer Bestandsstation, rot gestrichelt = teilweise.",
+             quellen=["Q05", "Q13", "Q12"], an=True),
+        dict(id="ph", gruppe="Flächen", name="Parkhäuser / Parkdecks (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#3b5b86", datei="07_parkhaeuser_stadt.geojson",
+             text="Amtlich erfasste Gebäude der Funktion Parkhaus, Parkdeck und Gebäude zum Parken (ALKIS 2460/2461/2462) im Suchraum. Öffnungszeiten und Einfahrtshöhen nur dort, wo hamm.de sie nennt.", quellen=["Q06", "Q11", "Q13"], an=True),
+        dict(id="tg", gruppe="Flächen", name="Tiefgaragen (Stadt Hamm, ALKIS)", chip="amtlich", farbe="#8aa0bd", datei="08_tiefgaragen_stadt.geojson",
+             text="Amtlich erfasste Tiefgaragen (ALKIS 2465) im Suchraum, überwiegend Wohn- und Gewerbe-Tiefgaragen. Unterirdisch, daher für eine Außenaufstellung meist ungeeignet. Standardmäßig aus.", quellen=["Q06"], an=False),
+        dict(id="osmpark", gruppe="Flächen", name="Weitere Parkflächen (OSM, Hinweis)", chip="hinweis", farbe="#f28e2b", datei="09_parkflaechen_osm.geojson",
+             text="Parkflächen, die nur in OpenStreetMap stehen (nicht amtlich). Deckt auch große Plätze ab, die die Stadtdaten unter „Straßenverkehr“ führen (z. B. Santa-Monica-Platz). Straßenrand-Parken (parking=street_side) ist ausgeblendet.", quellen=["Q13"], an=True),
+        dict(id="orte", gruppe="Flächen", name="Weitere mögliche Orte (Eignung offen)", chip="offen", farbe="#17a2b8", datei="10_weitere_orte.geojson",
+             text="Hauptbahnhof/ÖPNV-Haltestellen und kommunale Standorte aus Stadtdaten (Eignung ungeprüft, Hinweis aus dem Team-Dossier) sowie OSM-Brachen (Hinweis). Leerstände: kein Datensatz verfügbar.", quellen=["Q10", "Q07", "Q15"], an=True),
+        dict(id="stationen", gruppe="Netz", name="Bestehende Paketstationen", chip=st_chip, farbe="#d4a017", datei="11_paketstationen_bestand.geojson",
+             text=st_q + ". Dazu 400-m-Einzugskreis und 200-m-K.O.-Zone.", quellen=st_quellen, an=True),
+        dict(id="kand", gruppe="Netz", name="Kandidaten S-01 bis S-19", chip="projekt", farbe="#14365d", datei="12_kandidaten.geojson",
+             text="15 Kandidaten der Wissensbasis (S-06 bis S-09 gibt es nicht). Status = Beleglage der Ausgangsangabe, nicht Freigabe. Steckbrief-Pfad im Popup.", quellen=["Q17"], an=True),
+        dict(id="depots", gruppe="Netz", name="Depots / vorgelagerte Hubs", chip="projekt", farbe="#8c564b", datei="13_depots.geojson",
+             text="Stadthafen, Maxi-Terminal, MultiHub Westfalen, KEP-Depots und Autobahnanschlüsse im Raum Hamm. Weiter entfernte Depots (Bochum, Dorsten, Greven, Bielefeld, Unna, Herne u. a.) liegen außerhalb des Kartenraums und sind nicht dargestellt.", quellen=["Q18"], an=False),
+        dict(id="lkw", gruppe="Netz", name="Lkw-Vorrangrouten (nicht verfügbar)", chip="offen", farbe="#a65628", datei="14_lkw_routen.geojson",
+             text="OFFEN: Die Stadt Hamm veröffentlicht den Lkw-Routenplan nur als PDF (06/2013) und über einen Online-Viewer, dessen Kartendienst automatisierte Abrufe sperrt. Keine Geometrie aus städtischen Daten verfügbar. Siehe offen.md.", quellen=["Q21"], an=False, leer="Keine Geometrie verfügbar."),
+        dict(id="vorschlag", gruppe="Netz", name="Netzvorschlag (Rang, 400-m-Einzug)", chip="projekt", farbe="#0072b2", datei="15_netzvorschlag.geojson",
+             text="Vorschläge des Teams aus recherche/hub_vorschlaege/vorschlaege.geojson mit Rangnummer und 400-m-Einzugskreis.", quellen=["Q20"], an=True,
+             leer="Datei recherche/hub_vorschlaege/vorschlaege.geojson lag beim Bauen nicht vor. Neubau: python -X utf8 recherche/hub_karte/build.py"),
+    ]
+
+
+# ------------------------------------------------------------------ Leaflet einbetten
+LEAFLET_SRI = {  # offizielle SRI-Pruefsummen von Leaflet 1.9.4 (leafletjs.com Quick-Start)
+    "leaflet.css": "p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=",
+    "leaflet.js": "20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",
+}
+
+
+def leaflet_tags():
+    """Leaflet 1.9.4 (BSD-2-Clause) wird eingebettet, damit die Karte auch ohne CDN-Zugriff startet.
+    Eingebettet wird nur, wenn die lokale Datei die offizielle SRI-Pruefsumme hat; sonst CDN-Tag mit SRI."""
+    import base64
+    import hashlib
+    lib = RD / "lib" / "leaflet-1.9.4"
+    try:
+        cssb = (lib / "leaflet.css").read_bytes()
+        jsb = (lib / "leaflet.js").read_bytes()
+        ok = (base64.b64encode(hashlib.sha256(cssb).digest()).decode() == LEAFLET_SRI["leaflet.css"]
+              and base64.b64encode(hashlib.sha256(jsb).digest()).decode() == LEAFLET_SRI["leaflet.js"])
+        if ok and b"</script" not in jsb.lower():
+            return ("<style>\n" + cssb.decode("utf-8") + "\n</style>", "<script>\n" + jsb.decode("utf-8") + "\n</script>", "eingebettet (1.9.4, SRI geprüft)")
+    except OSError:
+        pass
+    return ('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-' + LEAFLET_SRI["leaflet.css"] + '" crossorigin="">',
+            '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-' + LEAFLET_SRI["leaflet.js"] + '" crossorigin=""></script>',
+            "CDN unpkg (lokale Datei fehlt oder Prüfsumme weicht ab)")
+
+
+# ------------------------------------------------------------------ Hauptprogramm
+def pruefe_koordinaten(layers):
+    schlecht = []
+
+    def walk(c, name):
+        if isinstance(c[0], (int, float)):
+            lon, lat = c[0], c[1]
+            if not (BBOX_OK[0] <= lat <= BBOX_OK[1] and BBOX_OK[2] <= lon <= BBOX_OK[3]):
+                schlecht.append((name, lat, lon))
+        else:
+            for x in c:
+                walk(x, name)
+    for name, fcc in layers.items():
+        for f in fcc["features"]:
+            walk(f["geometry"]["coordinates"], name)
+    return schlecht
+
+
+def main():
+    rd = lade_roh()
+    print("Rohdaten geladen: TN", len(rd["tn"]), "Gebäude(Parken)", len(rd["geb"]), "Adressen", len(rd["adr"]))
+    f_inn = ebene_innenstadt(rd)
+    f_such = ebene_suchraum()
+    f_fgz = ebene_fussgaengerzonen(rd)
+    f_frei = ebene_frei(rd)
+    f_baug = ebene_baugebiete(rd)
+    f_pp, f_ph, f_tg, f_osm, pstat = ebenen_parken(rd)
+    f_orte = ebene_weitere_orte(rd)
+    f_st, st_quelle, st_warn = ebene_stationen(rd)
+    f_kand = ebene_kandidaten()
+    f_dep, dep_aus = ebene_depots()
+    f_vor, vor_da, vor_warn = ebene_vorschlaege()
+
+    layers = {
+        "innenstadt": f_inn, "suchraum": f_such, "fgz": f_fgz, "frei": f_frei, "baug": f_baug, "pp": f_pp, "ph": f_ph, "tg": f_tg,
+        "osmpark": f_osm, "orte": f_orte, "stationen": f_st, "kand": f_kand, "depots": f_dep, "lkw": [], "vorschlag": f_vor}
+    st_mix = {}
+    for f in f_st:
+        st_mix[f["properties"]["qt"]] = st_mix.get(f["properties"]["qt"], 0) + 1
+    metas = ebenen_meta({}, st_quelle, st_mix)
+    fcs = {}
+    for m in metas:
+        fcs[m["id"]] = fc(layers[m["id"]])
+        (EB / m["datei"]).write_text(json.dumps(fcs[m["id"]], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        m["anzahl"] = len(layers[m["id"]])
+    schlecht = pruefe_koordinaten(fcs)
+    quellen_csv()
+
+    # Quellen-Tabelle fuer die Karte
+    q_tab = [dict(id=q[0], titel=q[1], herausgeber=q[2], url=q[3], lizenz=q[4], stand=q[5], ebene=q[6], amtlich=q[7]) for q in QUELLEN]
+    for m in metas:
+        m["quellen_detail"] = [dict(id=i, titel=Q[i][1], lizenz=Q[i][4], stand=Q[i][5], amtlich=Q[i][7], url=Q[i][3]) for i in m["quellen"]]
+    daten = {
+        "gebaut": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "markt": [MARKT[1], MARKT[0]], "r_such": R_SUCH,
+        "stationen_quelle": st_quelle, "vorschlaege_da": vor_da,
+        "ebenen": metas, "daten": fcs, "quellen": q_tab,
+    }
+    tpl = (HERE / "vorlage.html").read_text(encoding="utf-8")
+    js = json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    html = tpl.replace("/*__DATEN__*/null", js)
+    if html == tpl:
+        raise SystemExit("Platzhalter /*__DATEN__*/null in vorlage.html nicht gefunden")
+    css_tag, js_tag, lib_modus = leaflet_tags()
+    html = html.replace("<!--__LEAFLET_CSS__-->", css_tag).replace("<!--__LEAFLET_JS__-->", js_tag)
+    print("Leaflet:", lib_modus)
+    (HERE / "hub-karte.html").write_text(html, encoding="utf-8")
+
+    print("\nEbenen (Objekte):")
+    for m in metas:
+        print(f"  {m['id']:<10} {m['anzahl']:>4}  {m['name']}")
+    print("OSM-Parken:", pstat)
+    print("Stationen-Quelle:", st_quelle, "| Vorschläge eingebunden:", vor_da)
+    if dep_aus:
+        print("Depots außerhalb Kartenraum (nicht dargestellt):", len(dep_aus))
+    for w in st_warn + vor_warn:
+        print("WARNUNG:", w)
+    if schlecht:
+        print("WARNUNG: Koordinaten außerhalb Raum Hamm:", schlecht[:5], "…", len(schlecht))
+    else:
+        print("Koordinatenprüfung: alle Koordinaten im Raum Hamm (lat 51.6–51.75, lon 7.7–8.0)")
+    print("hub-karte.html:", round((HERE / "hub-karte.html").stat().st_size / 1024), "KB")
+
+
+if __name__ == "__main__":
+    main()

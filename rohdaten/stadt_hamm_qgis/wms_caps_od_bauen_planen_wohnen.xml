@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WMS_Capabilities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sld="http://www.opengis.net/sld" xmlns:qgs="http://www.qgis.org/wms" xmlns="http://www.opengis.net/wms" xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd http://www.qgis.org/wms https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;REQUEST=GetSchemaExtension" version="1.3.0">
+ <Service>
+  <Name>WMS</Name>
+  <Title>Bauen_Planen_Wohnen</Title>
+  <KeywordList>
+   <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+   <Keyword>Bauen</Keyword>
+   <Keyword>Planen</Keyword>
+   <Keyword>Wohnen</Keyword>
+  </KeywordList>
+  <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/wmsserver/qgisserver" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+  <ContactInformation>
+   <ContactPersonPrimary>
+    <ContactPerson>Vermessungs- und Katasteramt</ContactPerson>
+    <ContactOrganization>Stadt Hamm</ContactOrganization>
+   </ContactPersonPrimary>
+   <ContactPosition>Gutachterausschuss</ContactPosition>
+   <ContactVoiceTelephone>+49 2381 17-4202</ContactVoiceTelephone>
+   <ContactElectronicMailAddress>Gutachterausschuss@stadt.hamm.de</ContactElectronicMailAddress>
+  </ContactInformation>
+  <Fees>no conditions apply</Fees>
+  <AccessConstraints>None</AccessConstraints>
+ </Service>
+ <Capability>
+  <Request>
+   <GetCapabilities>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetCapabilities>
+   <GetMap>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>image/png; mode=16bit</Format>
+    <Format>image/png; mode=8bit</Format>
+    <Format>image/png; mode=1bit</Format>
+    <Format>application/dxf</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetMap>
+   <GetFeatureInfo>
+    <Format>text/plain</Format>
+    <Format>text/html</Format>
+    <Format>text/xml</Format>
+    <Format>application/vnd.ogc.gml</Format>
+    <Format>application/vnd.ogc.gml/3.1.1</Format>
+    <Format>application/json</Format>
+    <Format>application/geo+json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetFeatureInfo>
+   <sld:GetLegendGraphic>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>application/json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:GetLegendGraphic>
+   <sld:DescribeLayer>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:DescribeLayer>
+   <qgs:GetStyles>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </qgs:GetStyles>
+  </Request>
+  <Exception>
+   <Format>XML</Format>
+  </Exception>
+  <sld:UserDefinedSymbolization SupportSLD="1" RemoteWCS="0" UserLayer="0" UserStyle="1" InlineFeature="0" RemoteWFS="0"/>
+  <Layer queryable="1">
+   <Name>Bauen_Planen_Wohnen</Name>
+   <Title>Bauen_Planen_Wohnen</Title>
+   <KeywordList>
+    <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+    <Keyword>Bauen</Keyword>
+    <Keyword>Planen</Keyword>
+    <Keyword>Wohnen</Keyword>
+   </KeywordList>
+   <CRS>CRS:84</CRS>
+   <CRS>EPSG:4326</CRS>
+   <CRS>EPSG:3857</CRS>
+   <CRS>EPSG:25832</CRS>
+   <EX_GeographicBoundingBox>
+    <westBoundLongitude>7.561834</westBoundLongitude>
+    <eastBoundLongitude>8.110633</eastBoundLongitude>
+    <southBoundLatitude>51.562239</southBoundLatitude>
+    <northBoundLatitude>51.755454</northBoundLatitude>
+   </EX_GeographicBoundingBox>
+   <BoundingBox miny="5713323.099" maxy="5734216.94" CRS="EPSG:25832" minx="400722.616" maxx="438358.504"/>
+   <BoundingBox miny="6721356.539" maxy="6756028.539" CRS="EPSG:3857" minx="841779.517" maxx="902871.47"/>
+   <BoundingBox miny="7.561834" maxy="8.110633" CRS="EPSG:4326" minx="51.562239" maxx="51.755454"/>
+   <Layer queryable="1">
+    <Name>Wohnlage_2027</Name>
+    <Title>Wohnlage_2027</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.68257</westBoundLongitude>
+     <eastBoundLongitude>7.993722</eastBoundLongitude>
+     <southBoundLatitude>51.579097</southBoundLatitude>
+     <northBoundLatitude>51.738977</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715042.5" maxy="5732489.5" CRS="EPSG:25832" minx="409028.375" maxx="430277.907"/>
+    <BoundingBox miny="6724375.654" maxy="6753065.944" CRS="EPSG:3857" minx="855219.78" maxx="889857.056"/>
+    <BoundingBox miny="7.682569" maxy="7.993722" CRS="EPSG:4326" minx="51.579096" maxx="51.738977"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Wohnlage_2027&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Wohnlage</Name>
+    <Title>Wohnlage</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.682569</westBoundLongitude>
+     <eastBoundLongitude>7.993722</eastBoundLongitude>
+     <southBoundLatitude>51.579096</southBoundLatitude>
+     <northBoundLatitude>51.738977</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715042.5" maxy="5732489.5" CRS="EPSG:25832" minx="409028.375" maxx="430277.907"/>
+    <BoundingBox miny="6724375.654" maxy="6753065.944" CRS="EPSG:3857" minx="855219.78" maxx="889857.056"/>
+    <BoundingBox miny="7.682569" maxy="7.993722" CRS="EPSG:4326" minx="51.579096" maxx="51.738977"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Wohnlage&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Wohnlage_2023</Name>
+    <Title>Wohnlage_2023</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.682569</westBoundLongitude>
+     <eastBoundLongitude>7.993722</eastBoundLongitude>
+     <southBoundLatitude>51.579096</southBoundLatitude>
+     <northBoundLatitude>51.738977</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715042.5" maxy="5732489.5" CRS="EPSG:25832" minx="409028.375" maxx="430277.907"/>
+    <BoundingBox miny="6724375.654" maxy="6753065.944" CRS="EPSG:3857" minx="855219.78" maxx="889857.056"/>
+    <BoundingBox miny="7.682569" maxy="7.993722" CRS="EPSG:4326" minx="51.579096" maxx="51.738977"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Wohnlage_2023&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Wohnlage_Legende</Name>
+    <Title>Wohnlage_Legende</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.682569</westBoundLongitude>
+     <eastBoundLongitude>7.993722</eastBoundLongitude>
+     <southBoundLatitude>51.579096</southBoundLatitude>
+     <northBoundLatitude>51.738977</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715042.5" maxy="5732489.5" CRS="EPSG:25832" minx="409028.375" maxx="430277.907"/>
+    <BoundingBox miny="6724375.654" maxy="6753065.944" CRS="EPSG:3857" minx="855219.78" maxx="889857.056"/>
+    <BoundingBox miny="7.682569" maxy="7.993722" CRS="EPSG:4326" minx="51.579096" maxx="51.738977"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Wohnlage_Legende&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+    <MinScaleDenominator>0</MinScaleDenominator>
+    <MaxScaleDenominator>2500</MaxScaleDenominator>
+   </Layer>
+   <Layer queryable="1">
+    <Name>LoRaWAN</Name>
+    <Title>LoRaWAN</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.729189</westBoundLongitude>
+     <eastBoundLongitude>7.924959</eastBoundLongitude>
+     <southBoundLatitude>51.635388</southBoundLatitude>
+     <northBoundLatitude>51.710072</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5721065" maxy="5729341" CRS="EPSG:25832" minx="412193.625" maxx="425603.938"/>
+    <BoundingBox miny="6734169.468" maxy="6747871.391" CRS="EPSG:3857" minx="860409.477" maxx="882206.762"/>
+    <BoundingBox miny="7.729189" maxy="7.924999" CRS="EPSG:4326" minx="51.633737" maxx="51.710072"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=LoRaWAN&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>aktuelle_baugebiete</Name>
+    <Title>aktuelle_baugebiete</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.728455</westBoundLongitude>
+     <eastBoundLongitude>7.876186</eastBoundLongitude>
+     <southBoundLatitude>51.634418</southBoundLatitude>
+     <northBoundLatitude>51.701195</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5721142.219" maxy="5728404.122" CRS="EPSG:25832" minx="412138.971" maxx="422226.295"/>
+    <BoundingBox miny="6734292.434" maxy="6746276.181" CRS="EPSG:3857" minx="860347.732" maxx="876772.897"/>
+    <BoundingBox miny="7.728635" maxy="7.876185" CRS="EPSG:4326" minx="51.634422" maxx="51.701191"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=aktuelle_baugebiete&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Bodenrichtwertzonen</Name>
+    <Title>Bodenrichtwertzonen</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746168</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Bodenrichtwertzonen&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Bodenrichtwertzonen_2025</Name>
+    <Title>Bodenrichtwertzonen_2025</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Bodenrichtwertzonen_2025&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Bodenrichtwertzonen_2024</Name>
+    <Title>Bodenrichtwertzonen_2024</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Bodenrichtwertzonen_2024&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Bodenrichtwertzonen_2023</Name>
+    <Title>Bodenrichtwertzonen_2023</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Bodenrichtwertzonen_2023&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2022</Name>
+    <Title>bodenrichtwertzonen_2022</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672187</westBoundLongitude>
+     <eastBoundLongitude>7.999492</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408325.687" maxx="430673.625"/>
+    <BoundingBox miny="6723868.974" maxy="6754358.861" CRS="EPSG:3857" minx="854063.998" maxx="890499.367"/>
+    <BoundingBox miny="7.672187" maxy="7.999492" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2022&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2021</Name>
+    <Title>bodenrichtwertzonen_2021</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2021&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2020</Name>
+    <Title>bodenrichtwertzonen_2020</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2020&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2019</Name>
+    <Title>bodenrichtwertzonen_2019</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2019&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2018</Name>
+    <Title>bodenrichtwertzonen_2018</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2018&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2017</Name>
+    <Title>bodenrichtwertzonen_2017</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2017&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2016</Name>
+    <Title>bodenrichtwertzonen_2016</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2016&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2015</Name>
+    <Title>bodenrichtwertzonen_2015</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2015&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2014</Name>
+    <Title>bodenrichtwertzonen_2014</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2014&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2013</Name>
+    <Title>bodenrichtwertzonen_2013</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672191</westBoundLongitude>
+     <eastBoundLongitude>7.999515</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746173</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284.5" CRS="EPSG:25832" minx="408326" maxx="430675.219"/>
+    <BoundingBox miny="6723868.983" maxy="6754359.704" CRS="EPSG:3857" minx="854064.487" maxx="890501.927"/>
+    <BoundingBox miny="7.672191" maxy="7.999515" CRS="EPSG:4326" minx="51.576268" maxx="51.746173"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2013&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2012</Name>
+    <Title>bodenrichtwertzonen_2012</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.99954</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746178</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714741" maxy="5733285" CRS="EPSG:25832" minx="408326.312" maxx="430676.907"/>
+    <BoundingBox miny="6723869.797" maxy="6754360.55" CRS="EPSG:3857" minx="854064.976" maxx="890504.627"/>
+    <BoundingBox miny="7.672196" maxy="7.99954" CRS="EPSG:4326" minx="51.576272" maxx="51.746178"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2012&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2011</Name>
+    <Title>bodenrichtwertzonen_2011</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672191</westBoundLongitude>
+     <eastBoundLongitude>7.999515</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746173</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284.5" CRS="EPSG:25832" minx="408326" maxx="430675.219"/>
+    <BoundingBox miny="6723868.983" maxy="6754359.704" CRS="EPSG:3857" minx="854064.487" maxx="890501.927"/>
+    <BoundingBox miny="7.672191" maxy="7.999515" CRS="EPSG:4326" minx="51.576268" maxx="51.746173"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2011&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>bodenrichtwertzonen_2010</Name>
+    <Title>bodenrichtwertzonen_2010</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672191</westBoundLongitude>
+     <eastBoundLongitude>7.999515</eastBoundLongitude>
+     <southBoundLatitude>51.576268</southBoundLatitude>
+     <northBoundLatitude>51.746173</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284.5" CRS="EPSG:25832" minx="408326" maxx="430675.219"/>
+    <BoundingBox miny="6723868.983" maxy="6754359.704" CRS="EPSG:3857" minx="854064.487" maxx="890501.927"/>
+    <BoundingBox miny="7.672191" maxy="7.999515" CRS="EPSG:4326" minx="51.576268" maxx="51.746173"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=bodenrichtwertzonen_2010&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Stadtbezirksgrenzen</Name>
+    <Title>Stadtbezirksgrenzen</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.566767</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.575037</southBoundLatitude>
+     <northBoundLatitude>51.746169</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.975" maxy="5733283.937" CRS="EPSG:25832" minx="408326.327" maxx="430674.249"/>
+    <BoundingBox miny="6723869.759" maxy="6754358.773" CRS="EPSG:3857" minx="854065.032" maxx="890500.359"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576272" maxx="51.746168"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Stadtbezirksgrenzen&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+  </Layer>
+ </Capability>
+</WMS_Capabilities>

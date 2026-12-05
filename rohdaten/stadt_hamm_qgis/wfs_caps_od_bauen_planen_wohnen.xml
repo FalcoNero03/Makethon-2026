@@ -1,0 +1,434 @@
+<WFS_Capabilities xmlns:gml="http://www.opengis.net/gml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ows="http://www.opengis.net/ows" xmlns:ogc="http://www.opengis.net/ogc" updateSequence="0" xmlns="http://www.opengis.net/wfs" xsi:schemaLocation="http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1.0">
+ <ows:ServiceIdentification>
+  <ows:Title>Bauen_Planen_Wohnen</ows:Title>
+  <ows:Keywords>
+   <ows:Keyword>Bauen</ows:Keyword>
+   <ows:Keyword>Planen</ows:Keyword>
+   <ows:Keyword>Wohnen</ows:Keyword>
+  </ows:Keywords>
+  <ows:ServiceType>WFS</ows:ServiceType>
+  <ows:ServiceTypeVersion>1.1.0</ows:ServiceTypeVersion>
+  <ows:Fees>no conditions apply</ows:Fees>
+  <ows:AccessConstraints>None</ows:AccessConstraints>
+ </ows:ServiceIdentification>
+ <ows:ServiceProvider>
+  <ows:ProviderName>Stadt Hamm</ows:ProviderName>
+  <ows:ServiceContact>
+   <ows:IndividualName>Vermessungs- und Katasteramt</ows:IndividualName>
+   <ows:PositionName>Gutachterausschuss</ows:PositionName>
+   <ows:Role>PointOfContact</ows:Role>
+  </ows:ServiceContact>
+ </ows:ServiceProvider>
+ <ows:OperationsMetadata>
+  <ows:Operation name="GetCapabilities">
+   <ows:DCP>
+    <ows:HTTP>
+     <ows:Get xlink:href="https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs"/>
+     <ows:Post xlink:href="https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs"/>
+    </ows:HTTP>
+   </ows:DCP>
+   <ows:Parameter name="service">
+    <ows:Value>WFS</ows:Value>
+   </ows:Parameter>
+   <ows:Parameter name="AcceptVersions">
+    <ows:Value>1.1.0</ows:Value>
+    <ows:Value>1.0.0</ows:Value>
+   </ows:Parameter>
+   <ows:Parameter name="AcceptFormats">
+    <ows:Value>text/xml</ows:Value>
+   </ows:Parameter>
+  </ows:Operation>
+  <ows:Operation name="DescribeFeatureType">
+   <ows:DCP>
+    <ows:HTTP>
+     <ows:Get xlink:href="https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs"/>
+     <ows:Post xlink:href="https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs"/>
+    </ows:HTTP>
+   </ows:DCP>
+   <ows:Parameter name="outputFormat">
+    <ows:Value>XMLSCHEMA</ows:Value>
+    <ows:Value>text/xml; subtype=gml/2.1.2</ows:Value>
+    <ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+   </ows:Parameter>
+  </ows:Operation>
+  <ows:Operation name="GetFeature">
+   <ows:DCP>
+    <ows:HTTP>
+     <ows:Get xlink:href="https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs"/>
+     <ows:Post xlink:href="https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs"/>
+    </ows:HTTP>
+   </ows:DCP>
+   <ows:Parameter name="outputFormat">
+    <ows:Value>text/xml; subtype=gml/2.1.2</ows:Value>
+    <ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+    <ows:Value>application/vnd.geo+json</ows:Value>
+   </ows:Parameter>
+   <ows:Parameter name="resultType">
+    <ows:Value>results</ows:Value>
+    <ows:Value>hits</ows:Value>
+   </ows:Parameter>
+  </ows:Operation>
+  <ows:Operation name="Transaction">
+   <ows:DCP>
+    <ows:HTTP>
+     <ows:Get xlink:href="https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs"/>
+     <ows:Post xlink:href="https://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_bauen_planen_wohnen.qgs"/>
+    </ows:HTTP>
+   </ows:DCP>
+   <ows:Parameter name="inputFormat">
+    <ows:Value>text/xml; subtype=gml/2.1.2</ows:Value>
+    <ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+    <ows:Value>application/vnd.geo+json</ows:Value>
+   </ows:Parameter>
+  </ows:Operation>
+ </ows:OperationsMetadata>
+ <FeatureTypeList>
+  <Operations>
+   <Operation>Query</Operation>
+  </Operations>
+  <FeatureType>
+   <Name>Bodenrichtwertzonen_2024</Name>
+   <Title>Bodenrichtwertzonen_2024</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Wohnlage_2023</Name>
+   <Title>Wohnlage_2023</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.682569 51.579096</ows:LowerCorner>
+    <ows:UpperCorner>7.993722 51.738977</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Wohnlage_Legende</Name>
+   <Title>Wohnlage_Legende</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.682569 51.579096</ows:LowerCorner>
+    <ows:UpperCorner>7.993722 51.738977</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Wohnlage</Name>
+   <Title>Wohnlage</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.682569 51.579096</ows:LowerCorner>
+    <ows:UpperCorner>7.993722 51.738977</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>aktuelle_baugebiete</Name>
+   <Title>aktuelle_baugebiete</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.728635 51.634422</ows:LowerCorner>
+    <ows:UpperCorner>7.876185 51.701191</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2010</Name>
+   <Title>bodenrichtwertzonen_2010</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672191 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999515 51.746173</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2011</Name>
+   <Title>bodenrichtwertzonen_2011</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672191 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999515 51.746173</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2012</Name>
+   <Title>bodenrichtwertzonen_2012</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576272</ows:LowerCorner>
+    <ows:UpperCorner>7.99954 51.746178</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2013</Name>
+   <Title>bodenrichtwertzonen_2013</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672191 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999515 51.746173</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2014</Name>
+   <Title>bodenrichtwertzonen_2014</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2015</Name>
+   <Title>bodenrichtwertzonen_2015</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2016</Name>
+   <Title>bodenrichtwertzonen_2016</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2017</Name>
+   <Title>bodenrichtwertzonen_2017</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2018</Name>
+   <Title>bodenrichtwertzonen_2018</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2019</Name>
+   <Title>bodenrichtwertzonen_2019</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2020</Name>
+   <Title>bodenrichtwertzonen_2020</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2021</Name>
+   <Title>bodenrichtwertzonen_2021</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>bodenrichtwertzonen_2022</Name>
+   <Title>bodenrichtwertzonen_2022</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672187 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999492 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Bodenrichtwertzonen_2023</Name>
+   <Title>Bodenrichtwertzonen_2023</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Bodenrichtwertzonen_2025</Name>
+   <Title>Bodenrichtwertzonen_2025</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>LoRaWAN</Name>
+   <Title>LoRaWAN</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.729189 51.633737</ows:LowerCorner>
+    <ows:UpperCorner>7.924999 51.710072</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Stadtbezirksgrenzen</Name>
+   <Title>Stadtbezirksgrenzen</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <OtherSRS>EPSG:3857</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576272</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746168</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+ </FeatureTypeList>
+ <ogc:Filter_Capabilities>
+  <ogc:Spatial_Capabilities>
+   <ogc:GeometryOperands>
+    <ogc:GeometryOperand>gml:Point</ogc:GeometryOperand>
+    <ogc:GeometryOperand>gml:LineString</ogc:GeometryOperand>
+    <ogc:GeometryOperand>gml:Polygon</ogc:GeometryOperand>
+    <ogc:GeometryOperand>gml:Envelope</ogc:GeometryOperand>
+   </ogc:GeometryOperands>
+   <ogc:SpatialOperators>
+    <ogc:SpatialOperator name="Equals"/>
+    <ogc:SpatialOperator name="Disjoint"/>
+    <ogc:SpatialOperator name="Touches"/>
+    <ogc:SpatialOperator name="Within"/>
+    <ogc:SpatialOperator name="Overlaps"/>
+    <ogc:SpatialOperator name="Crosses"/>
+    <ogc:SpatialOperator name="Intersects"/>
+    <ogc:SpatialOperator name="Contains"/>
+    <ogc:SpatialOperator name="BBOX"/>
+   </ogc:SpatialOperators>
+  </ogc:Spatial_Capabilities>
+  <ogc:Scalar_Capabilities>
+   <ogc:LogicalOperators/>
+   <ogc:ComparisonOperators>
+    <ogc:ComparisonOperator>LessThan</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>GreaterThan</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>LessThanEqualTo</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>GreaterThanEqualTo</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>EqualTo</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>Like</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>Between</ogc:ComparisonOperator>
+   </ogc:ComparisonOperators>
+  </ogc:Scalar_Capabilities>
+  <ogc:Id_Capabilities>
+   <ogc:FID/>
+  </ogc:Id_Capabilities>
+ </ogc:Filter_Capabilities>
+</WFS_Capabilities>

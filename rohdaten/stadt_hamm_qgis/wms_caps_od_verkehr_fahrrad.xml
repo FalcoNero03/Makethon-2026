@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WMS_Capabilities xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd http://www.qgis.org/wms https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;SERVICE=WMS&amp;REQUEST=GetSchemaExtension" version="1.3.0" xmlns="http://www.opengis.net/wms" xmlns:qgs="http://www.qgis.org/wms" xmlns:sld="http://www.opengis.net/sld" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+ <Service>
+  <Name>WMS</Name>
+  <Title>Verkehrsdaten der Stadt HAmm</Title>
+  <Abstract><![CDATA[OpenData zum Thema Verkehr in der Stadt Hamm!]]></Abstract>
+  <KeywordList>
+   <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+   <Keyword>Verkehr</Keyword>
+   <Keyword>ÖPNV</Keyword>
+  </KeywordList>
+  <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de" xlink:type="simple"/>
+  <ContactInformation>
+   <ContactPersonPrimary>
+    <ContactPerson>Stadtplanungsamt</ContactPerson>
+    <ContactOrganization>Stadt Hamm</ContactOrganization>
+   </ContactPersonPrimary>
+   <ContactVoiceTelephone>+49 2381 17-0</ContactVoiceTelephone>
+   <ContactElectronicMailAddress>info@stadt.hamm.de</ContactElectronicMailAddress>
+  </ContactInformation>
+  <Fees>conditions unknown</Fees>
+  <AccessConstraints>None</AccessConstraints>
+ </Service>
+ <Capability>
+  <Request>
+   <GetCapabilities>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;" xlink:type="simple"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetCapabilities>
+   <GetMap>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>image/png; mode=16bit</Format>
+    <Format>image/png; mode=8bit</Format>
+    <Format>image/png; mode=1bit</Format>
+    <Format>application/dxf</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;" xlink:type="simple"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetMap>
+   <GetFeatureInfo>
+    <Format>text/plain</Format>
+    <Format>text/html</Format>
+    <Format>text/xml</Format>
+    <Format>application/vnd.ogc.gml</Format>
+    <Format>application/vnd.ogc.gml/3.1.1</Format>
+    <Format>application/json</Format>
+    <Format>application/geo+json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;" xlink:type="simple"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetFeatureInfo>
+   <sld:GetLegendGraphic>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>application/json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;" xlink:type="simple"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:GetLegendGraphic>
+   <sld:DescribeLayer>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;" xlink:type="simple"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:DescribeLayer>
+   <qgs:GetStyles>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;" xlink:type="simple"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </qgs:GetStyles>
+  </Request>
+  <Exception>
+   <Format>XML</Format>
+  </Exception>
+  <sld:UserDefinedSymbolization InlineFeature="0" UserLayer="0" UserStyle="1" RemoteWFS="0" SupportSLD="1" RemoteWCS="0"/>
+  <Layer queryable="1">
+   <Name>Verkehr</Name>
+   <Title>Verkehrsdaten der Stadt HAmm</Title>
+   <Abstract><![CDATA[OpenData zum Thema Verkehr in der Stadt Hamm!]]></Abstract>
+   <KeywordList>
+    <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+    <Keyword>Verkehr</Keyword>
+    <Keyword>ÖPNV</Keyword>
+   </KeywordList>
+   <CRS>CRS:84</CRS>
+   <CRS>EPSG:4326</CRS>
+   <CRS>EPSG:3857</CRS>
+   <CRS>EPSG:25832</CRS>
+   <EX_GeographicBoundingBox>
+    <westBoundLongitude>7.783559</westBoundLongitude>
+    <eastBoundLongitude>7.877651</eastBoundLongitude>
+    <southBoundLatitude>51.644989</southBoundLatitude>
+    <northBoundLatitude>51.677239</northBoundLatitude>
+   </EX_GeographicBoundingBox>
+   <BoundingBox maxx="422344.815" CRS="EPSG:25832" miny="5722253.821" maxy="5725737.889" minx="415891.167"/>
+   <BoundingBox maxx="876936.04" CRS="EPSG:3857" miny="6736187.74" maxy="6741975.106" minx="866461.855"/>
+   <BoundingBox maxx="51.677239" CRS="EPSG:4326" miny="7.783559" maxy="7.877651" minx="51.644989"/>
+   <Layer queryable="1">
+    <Name>Radewanderstrecken</Name>
+    <Title>Radewanderstrecken</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.669546</westBoundLongitude>
+     <eastBoundLongitude>8.01469</eastBoundLongitude>
+     <southBoundLatitude>51.573699</southBoundLatitude>
+     <northBoundLatitude>51.747911</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox maxx="431723.063" CRS="EPSG:25832" miny="5714458" maxy="5733463.5" minx="408146.562"/>
+    <BoundingBox maxx="892191.181" CRS="EPSG:3857" miny="6723408.892" maxy="6754672.175" minx="853769.992"/>
+    <BoundingBox maxx="51.747911" CRS="EPSG:4326" miny="7.669546" maxy="8.01469" minx="51.573699"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Radewanderstrecken&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xlink:type="simple"/>
+     </LegendURL>
+    </Style>
+    <MinScaleDenominator>0</MinScaleDenominator>
+    <MaxScaleDenominator>10000</MaxScaleDenominator>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Radwanderwege</Name>
+    <Title>Radwanderwege</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.666808</westBoundLongitude>
+     <eastBoundLongitude>8.00985</eastBoundLongitude>
+     <southBoundLatitude>51.572954</southBoundLatitude>
+     <northBoundLatitude>51.749974</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox maxx="431386.5" CRS="EPSG:25832" miny="5714378.5" maxy="5733697.5" minx="407961.75"/>
+    <BoundingBox maxx="891652.322" CRS="EPSG:3857" miny="6723275.493" maxy="6755043.032" minx="853465.192"/>
+    <BoundingBox maxx="51.749974" CRS="EPSG:4326" miny="7.666808" maxy="8.00985" minx="51.572954"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Radwanderwege&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xlink:type="simple"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Rundwege</Name>
+    <Title>Rundwege</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.680226</westBoundLongitude>
+     <eastBoundLongitude>7.970763</eastBoundLongitude>
+     <southBoundLatitude>51.574393</southBoundLatitude>
+     <northBoundLatitude>51.743104</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox maxx="428679.532" CRS="EPSG:25832" miny="5714522" maxy="5732971" minx="408875.187"/>
+    <BoundingBox maxx="887301.251" CRS="EPSG:3857" miny="6723533.118" maxy="6753807.963" minx="854958.859"/>
+    <BoundingBox maxx="51.743104" CRS="EPSG:4326" miny="7.680226" maxy="7.970763" minx="51.574393"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Rundwege&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xlink:type="simple"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Alle_Radwanderwege</Name>
+    <Title>Alle_Radwanderwege</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.666354</westBoundLongitude>
+     <eastBoundLongitude>8.018167</eastBoundLongitude>
+     <southBoundLatitude>51.572936</southBoundLatitude>
+     <northBoundLatitude>51.750242</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox maxx="431962.938" CRS="EPSG:25832" miny="5714377" maxy="5733719.5" minx="407930.812"/>
+    <BoundingBox maxx="892578.217" CRS="EPSG:3857" miny="6723272.173" maxy="6755091.237" minx="853414.672"/>
+    <BoundingBox maxx="51.750242" CRS="EPSG:4326" miny="7.666354" maxy="8.018167" minx="51.572936"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Alle_Radwanderwege&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xlink:type="simple"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Fahrrad-Promenade</Name>
+    <Title>Fahrrad-Promenade</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.811198</westBoundLongitude>
+     <eastBoundLongitude>7.825701</eastBoundLongitude>
+     <southBoundLatitude>51.678127</southBoundLatitude>
+     <northBoundLatitude>51.685087</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox maxx="418808.362" CRS="EPSG:25832" miny="5725908.761" maxy="5726666.142" minx="417818.29"/>
+    <BoundingBox maxx="871152.976" CRS="EPSG:3857" miny="6742135.235" maxy="6743383.481" minx="869539.431"/>
+    <BoundingBox maxx="51.685083" CRS="EPSG:4326" miny="7.811205" maxy="7.825701" minx="51.67813"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr_fahrrad.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Fahrrad-Promenade&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xlink:type="simple"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+  </Layer>
+ </Capability>
+</WMS_Capabilities>

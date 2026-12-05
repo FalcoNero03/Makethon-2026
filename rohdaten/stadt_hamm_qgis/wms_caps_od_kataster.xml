@@ -1,0 +1,1258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WMS_Capabilities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sld="http://www.opengis.net/sld" xmlns:qgs="http://www.qgis.org/wms" xmlns="http://www.opengis.net/wms" xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd http://www.qgis.org/wms https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;REQUEST=GetSchemaExtension" version="1.3.0">
+ <Service>
+  <Name>WMS</Name>
+  <Title>Flurstuecks-Eigentuemer</Title>
+  <KeywordList>
+   <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+  </KeywordList>
+  <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+  <ContactInformation>
+   <ContactPersonPrimary>
+    <ContactPerson>Vermessungs- und Katasteramt</ContactPerson>
+    <ContactOrganization>Stadt Hamm</ContactOrganization>
+   </ContactPersonPrimary>
+   <ContactPosition>Geodatenmanagment</ContactPosition>
+   <ContactVoiceTelephone>+49 2381 17-4223</ContactVoiceTelephone>
+   <ContactElectronicMailAddress>katasteramt@stadt.hamm.de</ContactElectronicMailAddress>
+  </ContactInformation>
+  <Fees>no conditions apply</Fees>
+  <AccessConstraints>None</AccessConstraints>
+ </Service>
+ <Capability>
+  <Request>
+   <GetCapabilities>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetCapabilities>
+   <GetMap>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>image/png; mode=16bit</Format>
+    <Format>image/png; mode=8bit</Format>
+    <Format>image/png; mode=1bit</Format>
+    <Format>application/dxf</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetMap>
+   <GetFeatureInfo>
+    <Format>text/plain</Format>
+    <Format>text/html</Format>
+    <Format>text/xml</Format>
+    <Format>application/vnd.ogc.gml</Format>
+    <Format>application/vnd.ogc.gml/3.1.1</Format>
+    <Format>application/json</Format>
+    <Format>application/geo+json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetFeatureInfo>
+   <sld:GetLegendGraphic>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>application/json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:GetLegendGraphic>
+   <sld:DescribeLayer>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:DescribeLayer>
+   <qgs:GetStyles>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </qgs:GetStyles>
+  </Request>
+  <Exception>
+   <Format>XML</Format>
+  </Exception>
+  <sld:UserDefinedSymbolization SupportSLD="1" RemoteWCS="0" UserLayer="0" UserStyle="1" InlineFeature="0" RemoteWFS="0"/>
+  <Layer queryable="1">
+   <Name>eigentuemer</Name>
+   <Title>Flurstuecks-Eigentuemer</Title>
+   <KeywordList>
+    <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+   </KeywordList>
+   <CRS>CRS:84</CRS>
+   <CRS>EPSG:4647</CRS>
+   <CRS>EPSG:4326</CRS>
+   <CRS>EPSG:25832</CRS>
+   <EX_GeographicBoundingBox>
+    <westBoundLongitude>7.582748</westBoundLongitude>
+    <eastBoundLongitude>8.088597</eastBoundLongitude>
+    <southBoundLatitude>51.571068</southBoundLatitude>
+    <northBoundLatitude>51.751065</northBoundLatitude>
+   </EX_GeographicBoundingBox>
+   <BoundingBox miny="5714277.402" maxy="5733747.511" CRS="EPSG:25832" minx="402157.707" maxx="436842.87"/>
+   <BoundingBox miny="7.582748" maxy="8.088597" CRS="EPSG:4326" minx="51.571068" maxx="51.751065"/>
+   <BoundingBox miny="5714277.401" maxy="5733747.511" CRS="EPSG:4647" minx="32402157.707" maxx="32436842.87"/>
+   <Layer queryable="1">
+    <Name>adressen</Name>
+    <Title>adressen</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.68257</westBoundLongitude>
+     <eastBoundLongitude>7.993722</eastBoundLongitude>
+     <southBoundLatitude>51.579097</southBoundLatitude>
+     <northBoundLatitude>51.738977</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715042.5" maxy="5732489.5" CRS="EPSG:25832" minx="409028.375" maxx="430277.907"/>
+    <BoundingBox miny="7.682569" maxy="7.993722" CRS="EPSG:4326" minx="51.579096" maxx="51.738977"/>
+    <BoundingBox miny="5715042.499" maxy="5732489.501" CRS="EPSG:4647" minx="32409028.375" maxx="32430277.907"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=adressen&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>gebauede</Name>
+    <Title>gebauede</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.679834</westBoundLongitude>
+     <eastBoundLongitude>7.993922</eastBoundLongitude>
+     <southBoundLatitude>51.578996</southBoundLatitude>
+     <northBoundLatitude>51.739794</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715034.5" maxy="5732580.5" CRS="EPSG:25832" minx="408841.062" maxx="430291.657"/>
+    <BoundingBox miny="7.679834" maxy="7.993922" CRS="EPSG:4326" minx="51.578994" maxx="51.739797"/>
+    <BoundingBox miny="5715034.499" maxy="5732580.5" CRS="EPSG:4647" minx="32408841.062" maxx="32430291.657"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=gebauede&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+    <MinScaleDenominator>0</MinScaleDenominator>
+    <MaxScaleDenominator>100000</MaxScaleDenominator>
+   </Layer>
+   <Layer queryable="1">
+    <Name>gebaeude_lfdnr</Name>
+    <Title>gebaeude_lfdnr</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.679834</westBoundLongitude>
+     <eastBoundLongitude>7.993922</eastBoundLongitude>
+     <southBoundLatitude>51.578996</southBoundLatitude>
+     <northBoundLatitude>51.739794</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715034.5" maxy="5732580.5" CRS="EPSG:25832" minx="408841.062" maxx="430291.657"/>
+    <BoundingBox miny="7.679834" maxy="7.993922" CRS="EPSG:4326" minx="51.578994" maxx="51.739797"/>
+    <BoundingBox miny="5715034.499" maxy="5732580.5" CRS="EPSG:4647" minx="32408841.062" maxx="32430291.657"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=gebaeude_lfdnr&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+    <MinScaleDenominator>0</MinScaleDenominator>
+    <MaxScaleDenominator>1000</MaxScaleDenominator>
+   </Layer>
+   <Layer queryable="1">
+    <Name>flurstueck</Name>
+    <Title>flurstueck</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746168</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <BoundingBox miny="5714740.499" maxy="5733284" CRS="EPSG:4647" minx="32408326.312" maxx="32430674.25"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=flurstueck&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>flurstueck_bs</Name>
+    <Title>flurstueck_bs</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.67233</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.741607</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5732777" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="7.67233" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.741611"/>
+    <BoundingBox miny="5714740.499" maxy="5732777" CRS="EPSG:4647" minx="32408326.312" maxx="32430674.25"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=flurstueck_bs&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>flurstueck_tn</Name>
+    <Title>flurstueck_tn</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746168</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <BoundingBox miny="5714740.499" maxy="5733284" CRS="EPSG:4647" minx="32408326.312" maxx="32430674.25"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=flurstueck_tn&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>ax_bodenschaetzung</Name>
+    <Title>ax_bodenschaetzung</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.67233</westBoundLongitude>
+     <eastBoundLongitude>7.999093</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.741604</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5732777" CRS="EPSG:25832" minx="408326.312" maxx="430646"/>
+    <BoundingBox miny="7.67233" maxy="7.999094" CRS="EPSG:4326" minx="51.576268" maxx="51.741607"/>
+    <BoundingBox miny="5714740.499" maxy="5732777" CRS="EPSG:4647" minx="32408326.312" maxx="32430646"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=ax_bodenschaetzung&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>ax_tatsaechlichenutzung</Name>
+    <Title>ax_tatsaechlichenutzung</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746168</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <BoundingBox miny="5714740.499" maxy="5733284" CRS="EPSG:4647" minx="32408326.312" maxx="32430674.25"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=ax_tatsaechlichenutzung&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>gemarkungen</Name>
+    <Title>gemarkungen</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746168</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.976" maxy="5733283.937" CRS="EPSG:25832" minx="408326.328" maxx="430674.249"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576272" maxx="51.746168"/>
+    <BoundingBox miny="5714740.975" maxy="5733283.937" CRS="EPSG:4647" minx="32408326.328" maxx="32430674.249"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=gemarkungen&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Liegenschaftskarte</Name>
+    <Title>Liegenschaftskarte</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.582748</westBoundLongitude>
+     <eastBoundLongitude>8.088597</eastBoundLongitude>
+     <southBoundLatitude>51.571068</southBoundLatitude>
+     <northBoundLatitude>51.751065</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714277.402" maxy="5733747.511" CRS="EPSG:25832" minx="402157.707" maxx="436842.87"/>
+    <BoundingBox miny="7.582748" maxy="8.088597" CRS="EPSG:4326" minx="51.571068" maxx="51.751065"/>
+    <BoundingBox miny="5714277.401" maxy="5733747.511" CRS="EPSG:4647" minx="32402157.707" maxx="32436842.87"/>
+    <Layer queryable="1">
+     <Name>Flurstuecke</Name>
+     <Title>Flurstuecke</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4647</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.672186</westBoundLongitude>
+      <eastBoundLongitude>7.999512</eastBoundLongitude>
+      <southBoundLatitude>51.576263</southBoundLatitude>
+      <northBoundLatitude>51.746178</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+     <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+     <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+     <Layer queryable="1">
+      <Name>Punkte</Name>
+      <Title>Punkte</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672196</westBoundLongitude>
+       <eastBoundLongitude>7.999501</eastBoundLongitude>
+       <southBoundLatitude>51.576272</southBoundLatitude>
+       <northBoundLatitude>51.746168</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740.976" maxy="5733283.937" CRS="EPSG:25832" minx="408326.328" maxx="430674.249"/>
+      <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576272" maxx="51.746168"/>
+      <BoundingBox miny="5714740.975" maxy="5733283.937" CRS="EPSG:4647" minx="32408326.328" maxx="32430674.249"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Punkte&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Linien</Name>
+      <Title>Linien</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672196</westBoundLongitude>
+       <eastBoundLongitude>7.999501</eastBoundLongitude>
+       <southBoundLatitude>51.576268</southBoundLatitude>
+       <northBoundLatitude>51.746169</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+      <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+      <BoundingBox miny="5714740.499" maxy="5733284" CRS="EPSG:4647" minx="32408326.312" maxx="32430674.25"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Linien&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Grenzen</Name>
+      <Title>Grenzen</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672186</westBoundLongitude>
+       <eastBoundLongitude>7.999512</eastBoundLongitude>
+       <southBoundLatitude>51.576263</southBoundLatitude>
+       <northBoundLatitude>51.746178</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+      <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+      <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Grenzen&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>alkis0</Name>
+      <Title>Beschriftungen</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.67254</westBoundLongitude>
+       <eastBoundLongitude>7.998626</eastBoundLongitude>
+       <southBoundLatitude>51.577445</southBoundLatitude>
+       <northBoundLatitude>51.745857</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714871.008" maxy="5733250.163" CRS="EPSG:25832" minx="408349.453" maxx="430615.353"/>
+      <BoundingBox miny="7.67254" maxy="7.998626" CRS="EPSG:4326" minx="51.577445" maxx="51.745857"/>
+      <BoundingBox miny="5714871.007" maxy="5733250.163" CRS="EPSG:4647" minx="32408349.453" maxx="32430615.353"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis0&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Zuordnungslinien</Name>
+      <Title>Zuordnungslinien</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672196</westBoundLongitude>
+       <eastBoundLongitude>7.999501</eastBoundLongitude>
+       <southBoundLatitude>51.576268</southBoundLatitude>
+       <northBoundLatitude>51.746169</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+      <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+      <BoundingBox miny="5714740.499" maxy="5733284" CRS="EPSG:4647" minx="32408326.312" maxx="32430674.25"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Zuordnungslinien&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+    </Layer>
+    <Layer queryable="1">
+     <Name>Gebaeude</Name>
+     <Title>Gebaeude</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4647</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.582748</westBoundLongitude>
+      <eastBoundLongitude>8.088597</eastBoundLongitude>
+      <southBoundLatitude>51.571068</southBoundLatitude>
+      <northBoundLatitude>51.751065</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5714277.402" maxy="5733747.511" CRS="EPSG:25832" minx="402157.707" maxx="436842.87"/>
+     <BoundingBox miny="7.582748" maxy="8.088597" CRS="EPSG:4326" minx="51.571068" maxx="51.751065"/>
+     <BoundingBox miny="5714277.401" maxy="5733747.511" CRS="EPSG:4647" minx="32402157.707" maxx="32436842.87"/>
+     <Layer queryable="1">
+      <Name>Dachform</Name>
+      <Title>Dachform</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.582748</westBoundLongitude>
+       <eastBoundLongitude>8.088597</eastBoundLongitude>
+       <southBoundLatitude>51.571068</southBoundLatitude>
+       <northBoundLatitude>51.751065</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714277.402" maxy="5733747.511" CRS="EPSG:25832" minx="402157.707" maxx="436842.87"/>
+      <BoundingBox miny="7.582748" maxy="8.088597" CRS="EPSG:4326" minx="51.571068" maxx="51.751065"/>
+      <BoundingBox miny="5714277.401" maxy="5733747.511" CRS="EPSG:4647" minx="32402157.707" maxx="32436842.87"/>
+      <Layer queryable="1">
+       <Name>alkis1</Name>
+       <Title>Beschriftungen_Dachform</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.582748</westBoundLongitude>
+        <eastBoundLongitude>8.088597</eastBoundLongitude>
+        <southBoundLatitude>51.571068</southBoundLatitude>
+        <northBoundLatitude>51.751065</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5714277.402" maxy="5733747.511" CRS="EPSG:25832" minx="402157.707" maxx="436842.87"/>
+       <BoundingBox miny="7.582748" maxy="8.088597" CRS="EPSG:4326" minx="51.571068" maxx="51.751065"/>
+       <BoundingBox miny="5714277.401" maxy="5733747.511" CRS="EPSG:4647" minx="32402157.707" maxx="32436842.87"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis1&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Funktion</Name>
+      <Title>Funktion</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.685832</westBoundLongitude>
+       <eastBoundLongitude>7.987508</eastBoundLongitude>
+       <southBoundLatitude>51.584869</southBoundLatitude>
+       <northBoundLatitude>51.731615</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5715680.889" maxy="5731676.476" CRS="EPSG:25832" minx="409239.084" maxx="429856.089"/>
+      <BoundingBox miny="7.685832" maxy="7.987508" CRS="EPSG:4326" minx="51.584869" maxx="51.731615"/>
+      <BoundingBox miny="5715680.888" maxy="5731676.476" CRS="EPSG:4647" minx="32409239.084" maxx="32429856.089"/>
+      <Layer queryable="1">
+       <Name>alkis2</Name>
+       <Title>Beschriftungen_Funktion</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.687719</westBoundLongitude>
+        <eastBoundLongitude>7.986811</eastBoundLongitude>
+        <southBoundLatitude>51.598906</southBoundLatitude>
+        <northBoundLatitude>51.724182</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5717240.322" maxy="5730850.016" CRS="EPSG:25832" minx="409354.563" maxx="429829.42"/>
+       <BoundingBox miny="7.687719" maxy="7.986811" CRS="EPSG:4326" minx="51.598906" maxx="51.724182"/>
+       <BoundingBox miny="5717240.321" maxy="5730850.016" CRS="EPSG:4647" minx="32409354.563" maxx="32429829.42"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis2&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="1">
+       <Name>Punkte_Gebaeude</Name>
+       <Title>Punkte_Gebaeude</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.685832</westBoundLongitude>
+        <eastBoundLongitude>7.987508</eastBoundLongitude>
+        <southBoundLatitude>51.584869</southBoundLatitude>
+        <northBoundLatitude>51.731615</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5715680.889" maxy="5731676.476" CRS="EPSG:25832" minx="409239.084" maxx="429856.089"/>
+       <BoundingBox miny="7.685832" maxy="7.987508" CRS="EPSG:4326" minx="51.584869" maxx="51.731615"/>
+       <BoundingBox miny="5715680.888" maxy="5731676.476" CRS="EPSG:4647" minx="32409239.084" maxx="32429856.089"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Punkte_Gebaeude&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Geschosse</Name>
+      <Title>Geschosse</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.685362</westBoundLongitude>
+       <eastBoundLongitude>7.988377</eastBoundLongitude>
+       <southBoundLatitude>51.585028</southBoundLatitude>
+       <northBoundLatitude>51.732699</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5715699.159" maxy="5731796.182" CRS="EPSG:25832" minx="409208.749" maxx="429916.583"/>
+      <BoundingBox miny="7.685362" maxy="7.988377" CRS="EPSG:4326" minx="51.585028" maxx="51.732699"/>
+      <BoundingBox miny="5715699.158" maxy="5731796.182" CRS="EPSG:4647" minx="32409208.749" maxx="32429916.583"/>
+      <Layer queryable="1">
+       <Name>alkis3</Name>
+       <Title>Beschriftungen_Geschosse</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.685362</westBoundLongitude>
+        <eastBoundLongitude>7.988377</eastBoundLongitude>
+        <southBoundLatitude>51.585028</southBoundLatitude>
+        <northBoundLatitude>51.732699</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5715699.159" maxy="5731796.182" CRS="EPSG:25832" minx="409208.749" maxx="429916.583"/>
+       <BoundingBox miny="7.685362" maxy="7.988377" CRS="EPSG:4326" minx="51.585028" maxx="51.732699"/>
+       <BoundingBox miny="5715699.158" maxy="5731796.182" CRS="EPSG:4647" minx="32409208.749" maxx="32429916.583"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis3&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Zustand</Name>
+      <Title>Zustand</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.798357</westBoundLongitude>
+       <eastBoundLongitude>7.865052</eastBoundLongitude>
+       <southBoundLatitude>51.633362</southBoundLatitude>
+       <northBoundLatitude>51.695972</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5720943.014" maxy="5727835.588" CRS="EPSG:25832" minx="416949.168" maxx="421452.551"/>
+      <BoundingBox miny="7.798357" maxy="7.865052" CRS="EPSG:4326" minx="51.633362" maxx="51.695972"/>
+      <BoundingBox miny="5720943.014" maxy="5727835.588" CRS="EPSG:4647" minx="32416949.168" maxx="32421452.551"/>
+      <Layer queryable="1">
+       <Name>alkis4</Name>
+       <Title>Beschriftungen_Zustand</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.798357</westBoundLongitude>
+        <eastBoundLongitude>7.865052</eastBoundLongitude>
+        <southBoundLatitude>51.633362</southBoundLatitude>
+        <northBoundLatitude>51.695972</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5720943.014" maxy="5727835.588" CRS="EPSG:25832" minx="416949.168" maxx="421452.551"/>
+       <BoundingBox miny="7.798357" maxy="7.865052" CRS="EPSG:4326" minx="51.633362" maxx="51.695972"/>
+       <BoundingBox miny="5720943.014" maxy="5727835.588" CRS="EPSG:4647" minx="32416949.168" maxx="32421452.551"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis4&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Gebaeude_Ausgestaltung</Name>
+      <Title>Gebaeude_Ausgestaltung</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672186</westBoundLongitude>
+       <eastBoundLongitude>7.999512</eastBoundLongitude>
+       <southBoundLatitude>51.576263</southBoundLatitude>
+       <northBoundLatitude>51.746178</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+      <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+      <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+      <Layer queryable="1">
+       <Name>alkis5</Name>
+       <Title>Beschriftung_Ausgestaltung</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.682574</westBoundLongitude>
+        <eastBoundLongitude>7.993727</eastBoundLongitude>
+        <southBoundLatitude>51.579089</southBoundLatitude>
+        <northBoundLatitude>51.73898</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5715041.7" maxy="5732489.853" CRS="EPSG:25832" minx="409028.7" maxx="430278.199"/>
+       <BoundingBox miny="7.682574" maxy="7.993727" CRS="EPSG:4326" minx="51.579089" maxx="51.73898"/>
+       <BoundingBox miny="5715041.699" maxy="5732489.853" CRS="EPSG:4647" minx="32409028.7" maxx="32430278.199"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis5&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="1">
+       <Name>Punkte_Ausgestaltung</Name>
+       <Title>Punkte_Ausgestaltung</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.672534</westBoundLongitude>
+        <eastBoundLongitude>7.99515</eastBoundLongitude>
+        <southBoundLatitude>51.577337</southBoundLatitude>
+        <northBoundLatitude>51.740093</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5714859.195" maxy="5732612.294" CRS="EPSG:25832" minx="408337.411" maxx="430374.332"/>
+       <BoundingBox miny="7.672534" maxy="7.99515" CRS="EPSG:4326" minx="51.577337" maxx="51.740093"/>
+       <BoundingBox miny="5714859.195" maxy="5732612.294" CRS="EPSG:4647" minx="32408337.411" maxx="32430374.332"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Punkte_Ausgestaltung&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="1">
+       <Name>Linien_Ausgestaltung</Name>
+       <Title>Linien_Ausgestaltung</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.672196</westBoundLongitude>
+        <eastBoundLongitude>7.999501</eastBoundLongitude>
+        <southBoundLatitude>51.576268</southBoundLatitude>
+        <northBoundLatitude>51.746169</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+       <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+       <BoundingBox miny="5714740.499" maxy="5733284" CRS="EPSG:4647" minx="32408326.312" maxx="32430674.25"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Linien_Ausgestaltung&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+      <Layer queryable="1">
+       <Name>Grenzen_Ausgestaltung</Name>
+       <Title>Grenzen_Ausgestaltung</Title>
+       <CRS>CRS:84</CRS>
+       <CRS>EPSG:4647</CRS>
+       <CRS>EPSG:4326</CRS>
+       <CRS>EPSG:25832</CRS>
+       <EX_GeographicBoundingBox>
+        <westBoundLongitude>7.672186</westBoundLongitude>
+        <eastBoundLongitude>7.999512</eastBoundLongitude>
+        <southBoundLatitude>51.576263</southBoundLatitude>
+        <northBoundLatitude>51.746178</northBoundLatitude>
+       </EX_GeographicBoundingBox>
+       <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+       <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+       <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+       <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL>
+         <Format>image/png</Format>
+         <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Grenzen_Ausgestaltung&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+        </LegendURL>
+       </Style>
+       <MinScaleDenominator>0</MinScaleDenominator>
+       <MaxScaleDenominator>3500</MaxScaleDenominator>
+      </Layer>
+     </Layer>
+    </Layer>
+    <Layer queryable="1">
+     <Name>Topographie</Name>
+     <Title>Topographie</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4647</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.672186</westBoundLongitude>
+      <eastBoundLongitude>7.999512</eastBoundLongitude>
+      <southBoundLatitude>51.576263</southBoundLatitude>
+      <northBoundLatitude>51.746178</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+     <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+     <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+     <Layer queryable="1">
+      <Name>alkis13</Name>
+      <Title>Beschriftungen_Topographie</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.73109</westBoundLongitude>
+       <eastBoundLongitude>7.788066</eastBoundLongitude>
+       <southBoundLatitude>51.672919</southBoundLatitude>
+       <northBoundLatitude>51.683197</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5725422.307" maxy="5726498.955" CRS="EPSG:25832" minx="412275.583" maxx="416197.592"/>
+      <BoundingBox miny="7.73109" maxy="7.788066" CRS="EPSG:4326" minx="51.672919" maxx="51.683197"/>
+      <BoundingBox miny="5725422.306" maxy="5726498.956" CRS="EPSG:4647" minx="32412275.583" maxx="32416197.592"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis13&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>10000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Punkte_Topographie</Name>
+      <Title>Punkte_Topographie</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.786248</westBoundLongitude>
+       <eastBoundLongitude>7.968583</eastBoundLongitude>
+       <southBoundLatitude>51.635884</southBoundLatitude>
+       <northBoundLatitude>51.719246</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5721236.629" maxy="5730317.853" CRS="EPSG:25832" minx="416153.283" maxx="428623.17"/>
+      <BoundingBox miny="7.786248" maxy="7.968583" CRS="EPSG:4326" minx="51.635884" maxx="51.719246"/>
+      <BoundingBox miny="5721236.629" maxy="5730317.853" CRS="EPSG:4647" minx="32416153.283" maxx="32428623.17"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Punkte_Topographie&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>10000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Linien_Topographie</Name>
+      <Title>Linien_Topographie</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672196</westBoundLongitude>
+       <eastBoundLongitude>7.999501</eastBoundLongitude>
+       <southBoundLatitude>51.576268</southBoundLatitude>
+       <northBoundLatitude>51.746169</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+      <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+      <BoundingBox miny="5714740.499" maxy="5733284" CRS="EPSG:4647" minx="32408326.312" maxx="32430674.25"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Linien_Topographie&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>10000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Grenzen_Topographie</Name>
+      <Title>Grenzen_Topographie</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672186</westBoundLongitude>
+       <eastBoundLongitude>7.999512</eastBoundLongitude>
+       <southBoundLatitude>51.576263</southBoundLatitude>
+       <northBoundLatitude>51.746178</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+      <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+      <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Grenzen_Topographie&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>10000</MaxScaleDenominator>
+     </Layer>
+    </Layer>
+    <Layer queryable="1">
+     <Name>Friedhoefe</Name>
+     <Title>Friedhoefe</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4647</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.672186</westBoundLongitude>
+      <eastBoundLongitude>7.999512</eastBoundLongitude>
+      <southBoundLatitude>51.576263</southBoundLatitude>
+      <northBoundLatitude>51.746178</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+     <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+     <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+     <Layer queryable="1">
+      <Name>alkis16</Name>
+      <Title>Beschriftungen_Friedhoefe</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.710633</westBoundLongitude>
+       <eastBoundLongitude>7.9488</eastBoundLongitude>
+       <southBoundLatitude>51.600645</southBoundLatitude>
+       <northBoundLatitude>51.715379</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5717405.957" maxy="5729908.063" CRS="EPSG:25832" minx="410921.176" maxx="427198.812"/>
+      <BoundingBox miny="7.710633" maxy="7.9488" CRS="EPSG:4326" minx="51.600645" maxx="51.715379"/>
+      <BoundingBox miny="5717405.956" maxy="5729908.064" CRS="EPSG:4647" minx="32410921.176" maxx="32427198.812"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis16&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Grenzen_Friedhoefe</Name>
+      <Title>Grenzen_Friedhoefe</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672186</westBoundLongitude>
+       <eastBoundLongitude>7.999512</eastBoundLongitude>
+       <southBoundLatitude>51.576263</southBoundLatitude>
+       <northBoundLatitude>51.746178</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+      <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+      <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Grenzen_Friedhoefe&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+    </Layer>
+    <Layer queryable="1">
+     <Name>Vegetation</Name>
+     <Title>Vegetation</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4647</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.672186</westBoundLongitude>
+      <eastBoundLongitude>7.999512</eastBoundLongitude>
+      <southBoundLatitude>51.576263</southBoundLatitude>
+      <northBoundLatitude>51.746178</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+     <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+     <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+     <Layer queryable="1">
+      <Name>alkis17</Name>
+      <Title>Beschriftungen_Vegetation</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.738811</westBoundLongitude>
+       <eastBoundLongitude>7.891225</eastBoundLongitude>
+       <southBoundLatitude>51.593431</southBoundLatitude>
+       <northBoundLatitude>51.713283</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5716569.669" maxy="5729734.34" CRS="EPSG:25832" minx="412865.421" maxx="423197.976"/>
+      <BoundingBox miny="7.738811" maxy="7.891225" CRS="EPSG:4326" minx="51.593431" maxx="51.713283"/>
+      <BoundingBox miny="5716569.669" maxy="5729734.341" CRS="EPSG:4647" minx="32412865.421" maxx="32423197.976"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis17&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Punkte_Vegetation</Name>
+      <Title>Punkte_Vegetation</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.673009</westBoundLongitude>
+       <eastBoundLongitude>7.998831</eastBoundLongitude>
+       <southBoundLatitude>51.577117</southBoundLatitude>
+       <northBoundLatitude>51.74608</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714833.945" maxy="5733274.739" CRS="EPSG:25832" minx="408382.269" maxx="430629.091"/>
+      <BoundingBox miny="7.673009" maxy="7.998831" CRS="EPSG:4326" minx="51.577117" maxx="51.74608"/>
+      <BoundingBox miny="5714833.944" maxy="5733274.739" CRS="EPSG:4647" minx="32408382.269" maxx="32430629.091"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Punkte_Vegetation&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Grenzen_Vegetation</Name>
+      <Title>Grenzen_Vegetation</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672186</westBoundLongitude>
+       <eastBoundLongitude>7.999512</eastBoundLongitude>
+       <southBoundLatitude>51.576263</southBoundLatitude>
+       <northBoundLatitude>51.746178</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+      <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+      <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Grenzen_Vegetation&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>5000</MaxScaleDenominator>
+     </Layer>
+    </Layer>
+    <Layer queryable="1">
+     <Name>Sport_und_Freizeit</Name>
+     <Title>Sport_und_Freizeit</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4647</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.672186</westBoundLongitude>
+      <eastBoundLongitude>7.999512</eastBoundLongitude>
+      <southBoundLatitude>51.576263</southBoundLatitude>
+      <northBoundLatitude>51.746178</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+     <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+     <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+     <Layer queryable="1">
+      <Name>alkis21</Name>
+      <Title>Beschriftungen_Sport_und_Freizeit</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.691458</westBoundLongitude>
+       <eastBoundLongitude>7.951337</eastBoundLongitude>
+       <southBoundLatitude>51.598467</southBoundLatitude>
+       <northBoundLatitude>51.724153</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5717186.924" maxy="5730881.652" CRS="EPSG:25832" minx="409613.476" maxx="427371.402"/>
+      <BoundingBox miny="7.691458" maxy="7.951337" CRS="EPSG:4326" minx="51.598467" maxx="51.724153"/>
+      <BoundingBox miny="5717186.924" maxy="5730881.652" CRS="EPSG:4647" minx="32409613.476" maxx="32427371.402"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=alkis21&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>10000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Punkte_Sport_und_Freizeit</Name>
+      <Title>Punkte_Sport_und_Freizeit</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.683544</westBoundLongitude>
+       <eastBoundLongitude>7.954987</eastBoundLongitude>
+       <southBoundLatitude>51.589803</southBoundLatitude>
+       <northBoundLatitude>51.73</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5716232.643" maxy="5731528.549" CRS="EPSG:25832" minx="409078.35" maxx="427610.579"/>
+      <BoundingBox miny="7.683544" maxy="7.954987" CRS="EPSG:4326" minx="51.589803" maxx="51.73"/>
+      <BoundingBox miny="5716232.643" maxy="5731528.549" CRS="EPSG:4647" minx="32409078.35" maxx="32427610.579"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Punkte_Sport_und_Freizeit&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>10000</MaxScaleDenominator>
+     </Layer>
+     <Layer queryable="1">
+      <Name>Grenzen_Sport_und_Freizeit</Name>
+      <Title>Grenzen_Sport_und_Freizeit</Title>
+      <CRS>CRS:84</CRS>
+      <CRS>EPSG:4647</CRS>
+      <CRS>EPSG:4326</CRS>
+      <CRS>EPSG:25832</CRS>
+      <EX_GeographicBoundingBox>
+       <westBoundLongitude>7.672186</westBoundLongitude>
+       <eastBoundLongitude>7.999512</eastBoundLongitude>
+       <southBoundLatitude>51.576263</southBoundLatitude>
+       <northBoundLatitude>51.746178</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox miny="5714740" maxy="5733285" CRS="EPSG:25832" minx="408325.625" maxx="430674.969"/>
+      <BoundingBox miny="7.672186" maxy="7.999512" CRS="EPSG:4326" minx="51.576263" maxx="51.746178"/>
+      <BoundingBox miny="5714739.999" maxy="5733285.001" CRS="EPSG:4647" minx="32408325.625" maxx="32430674.969"/>
+      <Style>
+       <Name>default</Name>
+       <Title>default</Title>
+       <LegendURL>
+        <Format>image/png</Format>
+        <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Grenzen_Sport_und_Freizeit&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+       </LegendURL>
+      </Style>
+      <MinScaleDenominator>0</MinScaleDenominator>
+      <MaxScaleDenominator>10000</MaxScaleDenominator>
+     </Layer>
+    </Layer>
+   </Layer>
+  </Layer>
+ </Capability>
+</WMS_Capabilities>

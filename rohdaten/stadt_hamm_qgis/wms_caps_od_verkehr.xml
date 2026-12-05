@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WMS_Capabilities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sld="http://www.opengis.net/sld" xmlns:qgs="http://www.qgis.org/wms" xmlns="http://www.opengis.net/wms" xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd http://www.qgis.org/wms https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;REQUEST=GetSchemaExtension" version="1.3.0">
+ <Service>
+  <Name>WMS</Name>
+  <Title>Verkehrsdaten der Stadt HAmm</Title>
+  <Abstract><![CDATA[OpenData zum Thema Verkehr in der Stadt Hamm!]]></Abstract>
+  <KeywordList>
+   <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+   <Keyword>Verkehr</Keyword>
+   <Keyword>ÖPNV</Keyword>
+  </KeywordList>
+  <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+  <ContactInformation>
+   <ContactPersonPrimary>
+    <ContactPerson>Stadtplanungsamt</ContactPerson>
+    <ContactOrganization>Stadt Hamm</ContactOrganization>
+   </ContactPersonPrimary>
+   <ContactVoiceTelephone>+49 2381 17-0</ContactVoiceTelephone>
+   <ContactElectronicMailAddress>info@stadt.hamm.de</ContactElectronicMailAddress>
+  </ContactInformation>
+  <Fees>conditions unknown</Fees>
+  <AccessConstraints>None</AccessConstraints>
+ </Service>
+ <Capability>
+  <Request>
+   <GetCapabilities>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetCapabilities>
+   <GetMap>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>image/png; mode=16bit</Format>
+    <Format>image/png; mode=8bit</Format>
+    <Format>image/png; mode=1bit</Format>
+    <Format>application/dxf</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetMap>
+   <GetFeatureInfo>
+    <Format>text/plain</Format>
+    <Format>text/html</Format>
+    <Format>text/xml</Format>
+    <Format>application/vnd.ogc.gml</Format>
+    <Format>application/vnd.ogc.gml/3.1.1</Format>
+    <Format>application/json</Format>
+    <Format>application/geo+json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetFeatureInfo>
+   <sld:GetLegendGraphic>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>application/json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:GetLegendGraphic>
+   <sld:DescribeLayer>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:DescribeLayer>
+   <qgs:GetStyles>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </qgs:GetStyles>
+  </Request>
+  <Exception>
+   <Format>XML</Format>
+  </Exception>
+  <sld:UserDefinedSymbolization SupportSLD="1" RemoteWCS="0" UserLayer="0" UserStyle="1" InlineFeature="0" RemoteWFS="0"/>
+  <Layer queryable="1">
+   <Name>Verkehr</Name>
+   <Title>Verkehrsdaten der Stadt HAmm</Title>
+   <Abstract><![CDATA[OpenData zum Thema Verkehr in der Stadt Hamm!]]></Abstract>
+   <KeywordList>
+    <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+    <Keyword>Verkehr</Keyword>
+    <Keyword>ÖPNV</Keyword>
+   </KeywordList>
+   <CRS>CRS:84</CRS>
+   <CRS>EPSG:4326</CRS>
+   <CRS>EPSG:3857</CRS>
+   <CRS>EPSG:25832</CRS>
+   <EX_GeographicBoundingBox>
+    <westBoundLongitude>7.783559</westBoundLongitude>
+    <eastBoundLongitude>7.877651</eastBoundLongitude>
+    <southBoundLatitude>51.644989</southBoundLatitude>
+    <northBoundLatitude>51.677239</northBoundLatitude>
+   </EX_GeographicBoundingBox>
+   <BoundingBox miny="5722253.821" maxy="5725737.889" CRS="EPSG:25832" minx="415891.167" maxx="422344.815"/>
+   <BoundingBox miny="6736187.74" maxy="6741975.106" CRS="EPSG:3857" minx="866461.855" maxx="876936.04"/>
+   <BoundingBox miny="7.783559" maxy="7.877651" CRS="EPSG:4326" minx="51.644989" maxx="51.677239"/>
+   <Layer queryable="1">
+    <Name>Liniennetz</Name>
+    <Title>Liniennetz</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.679217</westBoundLongitude>
+     <eastBoundLongitude>7.988066</eastBoundLongitude>
+     <southBoundLatitude>51.587076</southBoundLatitude>
+     <northBoundLatitude>51.734165</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715934.5" maxy="5731959.5" CRS="EPSG:25832" minx="408235.812" maxx="429898.407"/>
+    <BoundingBox miny="6725789.118" maxy="6752200.948" CRS="EPSG:3857" minx="853958.027" maxx="889227.607"/>
+    <BoundingBox miny="7.671235" maxy="7.988068" CRS="EPSG:4326" minx="51.586986" maxx="51.734165"/>
+    <Layer queryable="1">
+     <Name>oepnv_richtungspfeil_bus</Name>
+     <Title>oepnv_richtungspfeil_bus</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:3857</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.72065</westBoundLongitude>
+      <eastBoundLongitude>7.949964</eastBoundLongitude>
+      <southBoundLatitude>51.630037</southBoundLatitude>
+      <northBoundLatitude>51.714882</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5716067.5" maxy="5731732" CRS="EPSG:25832" minx="408896.343" maxx="428761.438"/>
+     <BoundingBox miny="6726022.528" maxy="6751807.573" CRS="EPSG:3857" minx="855029.064" maxx="887397.895"/>
+     <BoundingBox miny="7.680856" maxy="7.971631" CRS="EPSG:4326" minx="51.588289" maxx="51.731976"/>
+     <Style>
+      <Name>default</Name>
+      <Title>default</Title>
+      <LegendURL>
+       <Format>image/png</Format>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=oepnv_richtungspfeil_bus&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </LegendURL>
+     </Style>
+    </Layer>
+    <Layer queryable="1">
+     <Name>Tagbus</Name>
+     <Title>Tagbus</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:3857</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.679468</westBoundLongitude>
+      <eastBoundLongitude>7.973916</eastBoundLongitude>
+      <southBoundLatitude>51.587078</southBoundLatitude>
+      <northBoundLatitude>51.725572</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5715934.5" maxy="5731959" CRS="EPSG:25832" minx="408235.812" maxx="429898.407"/>
+     <BoundingBox miny="6725789.118" maxy="6752200.143" CRS="EPSG:3857" minx="853958.027" maxx="889227.607"/>
+     <BoundingBox miny="7.671235" maxy="7.988068" CRS="EPSG:4326" minx="51.586986" maxx="51.73416"/>
+     <Style>
+      <Name>default</Name>
+      <Title>default</Title>
+      <LegendURL>
+       <Format>image/png</Format>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Tagbus&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </LegendURL>
+     </Style>
+    </Layer>
+    <Layer queryable="1">
+     <Name>Nachtbus</Name>
+     <Title>Nachtbus</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:3857</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.716998</westBoundLongitude>
+      <eastBoundLongitude>7.94916</eastBoundLongitude>
+      <southBoundLatitude>51.628242</southBoundLatitude>
+      <northBoundLatitude>51.720653</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5715934.5" maxy="5731959" CRS="EPSG:25832" minx="408235.812" maxx="429898.407"/>
+     <BoundingBox miny="6725789.118" maxy="6752200.143" CRS="EPSG:3857" minx="853958.027" maxx="889227.607"/>
+     <BoundingBox miny="7.671235" maxy="7.988068" CRS="EPSG:4326" minx="51.586986" maxx="51.73416"/>
+     <Style>
+      <Name>default</Name>
+      <Title>default</Title>
+      <LegendURL>
+       <Format>image/png</Format>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Nachtbus&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </LegendURL>
+     </Style>
+    </Layer>
+    <Layer queryable="1">
+     <Name>buslinie_parallel</Name>
+     <Title>buslinie_parallel</Title>
+     <CRS>CRS:84</CRS>
+     <CRS>EPSG:4326</CRS>
+     <CRS>EPSG:3857</CRS>
+     <CRS>EPSG:25832</CRS>
+     <EX_GeographicBoundingBox>
+      <westBoundLongitude>7.679217</westBoundLongitude>
+      <eastBoundLongitude>7.988066</eastBoundLongitude>
+      <southBoundLatitude>51.587076</southBoundLatitude>
+      <northBoundLatitude>51.734165</northBoundLatitude>
+     </EX_GeographicBoundingBox>
+     <BoundingBox miny="5715934.5" maxy="5731959.5" CRS="EPSG:25832" minx="408787.218" maxx="429898.282"/>
+     <BoundingBox miny="6725805.159" maxy="6752200.948" CRS="EPSG:3857" minx="854846.585" maxx="889227.406"/>
+     <BoundingBox miny="7.679217" maxy="7.988066" CRS="EPSG:4326" minx="51.587076" maxx="51.734165"/>
+     <Style>
+      <Name>default</Name>
+      <Title>default</Title>
+      <LegendURL>
+       <Format>image/png</Format>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=buslinie_parallel&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </LegendURL>
+     </Style>
+    </Layer>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Haltestelle</Name>
+    <Title>Haltestelle</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.688326</westBoundLongitude>
+     <eastBoundLongitude>7.98728</eastBoundLongitude>
+     <southBoundLatitude>51.604168</southBoundLatitude>
+     <northBoundLatitude>51.724142</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5716777" maxy="5730845" CRS="EPSG:25832" minx="409396.406" maxx="429869.969"/>
+    <BoundingBox miny="6727179.778" maxy="6750399.567" CRS="EPSG:3857" minx="855860.559" maxx="889163.171"/>
+    <BoundingBox miny="7.688326" maxy="7.987489" CRS="EPSG:4326" minx="51.594747" maxx="51.724142"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Haltestelle&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>oepnv_fahrtrichtung</Name>
+    <Title>oepnv_fahrtrichtung</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.72065</westBoundLongitude>
+     <eastBoundLongitude>7.89338</eastBoundLongitude>
+     <southBoundLatitude>51.627632</southBoundLatitude>
+     <northBoundLatitude>51.71436</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5720396" maxy="5729851" CRS="EPSG:25832" minx="411612.406" maxx="423405.157"/>
+    <BoundingBox miny="6733074.641" maxy="6748641.926" CRS="EPSG:3857" minx="859458.921" maxx="878686.941"/>
+    <BoundingBox miny="7.72065" maxy="7.89338" CRS="EPSG:4326" minx="51.627632" maxx="51.71436"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=oepnv_fahrtrichtung&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>oepnv_bus_einzugsbereiche_buffer_50m</Name>
+    <Title>oepnv_bus_einzugsbereiche_buffer_50m</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.730585</westBoundLongitude>
+     <eastBoundLongitude>7.886134</eastBoundLongitude>
+     <southBoundLatitude>51.631506</southBoundLatitude>
+     <northBoundLatitude>51.698399</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5720815.989" maxy="5728082.519" CRS="EPSG:25832" minx="412631.087" maxx="422909.909"/>
+    <BoundingBox miny="6733780.232" maxy="6745773.848" CRS="EPSG:3857" minx="861149.198" maxx="877880.294"/>
+    <BoundingBox miny="7.735834" maxy="7.886133" CRS="EPSG:4326" minx="51.631566" maxx="51.698394"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=oepnv_bus_einzugsbereiche_buffer_50m&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>oepnv_bus_einzugsbereiche</Name>
+    <Title>oepnv_bus_einzugsbereiche</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.73657</westBoundLongitude>
+     <eastBoundLongitude>7.885401</eastBoundLongitude>
+     <southBoundLatitude>51.632019</southBoundLatitude>
+     <northBoundLatitude>51.697942</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5720865.5" maxy="5728033" CRS="EPSG:25832" minx="412681.062" maxx="422859.938"/>
+    <BoundingBox miny="6733861.443" maxy="6745692.662" CRS="EPSG:3857" minx="861231.053" maxx="877798.72"/>
+    <BoundingBox miny="7.73657" maxy="7.885401" CRS="EPSG:4326" minx="51.632019" maxx="51.697942"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=oepnv_bus_einzugsbereiche&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Anfangs-Endhaltestelle</Name>
+    <Title>Anfangs-Endhaltestelle</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.678768</westBoundLongitude>
+     <eastBoundLongitude>7.952329</eastBoundLongitude>
+     <southBoundLatitude>51.587102</southBoundLatitude>
+     <northBoundLatitude>51.734439</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715938" maxy="5732025" CRS="EPSG:25832" minx="408787" maxx="427221.094"/>
+    <BoundingBox miny="6725810.789" maxy="6752245.454" CRS="EPSG:3857" minx="854844.321" maxx="884926.057"/>
+    <BoundingBox miny="7.679197" maxy="7.949427" CRS="EPSG:4326" minx="51.587107" maxx="51.734412"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Anfangs-Endhaltestelle&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>strassen_strassenabschnitte</Name>
+    <Title>strassen_strassenabschnitte</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.6741</westBoundLongitude>
+     <eastBoundLongitude>7.995224</eastBoundLongitude>
+     <southBoundLatitude>51.577238</southBoundLatitude>
+     <northBoundLatitude>51.740854</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714846" maxy="5732697" CRS="EPSG:25832" minx="408447.125" maxx="430379.25"/>
+    <BoundingBox miny="6724042.384" maxy="6753403.556" CRS="EPSG:3857" minx="854276.937" maxx="890024.189"/>
+    <BoundingBox miny="7.6741" maxy="7.995224" CRS="EPSG:4326" minx="51.577236" maxx="51.740855"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=strassen_strassenabschnitte&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>oepnv_anbindung</Name>
+    <Title>oepnv_anbindung</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.723971</westBoundLongitude>
+     <eastBoundLongitude>7.901201</eastBoundLongitude>
+     <southBoundLatitude>51.625749</southBoundLatitude>
+     <northBoundLatitude>51.715243</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5720182.875" maxy="5729940.712" CRS="EPSG:25832" minx="411843.488" maxx="423943.407"/>
+    <BoundingBox miny="6732737.591" maxy="6748799.986" CRS="EPSG:3857" minx="859828.631" maxx="879557.597"/>
+    <BoundingBox miny="7.723972" maxy="7.901201" CRS="EPSG:4326" minx="51.625752" maxx="51.71524"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_verkehr.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=oepnv_anbindung&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+  </Layer>
+ </Capability>
+</WMS_Capabilities>

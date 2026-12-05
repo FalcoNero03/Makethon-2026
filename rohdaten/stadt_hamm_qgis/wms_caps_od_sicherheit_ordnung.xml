@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WMS_Capabilities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sld="http://www.opengis.net/sld" xmlns:qgs="http://www.qgis.org/wms" xmlns="http://www.opengis.net/wms" xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd http://www.qgis.org/wms https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;SERVICE=WMS&amp;REQUEST=GetSchemaExtension" version="1.3.0">
+ <Service>
+  <Name>WMS</Name>
+  <Title>Untitled</Title>
+  <KeywordList>
+   <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+  </KeywordList>
+  <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+  <Fees>conditions unknown</Fees>
+  <AccessConstraints>None</AccessConstraints>
+ </Service>
+ <Capability>
+  <Request>
+   <GetCapabilities>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetCapabilities>
+   <GetMap>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>image/png; mode=16bit</Format>
+    <Format>image/png; mode=8bit</Format>
+    <Format>image/png; mode=1bit</Format>
+    <Format>application/dxf</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetMap>
+   <GetFeatureInfo>
+    <Format>text/plain</Format>
+    <Format>text/html</Format>
+    <Format>text/xml</Format>
+    <Format>application/vnd.ogc.gml</Format>
+    <Format>application/vnd.ogc.gml/3.1.1</Format>
+    <Format>application/json</Format>
+    <Format>application/geo+json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetFeatureInfo>
+   <sld:GetLegendGraphic>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>application/json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:GetLegendGraphic>
+   <sld:DescribeLayer>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:DescribeLayer>
+   <qgs:GetStyles>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </qgs:GetStyles>
+  </Request>
+  <Exception>
+   <Format>XML</Format>
+  </Exception>
+  <sld:UserDefinedSymbolization SupportSLD="1" RemoteWCS="0" UserLayer="0" UserStyle="1" InlineFeature="0" RemoteWFS="0"/>
+  <Layer queryable="1">
+   <Title>Untitled</Title>
+   <KeywordList>
+    <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+   </KeywordList>
+   <CRS>CRS:84</CRS>
+   <CRS>EPSG:4326</CRS>
+   <CRS>EPSG:3857</CRS>
+   <CRS>EPSG:25832</CRS>
+   <EX_GeographicBoundingBox>
+    <westBoundLongitude>7.672196</westBoundLongitude>
+    <eastBoundLongitude>7.999501</eastBoundLongitude>
+    <southBoundLatitude>51.576272</southBoundLatitude>
+    <northBoundLatitude>51.746168</northBoundLatitude>
+   </EX_GeographicBoundingBox>
+   <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+   <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+   <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+   <Layer queryable="1">
+    <Name>Polizeistation</Name>
+    <Title>Polizeistation</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.744044</westBoundLongitude>
+     <eastBoundLongitude>7.884195</eastBoundLongitude>
+     <southBoundLatitude>51.628818</southBoundLatitude>
+     <northBoundLatitude>51.706128</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5720500.214" maxy="5728944.971" CRS="EPSG:25832" minx="413213.47" maxx="422770.914"/>
+    <BoundingBox miny="6733287.335" maxy="6747163.047" CRS="EPSG:3857" minx="862063.112" maxx="877664.529"/>
+    <BoundingBox miny="7.744044" maxy="7.884195" CRS="EPSG:4326" minx="51.628818" maxx="51.706128"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Polizeistation&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Kliniken</Name>
+    <Title>Kliniken</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.817588</westBoundLongitude>
+     <eastBoundLongitude>7.891452</eastBoundLongitude>
+     <southBoundLatitude>51.667589</southBoundLatitude>
+     <northBoundLatitude>51.709258</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5724728.3" maxy="5729284.42" CRS="EPSG:25832" minx="418302.023" maxx="423337.463"/>
+    <BoundingBox miny="6740243.042" maxy="6747725.193" CRS="EPSG:3857" minx="870249.927" maxx="878472.377"/>
+    <BoundingBox miny="7.817588" maxy="7.891452" CRS="EPSG:4326" minx="51.667589" maxx="51.709258"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Kliniken&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Feuerwehr_Rettungswachen</Name>
+    <Title>Feuerwehr_Rettungswachen</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.68841</westBoundLongitude>
+     <eastBoundLongitude>7.950779</eastBoundLongitude>
+     <southBoundLatitude>51.597566</southBoundLatitude>
+     <northBoundLatitude>51.704979</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5717091.112" maxy="5728749.319" CRS="EPSG:25832" minx="409364.534" maxx="427331.349"/>
+    <BoundingBox miny="6727684.855" maxy="6746956.527" CRS="EPSG:3857" minx="855869.887" maxx="885076.606"/>
+    <BoundingBox miny="7.68841" maxy="7.950779" CRS="EPSG:4326" minx="51.597566" maxx="51.704979"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Feuerwehr_Rettungswachen&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Gewerberegister</Name>
+    <Title>Gewerberegister</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.68373</westBoundLongitude>
+     <eastBoundLongitude>7.991924</eastBoundLongitude>
+     <southBoundLatitude>51.57911</southBoundLatitude>
+     <northBoundLatitude>51.738961</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715042.5" maxy="5732489.5" CRS="EPSG:25832" minx="409108.5" maxx="430153.313"/>
+    <BoundingBox miny="6724377.97" maxy="6753063.155" CRS="EPSG:3857" minx="855348.913" maxx="889656.912"/>
+    <BoundingBox miny="7.68373" maxy="7.991925" CRS="EPSG:4326" minx="51.579109" maxx="51.738961"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Gewerberegister&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Schiedsmannbezirke</Name>
+    <Title>Schiedsmannbezirke</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746168</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Schiedsmannbezirke&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Kehrbezirke</Name>
+    <Title>Kehrbezirke</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746168</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.976" maxy="5733283.937" CRS="EPSG:25832" minx="408326.328" maxx="430674.249"/>
+    <BoundingBox miny="6723869.759" maxy="6754358.773" CRS="EPSG:3857" minx="854065.032" maxx="890500.359"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576272" maxx="51.746168"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Kehrbezirke&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Fruehjahrsputz</Name>
+    <Title>Fruehjahrsputz</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.688196</westBoundLongitude>
+     <eastBoundLongitude>7.953349</eastBoundLongitude>
+     <southBoundLatitude>51.599381</southBoundLatitude>
+     <northBoundLatitude>51.717429</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5717292.5" maxy="5730132" CRS="EPSG:25832" minx="409374.593" maxx="427512.313"/>
+    <BoundingBox miny="6728009.572" maxy="6749193.886" CRS="EPSG:3857" minx="855846.065" maxx="885362.78"/>
+    <BoundingBox miny="7.688196" maxy="7.95335" CRS="EPSG:4326" minx="51.599378" maxx="51.717432"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_sicherheit_ordnung.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Fruehjahrsputz&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+  </Layer>
+ </Capability>
+</WMS_Capabilities>

@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WMS_Capabilities xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sld="http://www.opengis.net/sld" xmlns:qgs="http://www.qgis.org/wms" xmlns="http://www.opengis.net/wms" xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd http://www.qgis.org/wms http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;REQUEST=GetSchemaExtension" version="1.3.0">
+ <Service>
+  <Name>WMS</Name>
+  <Title>Flächennutzungsplan der Stadt Hamm</Title>
+  <Abstract><![CDATA[Darstellung des aktuellen Flächennutzungsplanes der Stadt Hamm!]]></Abstract>
+  <KeywordList>
+   <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+  </KeywordList>
+  <OnlineResource xlink:type="simple" xlink:href="https://www.hamm.de/wmsserver" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+  <ContactInformation>
+   <ContactPersonPrimary>
+    <ContactPerson>Stadtplanungsamt</ContactPerson>
+    <ContactOrganization>Stadt Hamm</ContactOrganization>
+   </ContactPersonPrimary>
+   <ContactPosition>distributor</ContactPosition>
+   <ContactVoiceTelephone>+49 2380 17-0</ContactVoiceTelephone>
+   <ContactElectronicMailAddress>Stadtplanungsamt@stadt.hamm.de</ContactElectronicMailAddress>
+  </ContactInformation>
+  <Fees>no conditions apply</Fees>
+  <AccessConstraints>None</AccessConstraints>
+ </Service>
+ <Capability>
+  <Request>
+   <GetCapabilities>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetCapabilities>
+   <GetMap>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>image/png; mode=16bit</Format>
+    <Format>image/png; mode=8bit</Format>
+    <Format>image/png; mode=1bit</Format>
+    <Format>application/dxf</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetMap>
+   <GetFeatureInfo>
+    <Format>text/plain</Format>
+    <Format>text/html</Format>
+    <Format>text/xml</Format>
+    <Format>application/vnd.ogc.gml</Format>
+    <Format>application/vnd.ogc.gml/3.1.1</Format>
+    <Format>application/json</Format>
+    <Format>application/geo+json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </GetFeatureInfo>
+   <sld:GetLegendGraphic>
+    <Format>image/jpeg</Format>
+    <Format>image/png</Format>
+    <Format>application/json</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:GetLegendGraphic>
+   <sld:DescribeLayer>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </sld:DescribeLayer>
+   <qgs:GetStyles>
+    <Format>text/xml</Format>
+    <DCPType>
+     <HTTP>
+      <Get>
+       <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+      </Get>
+     </HTTP>
+    </DCPType>
+   </qgs:GetStyles>
+  </Request>
+  <Exception>
+   <Format>XML</Format>
+  </Exception>
+  <sld:UserDefinedSymbolization SupportSLD="1" RemoteWCS="0" UserLayer="0" UserStyle="1" InlineFeature="0" RemoteWFS="0"/>
+  <Layer queryable="1">
+   <Name>FNP</Name>
+   <Title>Flächennutzungsplan der Stadt Hamm</Title>
+   <Abstract><![CDATA[Darstellung des aktuellen Flächennutzungsplanes der Stadt Hamm!]]></Abstract>
+   <KeywordList>
+    <Keyword vocabulary="ISO">infoMapAccessService</Keyword>
+   </KeywordList>
+   <CRS>CRS:84</CRS>
+   <CRS>EPSG:4326</CRS>
+   <CRS>EPSG:3857</CRS>
+   <CRS>EPSG:25832</CRS>
+   <EX_GeographicBoundingBox>
+    <westBoundLongitude>7.585619</westBoundLongitude>
+    <eastBoundLongitude>8.085737</eastBoundLongitude>
+    <southBoundLatitude>51.571103</southBoundLatitude>
+    <northBoundLatitude>51.751043</northBoundLatitude>
+   </EX_GeographicBoundingBox>
+   <BoundingBox miny="5714277.402" maxy="5733747.511" CRS="EPSG:25832" minx="402355.956" maxx="436644.7"/>
+   <BoundingBox miny="6722943.818" maxy="6755235.25" CRS="EPSG:3857" minx="844427.26" maxx="900100.1"/>
+   <BoundingBox miny="7.585619" maxy="8.085737" CRS="EPSG:4326" minx="51.571103" maxx="51.751043"/>
+   <Layer queryable="1">
+    <Name>Beschriftung</Name>
+    <Title>Beschriftung</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.702875</westBoundLongitude>
+     <eastBoundLongitude>7.944136</eastBoundLongitude>
+     <southBoundLatitude>51.596787</southBoundLatitude>
+     <northBoundLatitude>51.731401</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5716985.5" maxy="5731695.5" CRS="EPSG:25832" minx="410416.75" maxx="426869.688"/>
+    <BoundingBox miny="6727544.889" maxy="6751704.809" CRS="EPSG:3857" minx="857480.109" maxx="884337.175"/>
+    <BoundingBox miny="7.702874" maxy="7.944136" CRS="EPSG:4326" minx="51.596785" maxx="51.731405"/>
+    <Style>
+     <Name>fnp_beschriftung</Name>
+     <Title>fnp_beschriftung</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Beschriftung&amp;FORMAT=image/png&amp;STYLE=fnp_beschriftung&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Beschriftung_Strassen</Name>
+    <Title>Beschriftung_Strassen</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.683362</westBoundLongitude>
+     <eastBoundLongitude>7.987089</eastBoundLongitude>
+     <southBoundLatitude>51.588519</southBoundLatitude>
+     <northBoundLatitude>51.72761</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5716090" maxy="5731231.5" CRS="EPSG:25832" minx="409060.406" maxx="429832.719"/>
+    <BoundingBox miny="6726063.515" maxy="6751023.169" CRS="EPSG:3857" minx="855307.987" maxx="889118.608"/>
+    <BoundingBox miny="7.683362" maxy="7.987089" CRS="EPSG:4326" minx="51.588518" maxx="51.727612"/>
+    <Style>
+     <Name>fnp_beschriftung_strassen</Name>
+     <Title>fnp_beschriftung_strassen</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Beschriftung_Strassen&amp;FORMAT=image/png&amp;STYLE=fnp_beschriftung_strassen&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Symbole</Name>
+    <Title>Symbole</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.677386</westBoundLongitude>
+     <eastBoundLongitude>7.986466</eastBoundLongitude>
+     <southBoundLatitude>51.581889</southBoundLatitude>
+     <northBoundLatitude>51.741665</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5715359" maxy="5732795.5" CRS="EPSG:25832" minx="408675.843" maxx="429779.438"/>
+    <BoundingBox miny="6724875.107" maxy="6753549.294" CRS="EPSG:3857" minx="854642.686" maxx="889049.283"/>
+    <BoundingBox miny="7.677385" maxy="7.986466" CRS="EPSG:4326" minx="51.581884" maxx="51.741666"/>
+    <Style>
+     <Name>fnp_symbole</Name>
+     <Title>fnp_symbole</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Symbole&amp;FORMAT=image/png&amp;STYLE=fnp_symbole&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Linien</Name>
+    <Title>Linien</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.676534</westBoundLongitude>
+     <eastBoundLongitude>7.997624</eastBoundLongitude>
+     <southBoundLatitude>51.577705</southBoundLatitude>
+     <northBoundLatitude>51.746088</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714894.5" maxy="5733277" CRS="EPSG:25832" minx="408625.781" maxx="430546.25"/>
+    <BoundingBox miny="6724125.672" maxy="6754344.71" CRS="EPSG:3857" minx="854547.92" maxx="890291.376"/>
+    <BoundingBox miny="7.676534" maxy="7.997624" CRS="EPSG:4326" minx="51.577701" maxx="51.74609"/>
+    <Style>
+     <Name>default</Name>
+     <Title>default</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Linien&amp;FORMAT=image/png&amp;STYLE=default&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>sonstige</Name>
+    <Title>sonstige</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.672196</westBoundLongitude>
+     <eastBoundLongitude>7.999502</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.746168</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.344"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.877" CRS="EPSG:3857" minx="854065.005" maxx="890500.521"/>
+    <BoundingBox miny="7.672196" maxy="7.999503" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>fnp_sonstige_flaechen</Name>
+     <Title>fnp_sonstige_flaechen</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=sonstige&amp;FORMAT=image/png&amp;STYLE=fnp_sonstige_flaechen&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Strassenplanung</Name>
+    <Title>Strassenplanung</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.757095</westBoundLongitude>
+     <eastBoundLongitude>7.917721</eastBoundLongitude>
+     <southBoundLatitude>51.59221</southBoundLatitude>
+     <northBoundLatitude>51.704442</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>fnp_bauflaechen</Name>
+     <Title>fnp_bauflaechen</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Strassenplanung&amp;FORMAT=image/png&amp;STYLE=fnp_bauflaechen&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Bauflaechen</Name>
+    <Title>Bauflaechen</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.67233</westBoundLongitude>
+     <eastBoundLongitude>7.999501</eastBoundLongitude>
+     <southBoundLatitude>51.576272</southBoundLatitude>
+     <northBoundLatitude>51.741607</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>fnp_bauflaechen</Name>
+     <Title>fnp_bauflaechen</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Bauflaechen&amp;FORMAT=image/png&amp;STYLE=fnp_bauflaechen&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Wald</Name>
+    <Title>Wald</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.682112</westBoundLongitude>
+     <eastBoundLongitude>7.989101</eastBoundLongitude>
+     <southBoundLatitude>51.577312</southBoundLatitude>
+     <northBoundLatitude>51.746079</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>fnp_bauflaechen</Name>
+     <Title>fnp_bauflaechen</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Wald&amp;FORMAT=image/png&amp;STYLE=fnp_bauflaechen&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+   <Layer queryable="1">
+    <Name>Gruenflaechen</Name>
+    <Title>Gruenflaechen</Title>
+    <CRS>CRS:84</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:25832</CRS>
+    <EX_GeographicBoundingBox>
+     <westBoundLongitude>7.690624</westBoundLongitude>
+     <eastBoundLongitude>7.952363</eastBoundLongitude>
+     <southBoundLatitude>51.590401</southBoundLatitude>
+     <northBoundLatitude>51.726731</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox miny="5714740.5" maxy="5733284" CRS="EPSG:25832" minx="408326.312" maxx="430674.25"/>
+    <BoundingBox miny="6723868.992" maxy="6754358.875" CRS="EPSG:3857" minx="854065.005" maxx="890500.371"/>
+    <BoundingBox miny="7.672196" maxy="7.999501" CRS="EPSG:4326" minx="51.576268" maxx="51.746169"/>
+    <Style>
+     <Name>fnp_bauflaechen</Name>
+     <Title>fnp_bauflaechen</Title>
+     <LegendURL>
+      <Format>image/png</Format>
+      <OnlineResource xlink:type="simple" xlink:href="http://www.hamm.de/wmsserver/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/FNP.qgs&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetLegendGraphic&amp;LAYER=Gruenflaechen&amp;FORMAT=image/png&amp;STYLE=fnp_bauflaechen&amp;SLD_VERSION=1.1.0" xmlns:xlink="http://www.w3.org/1999/xlink"/>
+     </LegendURL>
+    </Style>
+   </Layer>
+  </Layer>
+ </Capability>
+</WMS_Capabilities>

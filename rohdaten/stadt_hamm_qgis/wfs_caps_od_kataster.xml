@@ -1,0 +1,611 @@
+<WFS_Capabilities xmlns:gml="http://www.opengis.net/gml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ows="http://www.opengis.net/ows" xmlns:ogc="http://www.opengis.net/ogc" updateSequence="0" xmlns="http://www.opengis.net/wfs" xsi:schemaLocation="http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1.0">
+ <ows:ServiceIdentification>
+  <ows:Title>Flurstuecks-Eigentuemer</ows:Title>
+  <ows:ServiceType>WFS</ows:ServiceType>
+  <ows:ServiceTypeVersion>1.1.0</ows:ServiceTypeVersion>
+  <ows:Fees>no conditions apply</ows:Fees>
+  <ows:AccessConstraints>None</ows:AccessConstraints>
+ </ows:ServiceIdentification>
+ <ows:ServiceProvider>
+  <ows:ProviderName>Stadt Hamm</ows:ProviderName>
+  <ows:ServiceContact>
+   <ows:IndividualName>Vermessungs- und Katasteramt</ows:IndividualName>
+   <ows:PositionName>Geodatenmanagment</ows:PositionName>
+   <ows:Role>PointOfContact</ows:Role>
+  </ows:ServiceContact>
+ </ows:ServiceProvider>
+ <ows:OperationsMetadata>
+  <ows:Operation name="GetCapabilities">
+   <ows:DCP>
+    <ows:HTTP>
+     <ows:Get xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs"/>
+     <ows:Post xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs"/>
+    </ows:HTTP>
+   </ows:DCP>
+   <ows:Parameter name="service">
+    <ows:Value>WFS</ows:Value>
+   </ows:Parameter>
+   <ows:Parameter name="AcceptVersions">
+    <ows:Value>1.1.0</ows:Value>
+    <ows:Value>1.0.0</ows:Value>
+   </ows:Parameter>
+   <ows:Parameter name="AcceptFormats">
+    <ows:Value>text/xml</ows:Value>
+   </ows:Parameter>
+  </ows:Operation>
+  <ows:Operation name="DescribeFeatureType">
+   <ows:DCP>
+    <ows:HTTP>
+     <ows:Get xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs"/>
+     <ows:Post xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs"/>
+    </ows:HTTP>
+   </ows:DCP>
+   <ows:Parameter name="outputFormat">
+    <ows:Value>XMLSCHEMA</ows:Value>
+    <ows:Value>text/xml; subtype=gml/2.1.2</ows:Value>
+    <ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+   </ows:Parameter>
+  </ows:Operation>
+  <ows:Operation name="GetFeature">
+   <ows:DCP>
+    <ows:HTTP>
+     <ows:Get xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs"/>
+     <ows:Post xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs"/>
+    </ows:HTTP>
+   </ows:DCP>
+   <ows:Parameter name="outputFormat">
+    <ows:Value>text/xml; subtype=gml/2.1.2</ows:Value>
+    <ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+    <ows:Value>application/vnd.geo+json</ows:Value>
+   </ows:Parameter>
+   <ows:Parameter name="resultType">
+    <ows:Value>results</ows:Value>
+    <ows:Value>hits</ows:Value>
+   </ows:Parameter>
+  </ows:Operation>
+  <ows:Operation name="Transaction">
+   <ows:DCP>
+    <ows:HTTP>
+     <ows:Get xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs"/>
+     <ows:Post xlink:href="https://www.hamm.de/qgisserver/qgis_mapserv.fcgi.exe?MAP=C:/qgis_server_daten/od_kataster.qgs"/>
+    </ows:HTTP>
+   </ows:DCP>
+   <ows:Parameter name="inputFormat">
+    <ows:Value>text/xml; subtype=gml/2.1.2</ows:Value>
+    <ows:Value>text/xml; subtype=gml/3.1.1</ows:Value>
+    <ows:Value>application/vnd.geo+json</ows:Value>
+   </ows:Parameter>
+  </ows:Operation>
+ </ows:OperationsMetadata>
+ <FeatureTypeList>
+  <Operations>
+   <Operation>Query</Operation>
+  </Operations>
+  <FeatureType>
+   <Name>alkis0</Name>
+   <Title>Beschriftungen</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.67254 51.577445</ows:LowerCorner>
+    <ows:UpperCorner>7.998626 51.745857</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis16</Name>
+   <Title>Beschriftungen_Friedhoefe</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.710633 51.600645</ows:LowerCorner>
+    <ows:UpperCorner>7.9488 51.715379</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis2</Name>
+   <Title>Beschriftungen_Funktion</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.687719 51.598906</ows:LowerCorner>
+    <ows:UpperCorner>7.986811 51.724182</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis4</Name>
+   <Title>Beschriftungen_Zustand</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.798357 51.633362</ows:LowerCorner>
+    <ows:UpperCorner>7.865052 51.695972</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis5</Name>
+   <Title>Beschriftung_Ausgestaltung</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.682574 51.579089</ows:LowerCorner>
+    <ows:UpperCorner>7.993727 51.73898</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis3</Name>
+   <Title>Beschriftungen_Geschosse</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.685362 51.585028</ows:LowerCorner>
+    <ows:UpperCorner>7.988377 51.732699</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis1</Name>
+   <Title>Beschriftungen_Dachform</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>0 0</ows:LowerCorner>
+    <ows:UpperCorner>0 0</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis21</Name>
+   <Title>Beschriftungen_Sport_und_Freizeit</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.691458 51.598467</ows:LowerCorner>
+    <ows:UpperCorner>7.951337 51.724153</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis13</Name>
+   <Title>Beschriftungen_Topographie</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.73109 51.672919</ows:LowerCorner>
+    <ows:UpperCorner>7.788066 51.683197</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>alkis17</Name>
+   <Title>Beschriftungen_Vegetation</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.738811 51.593431</ows:LowerCorner>
+    <ows:UpperCorner>7.891225 51.713283</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Grenzen</Name>
+   <Title>Grenzen</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672186 51.576263</ows:LowerCorner>
+    <ows:UpperCorner>7.999512 51.746178</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Grenzen_Friedhoefe</Name>
+   <Title>Grenzen_Friedhoefe</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672186 51.576263</ows:LowerCorner>
+    <ows:UpperCorner>7.999512 51.746178</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Grenzen_Ausgestaltung</Name>
+   <Title>Grenzen_Ausgestaltung</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672186 51.576263</ows:LowerCorner>
+    <ows:UpperCorner>7.999512 51.746178</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Grenzen_Sport_und_Freizeit</Name>
+   <Title>Grenzen_Sport_und_Freizeit</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672186 51.576263</ows:LowerCorner>
+    <ows:UpperCorner>7.999512 51.746178</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Grenzen_Topographie</Name>
+   <Title>Grenzen_Topographie</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672186 51.576263</ows:LowerCorner>
+    <ows:UpperCorner>7.999512 51.746178</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Grenzen_Vegetation</Name>
+   <Title>Grenzen_Vegetation</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672186 51.576263</ows:LowerCorner>
+    <ows:UpperCorner>7.999512 51.746178</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Linien</Name>
+   <Title>Linien</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Zuordnungslinien</Name>
+   <Title>Zuordnungslinien</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Linien_Ausgestaltung</Name>
+   <Title>Linien_Ausgestaltung</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Linien_Topographie</Name>
+   <Title>Linien_Topographie</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Punkte</Name>
+   <Title>Punkte</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576272</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746168</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Punkte_Ausgestaltung</Name>
+   <Title>Punkte_Ausgestaltung</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672534 51.577337</ows:LowerCorner>
+    <ows:UpperCorner>7.99515 51.740093</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Punkte_Gebaeude</Name>
+   <Title>Punkte_Gebaeude</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.685832 51.584869</ows:LowerCorner>
+    <ows:UpperCorner>7.987508 51.731615</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Punkte_Sport_und_Freizeit</Name>
+   <Title>Punkte_Sport_und_Freizeit</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.683544 51.589803</ows:LowerCorner>
+    <ows:UpperCorner>7.954987 51.73</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Punkte_Topographie</Name>
+   <Title>Punkte_Topographie</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.786248 51.635884</ows:LowerCorner>
+    <ows:UpperCorner>7.968583 51.719246</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>Punkte_Vegetation</Name>
+   <Title>Punkte_Vegetation</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.673009 51.577117</ows:LowerCorner>
+    <ows:UpperCorner>7.998831 51.74608</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>adressen</Name>
+   <Title>adressen</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.682569 51.579096</ows:LowerCorner>
+    <ows:UpperCorner>7.993722 51.738977</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>ax_bodenschaetzung</Name>
+   <Title>ax_bodenschaetzung</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.67233 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999094 51.741607</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>ax_tatsaechlichenutzung</Name>
+   <Title>ax_tatsaechlichenutzung</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>flurstueck</Name>
+   <Title>flurstueck</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>flurstueck_bs</Name>
+   <Title>flurstueck_bs</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.67233 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.741611</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>flurstueck_tn</Name>
+   <Title>flurstueck_tn</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576268</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746169</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>gebaeude_lfdnr</Name>
+   <Title>gebaeude_lfdnr</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.679834 51.578994</ows:LowerCorner>
+    <ows:UpperCorner>7.993922 51.739797</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>gebauede</Name>
+   <Title>gebauede</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.679834 51.578994</ows:LowerCorner>
+    <ows:UpperCorner>7.993922 51.739797</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+  <FeatureType>
+   <Name>gemarkungen</Name>
+   <Title>gemarkungen</Title>
+   <DefaultSRS>EPSG:25832</DefaultSRS>
+   <OtherSRS>EPSG:4647</OtherSRS>
+   <OtherSRS>EPSG:4326</OtherSRS>
+   <Operations>
+    <Operation>Query</Operation>
+   </Operations>
+   <ows:WGS84BoundingBox dimensions="2">
+    <ows:LowerCorner>7.672196 51.576272</ows:LowerCorner>
+    <ows:UpperCorner>7.999501 51.746168</ows:UpperCorner>
+   </ows:WGS84BoundingBox>
+  </FeatureType>
+ </FeatureTypeList>
+ <ogc:Filter_Capabilities>
+  <ogc:Spatial_Capabilities>
+   <ogc:GeometryOperands>
+    <ogc:GeometryOperand>gml:Point</ogc:GeometryOperand>
+    <ogc:GeometryOperand>gml:LineString</ogc:GeometryOperand>
+    <ogc:GeometryOperand>gml:Polygon</ogc:GeometryOperand>
+    <ogc:GeometryOperand>gml:Envelope</ogc:GeometryOperand>
+   </ogc:GeometryOperands>
+   <ogc:SpatialOperators>
+    <ogc:SpatialOperator name="Equals"/>
+    <ogc:SpatialOperator name="Disjoint"/>
+    <ogc:SpatialOperator name="Touches"/>
+    <ogc:SpatialOperator name="Within"/>
+    <ogc:SpatialOperator name="Overlaps"/>
+    <ogc:SpatialOperator name="Crosses"/>
+    <ogc:SpatialOperator name="Intersects"/>
+    <ogc:SpatialOperator name="Contains"/>
+    <ogc:SpatialOperator name="BBOX"/>
+   </ogc:SpatialOperators>
+  </ogc:Spatial_Capabilities>
+  <ogc:Scalar_Capabilities>
+   <ogc:LogicalOperators/>
+   <ogc:ComparisonOperators>
+    <ogc:ComparisonOperator>LessThan</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>GreaterThan</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>LessThanEqualTo</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>GreaterThanEqualTo</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>EqualTo</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>Like</ogc:ComparisonOperator>
+    <ogc:ComparisonOperator>Between</ogc:ComparisonOperator>
+   </ogc:ComparisonOperators>
+  </ogc:Scalar_Capabilities>
+  <ogc:Id_Capabilities>
+   <ogc:FID/>
+  </ogc:Id_Capabilities>
+ </ogc:Filter_Capabilities>
+</WFS_Capabilities>

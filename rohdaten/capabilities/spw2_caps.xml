@@ -1,0 +1,676 @@
+<?xml version="1.0" ?>
+<WMS_Capabilities xmlns="http://www.opengis.net/wms" xmlns:sld="http://www.opengis.net/sld" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.3.0" xsi:schemaLocation="http://www.opengis.net/wms http://schemas.opengis.net/wms/1.3.0/capabilities_1_3_0.xsd http://www.opengis.net/sld http://schemas.opengis.net/sld/1.1.0/sld_capabilities.xsd">
+<Service>
+  <Name>WMS</Name>
+  <Title>Stadtplanwerk Ruhrgebiet 2.0</Title>
+  <Abstract>Stadtplanwerk Ruhrgebiet 2.0 auf Basis von ALKIS-, ATKIS- und OSM-Daten</Abstract>
+  <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://geodaten.metropoleruhr.de/spw2/service"/>
+  <ContactInformation>
+      <ContactPersonPrimary>
+        <ContactPerson>Referat 9 - Geoinformation und Raumbeobachtung</ContactPerson>
+        <ContactOrganization>Regionalverband Ruhr</ContactOrganization>
+      </ContactPersonPrimary>
+      <ContactPosition></ContactPosition>
+      <ContactAddress>
+        <AddressType>postal</AddressType>
+        <Address>Kronprinzenstraße 6</Address>
+        <City>Essen</City>
+        <StateOrProvince></StateOrProvince>
+        <PostCode>45136</PostCode>
+        <Country>Germany</Country>
+      </ContactAddress>
+      <ContactVoiceTelephone>+49(0)201-2069-379</ContactVoiceTelephone>
+      <ContactFacsimileTelephone>+49(0)201-2069-578</ContactFacsimileTelephone>
+      <ContactElectronicMailAddress>geosystem@rvr.ruhr</ContactElectronicMailAddress>
+  </ContactInformation>
+    <Fees>None</Fees>
+    <AccessConstraints>Stadtplanwerk Ruhrgebiet 2.0 © Regionalverband Ruhr und Kooperationspartner (Datenlizenz Deutschland - Namensnennung - Version 2.0), Datengrundlagen: ALKIS, ATKIS - Land NRW/Katasterämter (Datenlizenz Deutschland - Zero - Version 2.0) und © OpenStreetMap - Mitwirkende (License: Open Database License)</AccessConstraints>
+    <MaxWidth>14000</MaxWidth>
+    <MaxHeight>14000</MaxHeight>
+</Service>
+<Capability>
+  <Request>
+    <GetCapabilities>
+      <Format>text/xml</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xlink:href="https://geodaten.metropoleruhr.de/spw2/service?"/></Get>
+        </HTTP>
+      </DCPType>
+    </GetCapabilities>
+    <GetMap>
+      <Format>image/png</Format>
+      <Format>image/jpeg</Format>
+      <Format>image/gif</Format>
+      <Format>image/GeoTIFF</Format>
+      <Format>image/tiff</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xlink:href="https://geodaten.metropoleruhr.de/spw2/service?"/></Get>
+        </HTTP>
+      </DCPType>
+    </GetMap>
+    <GetFeatureInfo>
+      <Format>text/plain</Format>
+      <Format>text/html</Format>
+      <Format>text/xml</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xlink:href="https://geodaten.metropoleruhr.de/spw2/service?"/></Get>
+        </HTTP>
+      </DCPType>
+    </GetFeatureInfo>
+    <sld:GetLegendGraphic>
+      <Format>image/png</Format>
+      <Format>image/jpeg</Format>
+      <Format>image/gif</Format>
+      <Format>image/GeoTIFF</Format>
+      <Format>image/tiff</Format>
+      <DCPType>
+        <HTTP>
+          <Get><OnlineResource xlink:href="https://geodaten.metropoleruhr.de/spw2/service?"/></Get>
+        </HTTP>
+      </DCPType>
+    </sld:GetLegendGraphic>
+  </Request>
+  <Exception>
+    <Format>XML</Format>
+    <Format>INIMAGE</Format>
+    <Format>BLANK</Format>
+  </Exception>
+  <Layer>
+    <Title>Stadtplanwerk Ruhrgebiet 2.0</Title>
+    <CRS>EPSG:3857</CRS>
+    <CRS>EPSG:4326</CRS>
+    <CRS>EPSG:25832</CRS>
+    <CRS>EPSG:4647</CRS>
+    <CRS>EPSG:31466</CRS>
+    <CRS>EPSG:31467</CRS>
+    <CRS>CRS:84</CRS>
+    <EX_GeographicBoundingBox>
+      <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+      <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+      <southBoundLatitude>45.237542736025574</southBoundLatitude>
+      <northBoundLatitude>56.84787345153812</northBoundLatitude>
+    </EX_GeographicBoundingBox>
+    <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+    <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+    <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+    <BoundingBox CRS="EPSG:25832" minx="-198055.94904201722" miny="5010132.602068914" maxx="1398535.014148831" maxy="6359019.3376716245" />
+    <BoundingBox CRS="EPSG:4647" minx="31801944.05095798" miny="5010132.602068914" maxx="33398535.01414883" maxy="6359019.3376716245" />
+    <BoundingBox CRS="EPSG:31466" minx="5011153.29162077" miny="2037259.5804403569" maxx="6395768.293833449" maxy="3634196.5087081995" />
+    <BoundingBox CRS="EPSG:31467" minx="5011697.393548898" miny="2801741.886643743" maxx="6361131.494732678" maxy="4398975.74806499" />
+    <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+    <Layer>
+      <Name>spw2_orange</Name>
+      <Title>SPW2 Orange</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=d7d0227d-e902-48ed-b561-87fa23cfe76b"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_orange&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_orange_grundriss</Name>
+      <Title>SPW2 Orange Grundriss</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=d7d0227d-e902-48ed-b561-87fa23cfe76b"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_orange_grundriss&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_orange_plus</Name>
+      <Title>SPW2 Orange Plus</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=d7d0227d-e902-48ed-b561-87fa23cfe76b"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="1851">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_orange_plus&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_light</Name>
+      <Title>SPW2 Light</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=0183aeab-49dd-4846-8bff-e0325cb10c2a"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_light&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_light_grundriss</Name>
+      <Title>SPW2 Light Grundriss</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=0183aeab-49dd-4846-8bff-e0325cb10c2a"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_light_grundriss&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_light_plus</Name>
+      <Title>SPW2 Light Plus</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=0183aeab-49dd-4846-8bff-e0325cb10c2a"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="1851">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_light_plus&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_extralight</Name>
+      <Title>SPW2 ExtraLight</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=0183aeab-49dd-4846-8bff-e0325cb10c2a"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_extralight&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_extralight_grundriss</Name>
+      <Title>SPW2 ExtraLight Grundriss</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=0183aeab-49dd-4846-8bff-e0325cb10c2a"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_extralight_grundriss&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_extralight_plus</Name>
+      <Title>SPW2 Extralight Plus</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=0183aeab-49dd-4846-8bff-e0325cb10c2a"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="1851">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_extralight_plus&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_graublau</Name>
+      <Title>SPW2 GrauBlau</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xmll</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=7c297748-9baa-48b4-92e2-a5679dac3bf0"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="238" height="855">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_graublau&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_graublau_grundriss</Name>
+      <Title>SPW2 GrauBlau Grundriss</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=7c297748-9baa-48b4-92e2-a5679dac3bf0"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="238" height="855">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_graublau_grundriss&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_graublau_plus</Name>
+      <Title>SPW2 GrauBlau Plus</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=7c297748-9baa-48b4-92e2-a5679dac3bf0"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="238" height="1772">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_graublau_plus&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_schwarzweiss</Name>
+      <Title>SPW2 SchwarzWeiss</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=7c297748-9baa-48b4-92e2-a5679dac3bf0"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="299" height="697">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_schwarzweiss&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_schwarzweiss_grundriss</Name>
+      <Title>SPW2 SchwarzWeiss Grundriss</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=7c297748-9baa-48b4-92e2-a5679dac3bf0"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="299" height="697">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_schwarzweiss_grundriss&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_schrift</Name>
+      <Title>SPW2 Schrift</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=9a19d783-e9c4-4b3a-99a9-c1d78ea1c80c"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_schrift&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_poi-farbig_overlay</Name>
+      <Title>SPW2 POI-farbig-Overlay</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=9a19d783-e9c4-4b3a-99a9-c1d78ea1c80c"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_poi-farbig_overlay&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_poi-grau_overlay</Name>
+      <Title>SPW2 POI-grau-Overlay</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=9a19d783-e9c4-4b3a-99a9-c1d78ea1c80c"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="231" height="923">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_poi-grau_overlay&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_grenzen_overlay</Name>
+      <Title>SPW2 Grenzen-Overlay</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=9a19d783-e9c4-4b3a-99a9-c1d78ea1c80c"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="200" height="107">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_grenzen_overlay&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+    <Layer>
+      <Name>spw2_oepnv_overlay</Name>
+      <Title>SPW2 ÖPNV-Overlay</Title>
+      <EX_GeographicBoundingBox>
+        <westBoundLongitude>0.10594674240568917</westBoundLongitude>
+        <eastBoundLongitude>20.448891294525673</eastBoundLongitude>
+        <southBoundLatitude>45.237542736025574</southBoundLatitude>
+        <northBoundLatitude>56.84787345153812</northBoundLatitude>
+      </EX_GeographicBoundingBox>
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <BoundingBox CRS="EPSG:3857" minx="11793.937415807442" miny="5658995.571556416" maxx="2276360.1661936026" maxy="7729088.680646518" />
+      <BoundingBox CRS="EPSG:4326" minx="45.237542736025574" miny="0.10594674240568917" maxx="56.84787345153812" maxy="20.448891294525673" />
+      <BoundingBox CRS="EPSG:25832" minx="-46133.17" miny="5048875.26857567" maxx="1206211.10142433" maxy="6301219.54" />
+      <BoundingBox CRS="EPSG:4647" minx="31953866.83" miny="5048875.268575669" maxx="33206211.10142433" maxy="6301219.540000001" />
+      <BoundingBox CRS="EPSG:31466" minx="5034349.267258122" miny="2137655.8218833753" maxx="6338240.268143746" maxy="3441878.7343109883" />
+      <BoundingBox CRS="EPSG:31467" minx="5050450.8582792785" miny="2953717.276178638" maxx="6303308.746264404" maxy="4206574.290490384" />
+      <BoundingBox CRS="CRS:84" minx="0.10594674240568917" miny="45.237542736025574" maxx="20.448891294525673" maxy="56.84787345153812" />
+      <MetadataURL type="ISO19115:2003">
+        <Format>application/xml</Format>
+        <OnlineResource xlink:href="https://daten.geoportal.ruhr/srv/ger/csw?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;outputSchema=csw:IsoRecord&amp;id=9a19d783-e9c4-4b3a-99a9-c1d78ea1c80c"/>
+      </MetadataURL>
+      <Style>
+        <Name>default</Name>
+        <Title>default</Title>
+        <LegendURL width="200" height="107">
+          <Format>image/png</Format>
+          <OnlineResource xlink:type="simple" xlink:href="https://geodaten.metropoleruhr.de/spw2/service?format=image%2Fpng&amp;layer=spw2_oepnv_overlay&amp;sld_version=1.1.0&amp;request=GetLegendGraphic&amp;service=WMS&amp;version=1.1.1&amp;styles=" />
+        </LegendURL>
+      </Style>
+    </Layer>
+  </Layer>
+</Capability>
+</WMS_Capabilities>

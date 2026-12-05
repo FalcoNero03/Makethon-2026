@@ -1,0 +1,6 @@
+rohdaten/tmp/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+Thumbs.db
