@@ -1,9 +1,24 @@
 {
   "name": "hub-karte",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-05",
+  "upload_source_maps": true,
+  "build": {
+    "command": "node scripts/sync-public.mjs"
+  },
   "assets": {
-    "directory": "./",
-    "html_handling": "auto-trailing-slash"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "DECISION_MODEL": "gemini-decision-1",
+    "GENERATIVE_MODEL": "gemini-3.5-flash-lite",
+    "GENERATIVE_FALLBACK_MODELS": "gemini-4-hydrogen,gemini-3.5-flash",
+    "FILE_SEARCH_STORE_ID": "fileSearchStores/findthehub-oixyj422qya1",
+    "RUBRIK_VERSION": "1",
+    "CONFIDENCE_THRESHOLD": "0.6"
   },
   "observability": {
     "enabled": true,

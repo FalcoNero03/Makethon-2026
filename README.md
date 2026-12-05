@@ -103,15 +103,26 @@ Freiflächen erscheinen nur mit Angebotsbeleg. FNK-Flächen ohne Beleg sind nich
 ## Dateien
 
 ```
-hub-karte.html     fertige Karte (Doppelklick)
+hub-karte.html     fertige Karte (Doppelklick oder über Worker/Server)
 vorlage.html       Vorlage mit Platzhaltern (Oberfläche und Logik)
 build.py           baut ebenen/, quellen.csv und hub-karte.html
 holen.py           holt die Rohdaten neu
-ebenen/            15 GeoJSON-Dateien (WGS84) je Ebene, auch einzeln in QGIS ladbar
+ebenen/            18 GeoJSON-Dateien (WGS84) je Ebene, auch einzeln in QGIS ladbar
 quellen.csv        Quellenliste
 offen.md           was nicht belegt ist
 rohdaten/          heruntergeladene Rohdaten (Stadt Hamm, OSM, Leaflet, Capabilities der Kartendienste)
+wrangler.jsonc     Cloudflare-Workers-Konfiguration (hub-karte: Static Assets + /api/* Worker)
+worker/            TypeScript Cloudflare Worker (Live-Suche aus 234 Flächen, Pin-Prüfung, Decision 1, Interactions & File Search RAG)
+scripts/           sync-public.mjs kopiert beim Build nur öffentliche Assets nach public/
 ```
+
+## Cloudflare Deployment & GitHub CI/CD (Workers Builds)
+
+Das Repository ist direkt als **Cloudflare Worker + Workers Static Assets** vorkonfiguriert (`wrangler.jsonc`, kostenloser Workers Free Plan):
+
+1. **GitHub verbinden:** Im Cloudflare-Dashboard den Worker `hub-karte` unter **Settings → Build** mit diesem GitHub-Repository (`main`) verbinden (`npx wrangler deploy`). Bei jedem `git push` baut `node scripts/sync-public.mjs` den öffentlichen Ordner `public/` (nur 22 Dateien) und deployt Karte + `/api/*`-Backend automatisch.
+2. **Secret setzen:** Unter **Settings → Variables and Secrets** einmalig das Secret **`GEMINI_API_KEY`** hinterlegen (nicht im Repo committen!).
+3. **Lokal testen:** `GEMINI_API_KEY=...` in `.dev.vars` (gitignored) legen und `npm install`, `npm run typecheck`, `npm run dev` ausführen.
 
 ## Prüfungen beim Bauen und danach
 

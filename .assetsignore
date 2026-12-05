@@ -8,3 +8,14 @@ vorlage.html
 README.md
 offen.md
 rohdaten/
+worker/
+node_modules/
+package.json
+package-lock.json
+tsconfig.json
+worker-configuration.d.ts
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*

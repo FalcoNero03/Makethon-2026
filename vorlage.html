@@ -166,7 +166,7 @@ details.weitere .wb{padding:2px 10px 10px}
 .kfuss{margin-top:8px;color:#6b7a8c;font-size:11px}
 /* KI-Funktionen (nur bei lokalem Backend aktiv) */
 .ki-box{margin:8px 0 6px;padding:8px 10px;border:1px solid #cfd9e2;border-radius:6px;background:#f7fafb}
-.ki-box[hidden],#ki-urteil[hidden],#ki-ranking[hidden],.ki-pu[hidden]{display:none!important}
+.ki-box[hidden],#ki-urteil[hidden],#ki-ranking[hidden],.ki-pu[hidden],#ki-pin-banner[hidden],.ki-pin-bar[hidden],#rl-sort-wrap[hidden],#rl-batch-wrap[hidden]{display:none!important}
 .ki-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .ki-head h4,.ki-head h3{margin:0!important;border:0!important;padding:0!important}
 .ki-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -202,6 +202,7 @@ details.weitere .wb{padding:2px 10px 10px}
 .ki-live-pill{display:inline-block;padding:1px 7px;border-radius:10px;background:#e6f4f6;color:#084C57;border:1px solid #9fd0d8;font-size:10.5px;font-weight:700;vertical-align:middle}
 .ki-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
 .ki-chip{border:1px solid #b9c8d2;background:#fff;color:#1d2733;border-radius:5px;padding:5px 7px;cursor:pointer;font-size:11.5px;font-weight:600;text-align:left;line-height:1.25}
+.ki-chip.full{grid-column:1 / -1}
 .ki-chip:hover{border-color:#084C57;background:#eef6f8}
 .ki-chip.on{background:#084C57;color:#fff;border-color:#084C57}
 .ki-chip small{display:block;font-weight:400;font-size:10.5px;opacity:.85}
@@ -216,6 +217,31 @@ details.weitere .wb{padding:2px 10px 10px}
 .ki-mini{display:inline-block;margin-left:4px;padding:0 5px;border-radius:8px;font-size:10px;font-weight:600;color:#fff;background:#7f8c8d}
 .ki-mini.ok{background:#1a7f4b}.ki-mini.ko{background:#d73027}
 .ki-pin-badge{display:inline-block;margin-left:4px;padding:0 5px;border-radius:8px;background:#B6F92B;color:#084C57;font-size:10px;font-weight:700}
+.ki-sort-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0 5px;font-size:11px;color:#5a6b7d}
+.ki-sort-btn{border:1px solid #b9c8d2;background:#fff;color:#34475b;border-radius:11px;padding:2px 8px;cursor:pointer;font-size:11px;font-weight:600}
+.ki-sort-btn:hover{border-color:#084C57;background:#eef6f8}
+.ki-sort-btn.on{background:#084C57;color:#fff;border-color:#084C57}
+.ki-score-pill{display:inline-block;padding:1px 6px;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap;color:#fff;background:#8c98a4}
+.ki-score-pill.ok{background:#1a7f4b}.ki-score-pill.ko{background:#d73027}.ki-score-pill.wait{background:#eef1f4;color:#5a6b7d}
+.rl-sub{display:block;font-size:10.5px;color:#5a6b7d;margin-top:1px}
+.ki-w-badges{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.ki-w-badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:600;background:#eaf2f4;color:#084C57;border:1px solid #bfd7dc}
+.ki-w-badge.gut{background:#eaf6ee;color:#1a7f4b;border-color:#a5d6b7}
+.ki-w-badge.mid{background:#fff4d6;color:#7a5800;border-color:#e5c56b}
+.ki-w-badge.low{background:#fdeceb;color:#8e1e19;border-color:#e5a9a6}
+.ki-explain{margin:6px 0 4px;border:1px solid #cfd9e2;border-radius:5px;background:#fff;padding:4px 8px;font-size:11.5px}
+.ki-explain>summary,#karte .ki-explain>summary{cursor:pointer;font-weight:600;color:#084C57;padding:2px 0}
+.ki-explain-sec{margin-top:7px;padding-top:6px;border-top:1px solid #edf0f3}
+.ki-explain-sec h5{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#5a6b7d}
+.ki-bar-row{margin:4px 0}
+.ki-bar-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px}
+.ki-bar-top>:last-child{white-space:nowrap;flex-shrink:0}
+.ki-bar{height:6px;border-radius:3px;background:#e6ecf0;overflow:hidden;margin:2px 0}
+.ki-bar-fill{height:100%;border-radius:3px;background:#084C57}
+.ki-bar-fill.ok{background:#1a7f4b}.ki-bar-fill.mid{background:#c58a00}.ki-bar-fill.ko{background:#d73027}
+.ki-a8{margin-top:5px;font-size:11px}
+.ki-a8 table{width:100%;border-collapse:collapse;margin-top:3px;font-size:11px}
+.ki-a8 th,.ki-a8 td{padding:2px 4px;border-top:1px solid #edf0f3;text-align:left}
 #modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.45)}
 #modal .box{position:absolute;inset:4% 6%;background:#fff;border-radius:8px;overflow:auto;padding:14px 18px}
 #modal table{border-collapse:collapse;width:100%;font-size:12px}
@@ -341,7 +367,7 @@ var VORS = (LD.vorschlag.features || []).map(function (f) {
 });
 var VB = (D.vorschlaege_bewertung || []).slice(), VBID = {}, VBKID = {};
 VB.forEach(function (v) { VBID[v.id] = v; if (v.kandidat_id) VBKID[String(v.kandidat_id).toUpperCase()] = v; });
-var isLocalHttp = (location.protocol === 'http:' || location.protocol === 'https:') && (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+var isHttpOrigin = (location.protocol === 'http:' || location.protocol === 'https:');
 var kiAktiv = false, kiStatus = null, kiUrteilCache = {};
 var aktuelleGewichte = {area: 60, pop: 40};
 function kandidatIdAusProps(p) {
@@ -640,7 +666,7 @@ D.ebenen.forEach(function (m) {
 var aktRadius = R_EINZUG;
 var liveMarkers = L.layerGroup(), liveCircles = L.layerGroup();
 var LIVE_M = {}, LIVE_C = {}, LIVE_STANDORTE = [], LIVE_BY_ID = {}, LIVE_NETZ = null;
-var liveCirclesAn = true, currentFokus = 'ausgewogen';
+var liveCirclesAn = true, currentFokus = '';
 var activePinnedIds = [], activePinnedPoint = null, activePinLabel = '';
 var pinReqSeq = 0;
 
@@ -656,6 +682,11 @@ function renderPinPopupHtml(latlng, res, loadingKi, kiErr) {
     var st = p.naechste_bestandsstation;
     h += '<br><b>Nächste Station:</b> ' + esc(st.name) + ' · ' + fmtN(st.abstand_m, 0) + ' m ' + chip('hinweis', st.status_text || 'Hinweis (nicht amtlich)');
     h += '<br>200-m-K.O.: ' + (st.ko_200m ? '<b class="k">AUSGELÖST (&lt; 200 m)</b>' : 'nicht ausgelöst') + ' · Überlappung ca. ' + fmtN(st.ueberlappung_pct || 0, 0) + ' %';
+  }
+  if (p.wirtschaftlichkeit && p.wirtschaftlichkeit.score != null) {
+    var pw = p.wirtschaftlichkeit;
+    h += '<br><b>Wirtschaftlichkeit:</b> ' + fmtN(pw.score, 0) + '/100 (' + esc(pw.stufe || '') + ')' +
+      (pw.empfohlene_groesse && pw.empfohlene_groesse.label ? ' · Empfehlung: ' + esc(pw.empfohlene_groesse.label) : '');
   }
   h += '</div>';
   if (p.direkter_treffer) {
@@ -675,7 +706,7 @@ function renderPinPopupHtml(latlng, res, loadingKi, kiErr) {
   '</div>';
   if (loadingKi) h += '<div class="hint">Decision 1 bewertet diesen Pin…</div>';
   if (kiErr) h += '<div class="ki-err">' + esc(kiErr) + '</div>';
-  if (bw) h += '<div class="ki-res">' + kiBewertungHtml(bw) + '</div>';
+  if (bw) h += '<div class="ki-res">' + kiBewertungHtml(bw, p) + '</div>';
   return h + '</div>';
 }
 
@@ -697,7 +728,9 @@ function bindPinPopupActions(popup, latlng, res) {
         return r.json().catch(function () { return {}; }).then(function (d) {
           if (!r.ok) throw new Error(d.fehler || ('HTTP ' + r.status));
           if (d.bewertung && d.pin && d.pin.direkter_treffer && d.pin.direkter_treffer.kandidat_id) {
-            kiUrteilCache[String(d.pin.direkter_treffer.kandidat_id).toUpperCase()] = {loading: false, data: d.bewertung, error: null, mit_rag: false};
+            var dtKid = String(d.pin.direkter_treffer.kandidat_id).toUpperCase();
+            kiUrteilCache[dtKid] = {loading: false, data: d.bewertung, error: null, mit_rag: false};
+            if (LIVE_BY_ID[dtKid]) sortiereUndRendereLiveNetz();
           }
           popup.setContent(renderPinPopupHtml(latlng, d, false, null));
           bindPinPopupActions(popup, latlng, d);
@@ -724,7 +757,7 @@ function bindPinPopupActions(popup, latlng, res) {
       map.closePopup();
       tmp.clearLayers();
       renderPinBanner();
-      starteLiveSucheLokal({fokus: currentFokus});
+      starteLiveSucheLokal({fokus: currentFokus || 'ausgewogen'});
     });
   }
 }
@@ -848,8 +881,9 @@ function karteHtmlLive(s) {
   var b = s.abstand_naechste_station_m != null ? bewertung(s.abstand_naechste_station_m) : null;
   var amt = !!s.quelle_amtlich;
   var nb = s.nachbar_id && LIVE_BY_ID[s.nachbar_id] ? LIVE_BY_ID[s.nachbar_id] : null;
+  var sortTxt = currentSort === 'ki_score' ? 'nach KI-Score' : (currentSort === 'wirtschaftlichkeit' ? 'nach Wirtschaftlichkeit' : 'nach Netzbeitrag');
   var h = '<div class="kh"><span class="rk">' + esc(s.rang) + '</span><div><div class="kn">' + esc(s.name) + (s.pinned ? ' <span class="ki-pin-badge">Pin</span>' : '') + '</div>' +
-    '<div class="ks">Rang ' + esc(s.rang) + ' von ' + total + (s.gleichstand ? ' (Gleichstand)' : '') + ' · ' + esc(s.art || s.quelle_typ) + '</div></div>' +
+    '<div class="ks">Rang ' + esc(s.rang) + ' von ' + total + ' (' + sortTxt + ')' + (s.gleichstand ? ' · Gleichstand' : '') + ' · ' + esc(s.art || s.quelle_typ) + '</div></div>' +
     '<button class="kx" id="kx" title="Schließen (Esc)" aria-label="Bewertungskarte schließen">×</button></div><div class="kb">';
   h += '<h4>Live-Kennzahlen</h4><table class="kz">';
   if (s.flaeche_m2 != null) {
@@ -948,7 +982,10 @@ function legendeAktualisieren() {
   if (an('suchraum')) e.push('<span class="lg" title="Suchraum 2 km um den Marktplatz (Annahme)"><i class="lg-ln t"></i>Suchraum 2 km</span>');
   if (an('fgz')) e.push('<span class="lg" title="Fußgängerzone (ALKIS)"><i class="lg-sq" style="background:rgba(162,59,114,.6)"></i>Fußgängerzone</span>');
   var h = '<div class="lg-row">' + e.join('') + '</div>';
-  h += '<div class="lg-note"><i class="lg-ring"></i>Blauer Kreis = ' + fmtN(aktRadius, 0) + ' m Einzugsgebiet (Luftlinie)</div>';
+  var hatBlaueKreise = (kiAktiv && LIVE_STANDORTE.length && liveCirclesAn) || (an('vorschlag') && ex('vorschlag', 'k400'));
+  if (hatBlaueKreise) {
+    h += '<div class="lg-note"><i class="lg-ring"></i>Blauer Kreis = ' + fmtN(aktRadius, 0) + ' m Einzugsgebiet (Luftlinie)</div>';
+  }
   if (ex('stationen', 'k400')) h += '<div class="lg-note"><i class="lg-ring o"></i>Oranger Kreis = ' + fmtN(aktRadius, 0) + ' m um eine bestehende Station</div>';
   document.getElementById('legende').innerHTML = h;
 }
@@ -998,7 +1035,14 @@ TOPG.forEach(function (id) { if (META[id]) html += layerZeile(META[id]); });
 /* 2. Rangliste */
 if (VB.length) {
   html += '<h3 id="rl-title">Rangliste der ' + VB.length + ' Standorte</h3><p class="intro" id="rl-intro">Der Netzvorschlag des Teams: ' + VB.length + ' Standorte für anbieteroffene Paketstationen in der Hammer Innenstadt.</p>';
-  html += '<div id="rl-batch-wrap" hidden style="margin:0 0 6px"><button type="button" class="ki-btn sec" id="ki-batch-btn">Alle gefundenen mit Decision 1 prüfen</button> <span id="rl-batch-status" class="kr"></span></div>';
+  html += '<div id="rl-batch-wrap" hidden style="margin:0 0 6px">' +
+    '<div id="rl-sort-wrap" class="ki-sort-bar"><span>Sortiert nach:</span>' +
+      '<button type="button" class="ki-sort-btn ki-sort-chip on" data-sort="ki_score">KI-Score (Decision 1)</button>' +
+      '<button type="button" class="ki-sort-btn ki-sort-chip" data-sort="wirtschaftlichkeit">Wirtschaftlichkeit</button>' +
+      '<button type="button" class="ki-sort-btn ki-sort-chip" data-sort="beitrag">Netzbeitrag (+pp)</button>' +
+    '</div>' +
+    '<div><button type="button" class="ki-btn sec" id="ki-batch-btn" style="padding:2px 8px;font-size:11px">KI-Scores aktualisieren</button> <button type="button" class="ki-btn sec" id="ki-reset-btn" style="padding:2px 8px;font-size:11px" title="Auswahl leeren und Karte zurücksetzen">Zurücksetzen</button> <span id="rl-batch-status" class="kr"></span></div>' +
+  '</div>';
   html += '<table class="rl"><thead><tr><th>Rang</th><th>Standort</th><th class="r">Fläche</th><th class="r" title="Einwohner im Einzugsumkreis">Einw.</th><th class="r" title="Abdeckungsbeitrag in Prozentpunkten (Wegfall-Test)">Beitrag</th></tr></thead><tbody>';
   VB.forEach(function (v) {
     html += '<tr tabindex="0" role="button" data-v="' + esc(v.id) + '" title="Klick: auf Standort zoomen und Bewertung öffnen"><td><span class="rk">' + esc(v.rang) + '</span></td><td>' + esc(v.name) + '</td><td class="r">' + fmtN(v.flaeche_m2) + ' m²</td><td class="r">' + fmtN(v.einwohner_400m) + '</td><td class="r">' + (v.abdeckung_pp != null ? '+' + fmtN(v.abdeckung_pp, 1) + ' pp' : '–') + '</td></tr>';
@@ -1054,7 +1098,7 @@ P.innerHTML = html;
 
 function vergleichModus() {
   var a = map.hasLayer(LAY.stationen.grp) && map.hasLayer(LAY.stationen.extra.k400);
-  var b = (kiAktiv && LIVE_STANDORTE.length) ? liveCirclesAn : (map.hasLayer(LAY.vorschlag.grp) && map.hasLayer(LAY.vorschlag.extra.k400));
+  var b = kiAktiv ? (LIVE_STANDORTE.length > 0 && liveCirclesAn) : (map.hasLayer(LAY.vorschlag.grp) && map.hasLayer(LAY.vorschlag.extra.k400));
   return a && !b ? 'heute' : b && !a ? 'netz' : '';
 }
 function syncVergleich() {
@@ -1075,10 +1119,14 @@ function setzeLiveCircles(an) {
 function vergleich(modus) {
   if (modus === 'heute') {
     layerAn('stationen'); setzeExtra('stationen', 'k400', true);
-    if (kiAktiv && LIVE_STANDORTE.length) setzeLiveCircles(false);
+    if (kiAktiv) setzeLiveCircles(false);
     else setzeExtra('vorschlag', 'k400', false);
   } else {
-    if (kiAktiv && LIVE_STANDORTE.length) {
+    if (kiAktiv) {
+      if (!LIVE_STANDORTE.length) {
+        legendeAktualisieren(); syncVergleich();
+        return;
+      }
       setzeLiveCircles(true);
     } else {
       layerAn('vorschlag'); setzeExtra('vorschlag', 'k400', true);
@@ -1175,7 +1223,13 @@ Array.prototype.forEach.call(P.querySelectorAll('[data-z]'), function (b) {
       var pts = list.map(function (s) { return [s.lat, s.lon]; });
       if (pts.length) fitFrei(L.latLngBounds(pts).pad(0.35), 17);
     }
-    else if (z === 'such') fitFrei(L.circle([D.markt[1], D.markt[0]], {radius: D.r_such}).getBounds(), 17);
+    else if (z === 'such') {
+      layerAn('suchraum');
+      var sb = (LD.suchraum && LD.suchraum.features && LD.suchraum.features.length)
+        ? L.geoJSON(LD.suchraum).getBounds()
+        : L.latLng(D.markt[1], D.markt[0]).toBounds((D.r_such || 2000) * 2);
+      if (sb.isValid()) fitFrei(sb.pad(0.05), 17);
+    }
     else fokus(L.latLng(51.67, 7.82), 12);
   });
 });
@@ -1218,32 +1272,121 @@ function ladeStandortbewertung(kid, mitRag, onDone) {
     if (onDone) onDone();
   });
 }
-function kiBewertungHtml(d) {
+function renderWirtschaftlichkeitBadgesHtml(w) {
+  if (!w) return '';
+  var h = '<div class="ki-w-badges">';
+  if (w.empfohlene_groesse && w.empfohlene_groesse.label) {
+    h += '<span class="ki-w-badge">' + esc(w.empfohlene_groesse.label) + '</span>';
+    if (w.empfohlene_groesse.micro_depot_moeglich) {
+      h += '<span class="ki-w-badge">Micro-Depot mögl.</span>';
+    }
+  }
+  if (w.score != null) {
+    var wCls = w.score >= 65 ? 'gut' : (w.score >= 45 ? 'mid' : 'low');
+    h += '<span class="ki-w-badge ' + wCls + '">Wirtschaftlichkeit: ' + fmtN(w.score, 0) + '/100' +
+      (w.stufe ? ' (' + esc(w.stufe) + ')' : '') + '</span>';
+  }
+  return h + '</div>';
+}
+
+function renderScoreErklaerungHtml(d, w, harterAusschluss, ausschlussgrund) {
+  var sv = d && d.score_verteilung ? d.score_verteilung : null;
+  var sr = d && d.score_rubrik ? d.score_rubrik : null;
+  var hasSv = sv && (Array.isArray(sv) ? sv.length > 0 : Object.keys(sv).length > 0);
+  if (!hasSv && !w && harterAusschluss == null) return '';
+
+  var h = '<details class="ki-explain"><summary>Wie kommt der Score zustande? (Kriterien &amp; Wirtschaftlichkeit)</summary>';
+
+  // 1. Decision-1-Rubrik (0 bis 4)
+  if (hasSv) {
+    h += '<div class="ki-explain-sec"><h5>Decision-1-Rubrik (0 bis 4)</h5>';
+    for (var i = 0; i <= 4; i++) {
+      var rawP = Array.isArray(sv) ? sv[i] : (sv[i] != null ? sv[i] : sv[String(i)]);
+      if (rawP == null) continue;
+      var pct = Math.max(0, Math.min(100, Math.round(Number(rawP) * 100)));
+      var rTxt = sr && (Array.isArray(sr) ? sr[i] : sr[String(i)]) ? sr[i] : '';
+      var bCls = i >= 3 ? 'ok' : (i === 2 ? 'mid' : 'ko');
+      h += '<div class="ki-bar-row"><div class="ki-bar-top"><span><b>Stufe ' + i + '</b>' + (rTxt ? ' · ' + esc(rTxt) : '') + '</span><span><b>' + pct + ' %</b></span></div>' +
+        '<div class="ki-bar"><div class="ki-bar-fill ' + bCls + '" style="width:' + pct + '%"></div></div></div>';
+    }
+    if (d && d.score != null) {
+      h += '<div class="kr">Erwartungswert über die 5 Stufen: <b>' + esc(fmtScore(d.score)) + '</b></div>';
+    }
+    h += '</div>';
+  }
+
+  // 2. Wirtschaftlichkeit & Hub-Größe (0 bis 100 Pkt.)
+  if (w) {
+    h += '<div class="ki-explain-sec"><h5>Wirtschaftlichkeit &amp; Hub-Größe (' + fmtN(w.score || 0, 0) + ' / ' + fmtN(w.max_score || 100, 0) + ' Pkt.)</h5>';
+    if (w.kriterien && w.kriterien.length) {
+      w.kriterien.forEach(function (k) {
+        var maxP = k.max_punkte || 1;
+        var pctK = Math.max(0, Math.min(100, Math.round((Number(k.punkte || 0) / maxP) * 100)));
+        var kCls = pctK >= 70 ? 'ok' : (pctK >= 40 ? 'mid' : 'ko');
+        h += '<div class="ki-bar-row">' +
+          '<div class="ki-bar-top"><span><b>' + esc(k.titel) + '</b> ' + chip(kiBelegStatus(k.status)) + '</span><span><b>' + fmtN(k.punkte || 0, 0) + ' / ' + fmtN(maxP, 0) + ' Pkt.</b></span></div>' +
+          '<div class="ki-bar"><div class="ki-bar-fill ' + kCls + '" style="width:' + pctK + '%"></div></div>' +
+          '<div class="kr">' + esc(k.detail || '') + '</div></div>';
+      });
+    }
+    if (w.empfohlene_groesse && w.empfohlene_groesse.begruendung) {
+      h += '<div style="margin-top:5px"><b>Empfohlene Größe (' + esc(w.empfohlene_groesse.label || w.empfohlene_groesse.code) + '):</b> ' + esc(w.empfohlene_groesse.begruendung) + '</div>';
+    }
+    h += '</div>';
+  }
+
+  // 3. K.O.-Prüfung & offene Kostenpunkte
+  h += '<div class="ki-explain-sec"><h5>K.O.-Prüfung &amp; offene Kostenpunkte</h5>';
+  if (harterAusschluss) {
+    h += '<div class="ki-warn widerspruch" style="margin:2px 0">⛔ Harter Ausschluss: ' + esc(ausschlussgrund || 'dokumentierter Ausschluss') + '</div>';
+  } else {
+    h += '<div>✅ K.O.-Prüfung bestanden (kein dokumentierter Ausschluss)</div>';
+  }
+  if (w && w.offene_kostenpunkte && w.offene_kostenpunkte.length) {
+    h += '<div style="margin-top:4px"><b>Offen für finalen Business Case:</b><ul style="margin:2px 0 0 16px;padding:0">' +
+      w.offene_kostenpunkte.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+  }
+  if (w && w.a8_referenz && w.a8_referenz.length) {
+    h += '<details class="ki-a8"><summary>A8-Referenzszenarien (allgemeines Micro-Depot-Modell ohne Standortmiete)</summary><table>' +
+      '<tr><th>Szenario</th><th>Kosten/Jahr</th><th>Mindestpreis</th><th>Investition</th></tr>' +
+      w.a8_referenz.map(function (r) {
+        return '<tr><td>' + esc(r.fall) + '</td><td>' + esc(r.kosten_jahr) + '</td><td>' + esc(r.mindestpreis) + '</td><td>' + esc(r.investition) + '</td></tr>';
+      }).join('') +
+      '</table></details>';
+  }
+  h += '</div></details>';
+  return h;
+}
+
+function kiBewertungHtml(d, liveItem) {
   var h = '';
-  if (d.fehler) {
+  var w = (liveItem && liveItem.wirtschaftlichkeit) || (d && d.wirtschaftlichkeit) || null;
+  if (d && d.fehler) {
     h += '<div class="ki-err"><b>Fehler:</b> ' + esc(d.fehler) + '</div>';
   }
-  if (d.urteil) {
+  if (d && d.urteil) {
     var uBadge = d.urteil === 'passt' ? '<span class="bnd ok">passt</span>' : '<span class="bnd ko">passt_nicht</span>';
     h += '<div class="ki-row">' + uBadge + '<span class="ki-score">' + esc(fmtScore(d.score)) + '</span></div>';
     var kU = d.konfidenz && d.konfidenz.urteil != null ? Math.round(d.konfidenz.urteil * 100) + ' %' : '–';
     var kS = d.konfidenz && d.konfidenz.score != null ? Math.round(d.konfidenz.score * 100) + ' %' : '–';
     h += '<div class="ki-meta">Konfidenz: Urteil ' + esc(kU) + ' · Score ' + esc(kS) + ' · Modell: ' + esc(d.modell || '–') + ' · Rubrik v' + esc(d.rubrik_version || '1') + '</div>';
   }
-  if (d.widerspruch) {
+  h += renderWirtschaftlichkeitBadgesHtml(w);
+  h += renderScoreErklaerungHtml(d, w, d && d.harter_ausschluss, d && d.ausschlussgrund);
+  if (d && d.widerspruch) {
     h += '<div class="ki-warn widerspruch">⚠ Widerspruch: Harter Ausschluss überschreibt Modellurteil</div>';
   }
-  if (d.zur_pruefung) {
+  if (d && d.zur_pruefung) {
     h += '<div class="ki-warn">⚠ Zur Prüfung markiert (Konfidenz &lt; 60 % oder Abweichung zwischen Urteil und Score)</div>';
   }
-  if (d.harter_ausschluss) {
+  if (d && d.harter_ausschluss) {
     h += '<div class="ki-warn widerspruch">Harter Ausschluss: ' + esc(d.ausschlussgrund || 'Im Filter ausgeschlossen') + '</div>';
   }
-  if (d.offene_punkte && d.offene_punkte.length) {
+  if (d && d.offene_punkte && d.offene_punkte.length) {
     h += '<div style="margin-top:5px"><b>Offene Punkte:</b><ul style="margin:2px 0 0 16px;padding:0">' +
       d.offene_punkte.map(function (op) { return '<li>' + esc(op) + '</li>'; }).join('') + '</ul></div>';
   }
-  if (d.dokumentbelege && d.dokumentbelege.length) {
+  if (d && d.dokumentbelege && d.dokumentbelege.length) {
     h += '<details><summary>Dokumentbelege (RAG, ' + d.dokumentbelege.length + ')</summary><ul class="ki-cit">';
     d.dokumentbelege.forEach(function (db) {
       h += '<li><b>' + esc(db.quelle_id || 'File Search') + ':</b> ' + esc(db.auszug || '');
@@ -1256,7 +1399,7 @@ function kiBewertungHtml(d) {
     });
     h += '</ul></details>';
   }
-  if (d.belege && d.belege.length) {
+  if (d && d.belege && d.belege.length) {
     h += '<details><summary>Belege &amp; Quellenstatus (' + d.belege.length + ')</summary><table>';
     d.belege.forEach(function (b) {
       h += '<tr><td>' + esc(b.feld) + '<br>' + chip(kiBelegStatus(b.status), b.status_text) + '</td><td>' + esc(b.wert) + '<br><small class="kr">Quelle: ' + esc(b.quelle_id) + '</small></td></tr>';
@@ -1279,9 +1422,21 @@ function renderKiUrteil(v) {
   h += '<div class="ki-ctrl"><button type="button" class="ki-btn" id="ki-u-btn"' + (st.loading ? ' disabled' : '') + '>' + esc(btnTxt) + '</button>';
   h += '<label class="ki-chk" title="' + (ragOk ? 'Zusätzliche Dokumentbelege per File Search abrufen' : 'File Search Store nicht eingerichtet') + '">' +
     '<input type="checkbox" id="ki-u-rag"' + (st.mit_rag && ragOk ? ' checked' : '') + (ragOk ? '' : ' disabled') + '> mit Dokumentbelegen (RAG)</label></div>';
-  if (st.loading) h += '<div class="hint">Bewertung für ' + esc(kid) + ' wird über Gemini Decision 1 abgerufen…</div>';
-  else if (st.error) h += '<div class="ki-err">' + esc(st.error) + '</div>';
-  else if (st.data) h += '<div class="ki-res">' + kiBewertungHtml(st.data) + '</div>';
+  if (st.loading) {
+    h += '<div class="hint">Bewertung für ' + esc(kid) + ' wird über Gemini Decision 1 abgerufen…</div>';
+    if (s.wirtschaftlichkeit) {
+      h += renderWirtschaftlichkeitBadgesHtml(s.wirtschaftlichkeit) + renderScoreErklaerungHtml(null, s.wirtschaftlichkeit, false, null);
+    }
+  } else if (st.error) {
+    h += '<div class="ki-err">' + esc(st.error) + '</div>';
+    if (s.wirtschaftlichkeit) {
+      h += renderWirtschaftlichkeitBadgesHtml(s.wirtschaftlichkeit) + renderScoreErklaerungHtml(null, s.wirtschaftlichkeit, false, null);
+    }
+  } else if (st.data) {
+    h += '<div class="ki-res">' + kiBewertungHtml(st.data, s) + '</div>';
+  } else if (s.wirtschaftlichkeit) {
+    h += renderWirtschaftlichkeitBadgesHtml(s.wirtschaftlichkeit) + renderScoreErklaerungHtml(null, s.wirtschaftlichkeit, false, null);
+  }
   box.innerHTML = h;
   var btn = document.getElementById('ki-u-btn'), chk = document.getElementById('ki-u-rag');
   if (chk) chk.addEventListener('change', function () {
@@ -1316,9 +1471,21 @@ function renderKiUrteilLive(s) {
       '<input type="checkbox" id="ki-u-rag"' + (st.mit_rag && ragOk ? ' checked' : '') + (ragOk ? '' : ' disabled') + '> mit Dokumentbelegen (RAG)</label>';
   }
   h += '</div>';
-  if (st.loading) h += '<div class="hint">Bewertung für ' + esc(kid) + ' wird über Gemini Decision 1 abgerufen…</div>';
-  else if (st.error) h += '<div class="ki-err">' + esc(st.error) + '</div>';
-  else if (st.data) h += '<div class="ki-res">' + kiBewertungHtml(st.data) + '</div>';
+  if (st.loading) {
+    h += '<div class="hint">Bewertung für ' + esc(kid) + ' wird über Gemini Decision 1 abgerufen…</div>';
+    if (s.wirtschaftlichkeit) {
+      h += renderWirtschaftlichkeitBadgesHtml(s.wirtschaftlichkeit) + renderScoreErklaerungHtml(null, s.wirtschaftlichkeit, false, null);
+    }
+  } else if (st.error) {
+    h += '<div class="ki-err">' + esc(st.error) + '</div>';
+    if (s.wirtschaftlichkeit) {
+      h += renderWirtschaftlichkeitBadgesHtml(s.wirtschaftlichkeit) + renderScoreErklaerungHtml(null, s.wirtschaftlichkeit, false, null);
+    }
+  } else if (st.data) {
+    h += '<div class="ki-res">' + kiBewertungHtml(st.data, s) + '</div>';
+  } else if (s.wirtschaftlichkeit) {
+    h += renderWirtschaftlichkeitBadgesHtml(s.wirtschaftlichkeit) + renderScoreErklaerungHtml(null, s.wirtschaftlichkeit, false, null);
+  }
   box.innerHTML = h;
   var btn = document.getElementById('ki-u-btn'), chk = document.getElementById('ki-u-rag');
   if (chk) chk.addEventListener('change', function () {
@@ -1341,8 +1508,8 @@ function renderKiUrteilLive(s) {
           cur.loading = false;
           cur.data = d.bewertung;
           cur.error = d.bewertung ? null : 'Keine Decision-1-Antwort erhalten.';
-          if (aktuell === kid) renderKiUrteilLive(s);
-          renderLiveTableRows();
+          sortiereUndRendereLiveNetz();
+          if (aktuell === kid) renderKiUrteilLive(LIVE_BY_ID[kid] || s);
         });
       }).catch(function (err) {
         cur.loading = false;
@@ -1353,8 +1520,9 @@ function renderKiUrteilLive(s) {
     }
     var useRag = !!(chk && !chk.disabled && chk.checked);
     ladeStandortbewertung(kid, useRag, function () {
+      if (!kiUrteilCache[kid].loading) sortiereUndRendereLiveNetz();
+      else renderLiveTableRows();
       if (aktuell === kid && LIVE_BY_ID[kid]) renderKiUrteilLive(LIVE_BY_ID[kid]);
-      renderLiveTableRows();
     });
   });
 }
@@ -1400,33 +1568,188 @@ function renderKiPopupBox(box, popup) {
 var sseController = null;
 var liveSearchCtrl = null;
 var batchRunning = false;
+var batchSeq = 0;
+var currentSort = 'ki_score';
+
+function sortiereUndRendereLiveNetz() {
+  if (!kiAktiv || !LIVE_STANDORTE.length) return;
+  function scoreMeta(s) {
+    var kid = String(s.kandidat_id || '').toUpperCase();
+    var c = kiUrteilCache[kid];
+    var d = c && c.data && !c.data.fehler && c.data.urteil ? c.data : null;
+    var has = d && d.score != null;
+    var wObj = s.wirtschaftlichkeit || (c && c.data && c.data.wirtschaftlichkeit) || null;
+    var wVal = wObj && wObj.score != null ? Number(wObj.score) : -1;
+    return {
+      has: !!has,
+      passt: d ? (d.urteil === 'passt' ? 1 : 0) : -1,
+      score: has ? Number(d.score) : -1,
+      wirtsch: wVal,
+      beitrag: Number(s.beitrag_pp != null ? s.beitrag_pp : (s.beitrag_pp_anzeige || 0)),
+      kid: kid
+    };
+  }
+  LIVE_STANDORTE.sort(function (a, b) {
+    var ma = scoreMeta(a), mb = scoreMeta(b);
+    if (currentSort === 'ki_score') {
+      if (ma.has !== mb.has) return ma.has ? -1 : 1;
+      if (ma.has && mb.has) {
+        if (ma.passt !== mb.passt) return mb.passt - ma.passt;
+        if (Math.abs(mb.score - ma.score) > 1e-4) return mb.score - ma.score;
+      }
+      if (Math.abs(mb.beitrag - ma.beitrag) > 1e-9) return mb.beitrag - ma.beitrag;
+      return ma.kid < mb.kid ? -1 : (ma.kid > mb.kid ? 1 : 0);
+    }
+    if (currentSort === 'wirtschaftlichkeit') {
+      if (Math.abs(mb.wirtsch - ma.wirtsch) > 1e-6) return mb.wirtsch - ma.wirtsch;
+      if (ma.has !== mb.has) return ma.has ? -1 : 1;
+      if (ma.has && mb.has && Math.abs(mb.score - ma.score) > 1e-4) return mb.score - ma.score;
+      if (Math.abs(mb.beitrag - ma.beitrag) > 1e-9) return mb.beitrag - ma.beitrag;
+      return ma.kid < mb.kid ? -1 : (ma.kid > mb.kid ? 1 : 0);
+    }
+    if (Math.abs(mb.beitrag - ma.beitrag) > 1e-9) return mb.beitrag - ma.beitrag;
+    if (ma.has !== mb.has) return ma.has ? -1 : 1;
+    if (ma.has && mb.has && Math.abs(mb.score - ma.score) > 1e-4) return mb.score - ma.score;
+    return ma.kid < mb.kid ? -1 : (ma.kid > mb.kid ? 1 : 0);
+  });
+
+  for (var i = 0; i < LIVE_STANDORTE.length; i++) {
+    var cur = LIVE_STANDORTE[i];
+    if (i > 0) {
+      var prev = LIVE_STANDORTE[i - 1], mp = scoreMeta(prev), mc = scoreMeta(cur);
+      var sameTie = false;
+      if (currentSort === 'ki_score') {
+        sameTie = mp.has && mc.has && mp.passt === mc.passt && Math.abs(mp.score - mc.score) <= 1e-4 && Math.abs(mp.beitrag - mc.beitrag) <= 1e-6;
+      } else if (currentSort === 'wirtschaftlichkeit') {
+        sameTie = Math.abs(mp.wirtsch - mc.wirtsch) <= 1e-6 && Math.abs(mp.beitrag - mc.beitrag) <= 1e-6;
+      } else {
+        sameTie = Math.abs(mp.beitrag - mc.beitrag) <= 1e-6;
+      }
+      cur.rang = sameTie ? prev.rang : (i + 1);
+      cur.gleichstand = sameTie;
+      if (sameTie) prev.gleichstand = true;
+    } else {
+      cur.rang = 1;
+      cur.gleichstand = false;
+    }
+    var kid = String(cur.kandidat_id || '').toUpperCase();
+    if (LIVE_M[kid]) {
+      LIVE_M[kid].setIcon(rankIcon(cur.rang, kid === aktuell, !!cur.pinned));
+      LIVE_M[kid].setTooltipContent(esc('Rang ' + cur.rang + ': ' + cur.name + ' (' + kid + ')'));
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sort]'), function (btn) {
+    btn.classList.toggle('on', btn.getAttribute('data-sort') === currentSort);
+  });
+  renderLiveTableRows();
+  if (aktuell && !karteEl.hidden && LIVE_BY_ID[aktuell]) {
+    karteEl.innerHTML = karteHtmlLive(LIVE_BY_ID[aktuell]);
+    document.getElementById('kx').addEventListener('click', schliesseKarte);
+    renderKiUrteilLive(LIVE_BY_ID[aktuell]);
+  }
+}
 
 function renderLiveTableRows() {
   if (!kiAktiv || !LIVE_STANDORTE.length) return;
-  var tbody = P.querySelector('.rl tbody');
+  var thead = P.querySelector('.rl thead'), tbody = P.querySelector('.rl tbody');
   if (!tbody) return;
+  if (thead) {
+    thead.innerHTML = '<tr><th>Rang</th><th>Standort</th><th class="r" title="Eignungsscore von Gemini Decision 1 (0 bis 4)">KI-Score</th><th class="r" title="Abdeckungsbeitrag in Prozentpunkten (Wegfall-Test)">Beitrag</th></tr>';
+  }
   var rowsHtml = '';
   LIVE_STANDORTE.forEach(function (s) {
     var kid = String(s.kandidat_id || '').toUpperCase();
     var bp = s.beitrag_pp_anzeige != null ? s.beitrag_pp_anzeige : s.beitrag_pp;
     var tieHtml = s.gleichstand ? '<span class="ki-tie">Gleichstand</span>' : '';
     var pinHtml = s.pinned ? '<span class="ki-pin-badge">Pin</span>' : '';
-    var miniHtml = '';
+    var scoreHtml = '<span class="ki-score-pill wait">…</span>';
     var cached = kiUrteilCache[kid];
-    if (cached && cached.data && cached.data.urteil) {
-      var uCls = cached.data.urteil === 'passt' ? 'ok' : 'ko';
-      var sTxt = cached.data.score != null ? ' ' + fmtN(cached.data.score, 1) : '';
-      miniHtml = '<span class="ki-mini ' + uCls + '">' + esc(cached.data.urteil) + esc(sTxt) + '</span>';
+    if (cached) {
+      if (cached.loading) {
+        scoreHtml = '<span class="ki-score-pill wait" title="Decision 1 läuft…">…</span>';
+      } else if (cached.data && !cached.data.fehler && cached.data.urteil) {
+        var uCls = cached.data.urteil === 'passt' ? 'ok' : 'ko';
+        var scVal = cached.data.score != null ? Number(cached.data.score).toFixed(1).replace('.', ',') + ' / 4' : esc(cached.data.urteil);
+        scoreHtml = '<span class="ki-score-pill ' + uCls + '" title="' + esc(cached.data.urteil) + '">' + esc(scVal) + '</span>';
+      } else if (cached.error || (cached.data && cached.data.fehler)) {
+        scoreHtml = '<span class="ki-score-pill" title="' + esc(cached.error || cached.data.fehler) + '">Fehler</span>';
+      }
     }
+    var wInfo = s.wirtschaftlichkeit || (cached && cached.data && cached.data.wirtschaftlichkeit) || null;
+    var subParts = [
+      s.flaeche_m2 != null ? fmtN(s.flaeche_m2) + ' m²' : 'Freier Pin',
+      fmtN(s.einwohner_400m || 0) + ' Einw.'
+    ];
+    if (wInfo && wInfo.empfohlene_groesse && wInfo.empfohlene_groesse.code) {
+      subParts.push('Größe ' + wInfo.empfohlene_groesse.code);
+    }
+    if (wInfo && wInfo.score != null) {
+      subParts.push('Wirtsch. ' + fmtN(wInfo.score, 0) + '/100');
+    }
+    var subTxt = subParts.join(' · ');
     rowsHtml += '<tr tabindex="0" role="button" data-v="' + esc(kid) + '" class="' + (kid === aktuell ? 'sel' : '') + '" title="Klick: auf Standort zoomen und Bewertung öffnen">' +
       '<td><span class="rk">' + esc(s.rang) + '</span></td>' +
-      '<td>' + esc(s.name) + pinHtml + tieHtml + miniHtml + '</td>' +
-      '<td class="r">' + (s.flaeche_m2 != null ? fmtN(s.flaeche_m2) + ' m²' : 'Pin') + '</td>' +
-      '<td class="r">' + fmtN(s.einwohner_400m || 0) + '</td>' +
+      '<td>' + esc(s.name) + pinHtml + tieHtml + '<span class="rl-sub">' + esc(subTxt) + '</span></td>' +
+      '<td class="r">' + scoreHtml + '</td>' +
       '<td class="r">' + (bp != null ? '+' + fmtN(bp, 1) + ' pp' : '–') + '</td></tr>';
   });
   tbody.innerHTML = rowsHtml;
   bindRanglisteRows();
+}
+
+function renderLiveLeerzustand() {
+  if (!kiAktiv) return;
+  if (liveSearchCtrl) { try { liveSearchCtrl.abort(); } catch (e) {} }
+  LIVE_STANDORTE = [];
+  LIVE_BY_ID = {};
+  LIVE_NETZ = null;
+  LIVE_M = {};
+  LIVE_C = {};
+  aktuell = null;
+  currentFokus = '';
+  liveMarkers.clearLayers();
+  liveCircles.clearLayers();
+  setzeLiveCircles(false);
+  if (!karteEl.hidden) schliesseKarte();
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fokus]'), function (btn) {
+    btn.classList.remove('on');
+  });
+
+  var rlTitle = document.getElementById('rl-title'), rlIntro = document.getElementById('rl-intro'),
+      rlBatch = document.getElementById('rl-batch-wrap'), rlSort = document.getElementById('rl-sort-wrap'),
+      rlHint = document.getElementById('rl-hint');
+  if (rlTitle) {
+    rlTitle.innerHTML = 'Rangliste <span class="ki-live-pill">Bereit · ' + fmtN((kiStatus && kiStatus.pool_234_anzahl) || 234) + ' Flächen</span>';
+  }
+  if (rlIntro) {
+    rlIntro.textContent = 'Noch keine Standorte vorausgewählt. Wähle oben ein Suchziel, beschreibe deinen Wunsch per KI oder klicke auf die Karte, um einen Prüf-Pin zu setzen.';
+  }
+  if (rlBatch) rlBatch.hidden = true;
+  if (rlSort) rlSort.hidden = true;
+
+  var thead = P.querySelector('.rl thead'), tbody = P.querySelector('.rl tbody');
+  if (thead) thead.innerHTML = '';
+  if (tbody) {
+    tbody.innerHTML = '<tr><td colspan="4" class="hint" style="padding:10px 6px">Starte oben eine Live-Suche oder klicke auf die Karte — die optimalen Hubs werden erst auf Anfrage live aus 234 Flächen berechnet und von Gemini Decision 1 bewertet.</td></tr>';
+  }
+  if (rlHint) {
+    rlHint.textContent = 'Klick auf die Karte setzt jederzeit einen Prüf-Pin an beliebiger Stelle.';
+  }
+
+  var cmpBtn = document.getElementById('cmp-btn-netz'), cmpNFl = document.getElementById('cmp-n-fl'),
+      cmpNEw = document.getElementById('cmp-n-ew');
+  if (cmpBtn) {
+    cmpBtn.textContent = 'Mit Netz (noch nicht berechnet)';
+    cmpBtn.disabled = true;
+    cmpBtn.title = 'Noch kein Live-Netz berechnet';
+  }
+  if (cmpNFl) cmpNFl.textContent = '–';
+  if (cmpNEw) cmpNEw.textContent = '–';
+
+  legendeAktualisieren();
+  syncVergleich();
 }
 
 function wendeLiveSucheAn(data) {
@@ -1501,7 +1824,8 @@ function wendeLiveSucheAn(data) {
 
   // Ranglisten-Header & Tabelle aktualisieren
   var rlTitle = document.getElementById('rl-title'), rlIntro = document.getElementById('rl-intro'),
-      rlBatch = document.getElementById('rl-batch-wrap'), rlHint = document.getElementById('rl-hint');
+      rlBatch = document.getElementById('rl-batch-wrap'), rlSort = document.getElementById('rl-sort-wrap'),
+      rlHint = document.getElementById('rl-hint');
   if (rlTitle) {
     rlTitle.innerHTML = 'Rangliste der ' + LIVE_STANDORTE.length + ' Standorte <span class="ki-live-pill">Live aus ' +
       fmtN(LIVE_NETZ.kandidaten_gesamt_geeignet || 234) + ' Flächen</span>';
@@ -1513,6 +1837,7 @@ function wendeLiveSucheAn(data) {
       (data.hinweis ? '<br><span class="hw">⚠ ' + esc(data.hinweis) + '</span>' : '');
   }
   if (rlBatch) rlBatch.hidden = false;
+  if (rlSort) rlSort.hidden = false;
   if (rlHint) {
     rlHint.textContent = 'Klick auf eine Zeile oder Nummer öffnet die Detail- und KI-Bewertung. Klick auf die Karte setzt einen Prüf-Pin.';
   }
@@ -1523,6 +1848,7 @@ function wendeLiveSucheAn(data) {
       cmpNFl = document.getElementById('cmp-n-fl'), cmpHEw = document.getElementById('cmp-h-ew'),
       cmpNEw = document.getElementById('cmp-n-ew'), cmpHint = document.getElementById('cmp-hint');
   if (cmpBtn) {
+    cmpBtn.disabled = false;
     cmpBtn.textContent = 'Mit Netz (' + LIVE_STANDORTE.length + ' Standorte)';
     cmpBtn.title = fmtN(aktRadius, 0) + '-m-Kreise der ' + LIVE_STANDORTE.length + ' gefundenen Standorte (blau)';
   }
@@ -1537,16 +1863,8 @@ function wendeLiveSucheAn(data) {
 
   legendeAktualisieren();
   syncVergleich();
-
-  if (aktuell && !karteEl.hidden) {
-    if (LIVE_BY_ID[aktuell]) {
-      karteEl.innerHTML = karteHtmlLive(LIVE_BY_ID[aktuell]);
-      document.getElementById('kx').addEventListener('click', schliesseKarte);
-      renderKiUrteilLive(LIVE_BY_ID[aktuell]);
-    } else {
-      schliesseKarte();
-    }
-  }
+  sortiereUndRendereLiveNetz();
+  bewerteLiveStandorteBatch(false);
   return true;
 }
 
@@ -1644,7 +1962,7 @@ function renderPinBanner() {
       activePinnedPoint = null;
       activePinLabel = '';
       renderPinBanner();
-      starteLiveSucheLokal({fokus: currentFokus});
+      starteLiveSucheLokal({fokus: currentFokus || 'ausgewogen'});
     });
   }
 }
@@ -1800,28 +2118,21 @@ function starteLiveSucheKi(auftrag) {
   });
 }
 
-function starteBatchDecision1() {
-  if (batchRunning || !LIVE_STANDORTE.length) return;
-  batchRunning = true;
-  var btn = document.getElementById('ki-batch-btn'), statusEl = document.getElementById('rl-batch-status');
-  if (btn) btn.disabled = true;
-  var list = LIVE_STANDORTE.slice(), idx = 0;
+function starteBatchDecision1Sequential(list, mySeq, statusEl, btn) {
+  var idx = 0;
   function next() {
+    if (mySeq !== batchSeq) return;
     if (idx >= list.length) {
       batchRunning = false;
       if (btn) btn.disabled = false;
-      if (statusEl) statusEl.textContent = 'Alle ' + list.length + ' Standorte geprüft.';
+      if (statusEl) statusEl.textContent = 'KI-Scores berechnet (' + LIVE_STANDORTE.length + ' Standorte).';
+      sortiereUndRendereLiveNetz();
       return;
     }
     var s = list[idx++], kid = String(s.kandidat_id || '').toUpperCase();
     if (statusEl) statusEl.textContent = 'Prüfe ' + idx + '/' + list.length + ' (' + kid + ')…';
-    var cached = kiUrteilCache[kid];
-    if (cached && cached.data && !cached.data.fehler) {
-      renderLiveTableRows();
-      next();
-      return;
-    }
-    var cur = {loading: true, data: null, error: null, mit_rag: false};
+    var cur = kiUrteilCache[kid] || {loading: true, data: null, error: null, mit_rag: false};
+    cur.loading = true;
     kiUrteilCache[kid] = cur;
     var req = (kid === 'PIN-1')
       ? fetch('/api/pin/pruefen', {
@@ -1835,19 +2146,90 @@ function starteBatchDecision1() {
           body: JSON.stringify({kandidat_id: kid, profil: (LIVE_NETZ && LIVE_NETZ.profil) || 'paketstation_m', mit_rag: false})
         }).then(function (r) { return r.json(); });
     req.then(function (d) {
+      if (mySeq !== batchSeq) return;
       cur.loading = false;
       cur.data = d;
       cur.error = null;
-      renderLiveTableRows();
-      if (aktuell === kid && LIVE_BY_ID[kid]) renderKiUrteilLive(LIVE_BY_ID[kid]);
+      sortiereUndRendereLiveNetz();
       next();
     }).catch(function (err) {
+      if (mySeq !== batchSeq) return;
       cur.loading = false;
       cur.error = err && err.message ? err.message : String(err);
+      renderLiveTableRows();
       next();
     });
   }
   next();
+}
+
+function bewerteLiveStandorteBatch(forceRefresh) {
+  if (!kiAktiv || !LIVE_STANDORTE.length) return;
+  var todo = LIVE_STANDORTE.filter(function (s) {
+    var kid = String(s.kandidat_id || '').toUpperCase();
+    if (forceRefresh) return true;
+    var c = kiUrteilCache[kid];
+    return !(c && c.data && !c.data.fehler && c.data.urteil);
+  });
+  var statusEl = document.getElementById('rl-batch-status'), btn = document.getElementById('ki-batch-btn');
+  if (!todo.length) {
+    if (statusEl) statusEl.textContent = 'KI-Scores berechnet (' + LIVE_STANDORTE.length + ' Standorte).';
+    sortiereUndRendereLiveNetz();
+    return;
+  }
+  var mySeq = ++batchSeq;
+  batchRunning = true;
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = 'KI-Scores (Decision 1) werden live berechnet…';
+  todo.forEach(function (s) {
+    var kid = String(s.kandidat_id || '').toUpperCase();
+    var prev = kiUrteilCache[kid] || {loading: true, data: null, error: null, mit_rag: false};
+    prev.loading = true;
+    prev.error = null;
+    kiUrteilCache[kid] = prev;
+  });
+  renderLiveTableRows();
+
+  var reqStandorte = todo.map(function (s) {
+    var kid = String(s.kandidat_id || '').toUpperCase();
+    return kid === 'PIN-1' ? {kandidat_id: 'PIN-1', lat: s.lat, lon: s.lon} : {kandidat_id: kid};
+  });
+  fetch('/api/standortbewertung/batch', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      standorte: reqStandorte,
+      profil: (LIVE_NETZ && LIVE_NETZ.profil) || 'paketstation_m',
+      radius_m: aktRadius
+    })
+  }).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function (d) {
+    if (mySeq !== batchSeq) return;
+    var erg = (d && d.ergebnisse) || {};
+    todo.forEach(function (s) {
+      var kid = String(s.kandidat_id || '').toUpperCase();
+      var itemRes = erg[kid] || null;
+      kiUrteilCache[kid] = {
+        loading: false,
+        data: itemRes,
+        error: itemRes ? null : 'Keine Bewertung erhalten.',
+        mit_rag: false
+      };
+    });
+    batchRunning = false;
+    if (btn) btn.disabled = false;
+    if (statusEl) statusEl.textContent = 'KI-Scores berechnet (' + LIVE_STANDORTE.length + ' Standorte).';
+    sortiereUndRendereLiveNetz();
+  }).catch(function () {
+    if (mySeq !== batchSeq) return;
+    starteBatchDecision1Sequential(todo, mySeq, statusEl, btn);
+  });
+}
+
+function starteBatchDecision1() {
+  bewerteLiveStandorteBatch(true);
 }
 
 function renderKiRanking() {
@@ -1858,10 +2240,11 @@ function renderKiRanking() {
   box.innerHTML =
     '<div class="ki-head"><h4>Hub-Suche für die Innenstadt</h4><span class="ki-live-pill">Live · ' + fmtN((kiStatus && kiStatus.pool_234_anzahl) || 234) + ' Flächen</span></div>' +
     '<div class="ki-chips">' +
-      '<button type="button" class="ki-chip on" data-fokus="ausgewogen">Ausgewogen<small>Fläche &amp; Einwohner</small></button>' +
+      '<button type="button" class="ki-chip" data-fokus="ausgewogen">Ausgewogen<small>Fläche &amp; Einwohner</small></button>' +
       '<button type="button" class="ki-chip" data-fokus="menschen">Viele Menschen<small>Dichte Wohngebiete</small></button>' +
       '<button type="button" class="ki-chip" data-fokus="flaeche">Ganze Fläche<small>Überall kurze Wege</small></button>' +
       '<button type="button" class="ki-chip" data-fokus="micro_depot">Micro-Depots<small>Große Flächen ≥ 600 m²</small></button>' +
+      '<button type="button" class="ki-chip full" data-fokus="wirtschaftlich">Wirtschaftlich<small>Auslastung &amp; Bauaufwand</small></button>' +
     '</div>' +
     '<label for="ki-auftrag" style="display:block;font-size:11.5px;color:#34475b;margin-top:4px">Oder beschreibe deinen Wunsch (KI):</label>' +
     '<div class="ki-ask">' +
@@ -1904,7 +2287,7 @@ function renderKiRanking() {
     var kStr = document.getElementById('adv-k').value;
     var flStr = document.getElementById('adv-fl').value;
     starteLiveSucheLokal({
-      fokus: currentFokus,
+      fokus: currentFokus || 'ausgewogen',
       k: kStr ? Number(kStr) : null,
       radius_m: Number(document.getElementById('adv-rad').value),
       min_abstand_m: Number(document.getElementById('adv-dist').value),
@@ -1916,11 +2299,36 @@ function renderKiRanking() {
   });
   var batchBtn = document.getElementById('ki-batch-btn');
   if (batchBtn) batchBtn.addEventListener('click', starteBatchDecision1);
+  var resetBtn = document.getElementById('ki-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      activePinnedIds = [];
+      activePinnedPoint = null;
+      activePinLabel = '';
+      renderPinBanner();
+      tmp.clearLayers();
+      map.closePopup();
+      var outEl = document.getElementById('ki-rank-out');
+      if (outEl) outEl.innerHTML = '';
+      var stepsEl = document.getElementById('ki-steps');
+      if (stepsEl) stepsEl.hidden = true;
+      var statusEl = document.getElementById('rl-batch-status');
+      if (statusEl) statusEl.textContent = '';
+      renderLiveLeerzustand();
+    });
+  }
+  Array.prototype.forEach.call(P.querySelectorAll('[data-sort]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var mode = btn.getAttribute('data-sort');
+      currentSort = (mode === 'beitrag' || mode === 'wirtschaftlichkeit') ? mode : 'ki_score';
+      sortiereUndRendereLiveNetz();
+    });
+  });
   renderPinBanner();
 }
 
 function initKi() {
-  if (!isLocalHttp) return;
+  if (!isHttpOrigin) return;
   fetch('/api/status').then(function (res) {
     if (!res.ok) return null;
     return res.json();
@@ -1939,13 +2347,13 @@ function initKi() {
       liveMarkers.addTo(map);
       liveCircles.addTo(map);
       renderKiRanking();
-      starteLiveSucheLokal({fokus: 'ausgewogen'});
+      renderLiveLeerzustand();
     }
   }).catch(function () {});
 }
 initKi();
 
-window.__hubkarte = {map: map, LAY: LAY, STAT: STAT, VORS: VORS, VB: VB, bewertung: bewertung, oeffneKarte: oeffneKarte, oeffneLiveStandort: oeffneLiveStandort, schliesseKarte: schliesseKarte, geheZu: geheZu, vergleich: vergleich, setzeRangfolge: wendeRangfolgeAn, setzeLiveErgebnis: wendeLiveSucheAn, sucheLive: starteLiveSucheLokal, istKiAktiv: function () { return kiAktiv; }};
+window.__hubkarte = {map: map, LAY: LAY, STAT: STAT, VORS: VORS, VB: VB, bewertung: bewertung, oeffneKarte: oeffneKarte, oeffneLiveStandort: oeffneLiveStandort, schliesseKarte: schliesseKarte, geheZu: geheZu, vergleich: vergleich, setzeRangfolge: wendeRangfolgeAn, setzeLiveErgebnis: wendeLiveSucheAn, sucheLive: starteLiveSucheLokal, setzeSortierung: function (m) { currentSort = (m === 'beitrag' || m === 'wirtschaftlichkeit') ? m : 'ki_score'; sortiereUndRendereLiveNetz(); }, istKiAktiv: function () { return kiAktiv; }};
 document.getElementById('bzu').addEventListener('click', function () { panelEl.classList.toggle('zu'); });
 
 /* Quellen-Modal */

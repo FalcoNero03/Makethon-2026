@@ -2,5 +2,11 @@ rohdaten/tmp/
 __pycache__/
 *.pyc
 .env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+public/
+node_modules/
 .DS_Store
 Thumbs.db
