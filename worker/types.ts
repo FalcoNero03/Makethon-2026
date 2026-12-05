@@ -1,4 +1,4 @@
-export interface WorkerEnv extends Env {
+export interface WorkerEnv extends Omit<Env, "GEMINI_API_KEY"> {
   GEMINI_API_KEY?: string;
 }
 

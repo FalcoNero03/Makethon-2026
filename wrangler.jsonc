@@ -1,5 +1,5 @@
 {
-  "name": "hub-karte",
+  "name": "hub-spotter",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-05",
   "upload_source_maps": true,
